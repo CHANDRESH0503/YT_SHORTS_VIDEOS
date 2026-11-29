@@ -36,7 +36,7 @@
         "use_speaker_boost": true,
         "speed": 1.04
       },
-      "chars_per_sec": 15.85
+      "chars_per_sec": 15.25
     },
     "ta": {
       "voice_id": "JBFqnCBsd6RMkjVDRZzb",
@@ -48,18 +48,18 @@
         "use_speaker_boost": true,
         "speed": 1.02
       },
-      "chars_per_sec": 14.94
+      "chars_per_sec": 14.64
     },
     "edge": {
       "note": "Microsoft Edge online voices (edge-tts). The *Multilingual* voices return no audio (2026-11-28); audition with voice.py sample --provider edge",
       "en": {
-        "voice": "en-US-AndrewNeural",
-        "rate": "+0%",
+        "voice": "en-IN-PrabhatNeural",
+        "rate": "+14%",
         "pitch": "+0Hz"
       },
       "ta": {
         "voice": "ta-IN-ValluvarNeural",
-        "rate": "+0%",
+        "rate": "+16%",
         "pitch": "+0Hz"
       }
     }

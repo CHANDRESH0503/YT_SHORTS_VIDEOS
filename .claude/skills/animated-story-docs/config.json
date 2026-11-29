@@ -1,0 +1,181 @@
+{
+  "_note": "Numbers marked (ref) were measured from the three reference videos on 2026-11-28 (references/reference-teardown.md).",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "still_headroom": 1.18,
+    "crf": 20,
+    "preset": "medium",
+    "chunk_sec": 60,
+    "min_free_gb": 1.5
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "music_db": -21.0,
+    "music_duck_db": 7.0,
+    "sfx_db": -9.0,
+    "ambience_db": -27.0,
+    "sfx_dirs": [
+      "../bilingual-3d-shorts/assets/sfx/foley",
+      "../bilingual-3d-shorts/assets/sfx",
+      "../bilingual-3d-shorts/assets/sfx/ambience",
+      "../bilingual-3d-shorts/assets/music/stingers"
+    ],
+    "music_dir": "../bilingual-3d-shorts/assets/music"
+  },
+  "voice": {
+    "provider": "edge",
+    "provider_note": "edge (free, no account, no length limit, unofficial) | elevenlabs (uses the bilingual-3d-shorts key + code; free tier ~10k chars/month, non-commercial)",
+    "elevenlabs_max_chars": 9500,
+    "pause_sentence_sec": 0.32,
+    "pause_comma_sec": 0.12
+  },
+  "shots": {
+    "min_sec": 1.2,
+    "max_sec": 7.5,
+    "max_still_streak": 4,
+    "moves": [
+      "push_in",
+      "pull_out",
+      "pan_left",
+      "pan_right",
+      "tilt_up",
+      "tilt_down",
+      "drift",
+      "hold",
+      "punch_in"
+    ],
+    "fx": [
+      "embers",
+      "dust",
+      "rain",
+      "snow",
+      "mist",
+      "smoke",
+      "sparkle",
+      "flicker",
+      "god_rays",
+      "water_shimmer",
+      "shake"
+    ]
+  },
+  "styles": {
+    "epic-myth": {
+      "label": "Epic Myth (ref: Thrones And Riddles, 'Why didn't Parashurama kill Ravana?')",
+      "wpm": 140,
+      "median_shot_sec": 3.7,
+      "captions": true,
+      "lower_thirds": true,
+      "boards": true,
+      "music": "mystery",
+      "voice": {
+        "edge": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "-20%",
+          "pitch": "-2Hz"
+        }
+      },
+      "grade": {
+        "contrast": 1.06,
+        "saturation": 1.06,
+        "vignette": 0.22,
+        "grain": 0.0
+      },
+      "caption_style": {
+        "font": "Montserrat.ttf",
+        "weight": "ExtraBold",
+        "size": 40,
+        "color": "#FFFFFF",
+        "emph": "#F2C14E",
+        "y": 0.915,
+        "max_chars": 46,
+        "band": 0.3
+      },
+      "accent": "#C9A227",
+      "board_bg": "parchment"
+    },
+    "doodle-biz": {
+      "label": "Doodle Biography (ref: CEOzoned, 'The ENTIRE History of Warren Buffett in 13 Minutes')",
+      "wpm": 185,
+      "median_shot_sec": 3.1,
+      "captions": false,
+      "lower_thirds": false,
+      "boards": false,
+      "music": null,
+      "voice": {
+        "edge": {
+          "voice": "en-US-ChristopherNeural",
+          "rate": "+26%",
+          "pitch": "+0Hz"
+        }
+      },
+      "grade": {
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "vignette": 0.0,
+        "grain": 0.0
+      },
+      "caption_style": {
+        "font": "Montserrat.ttf",
+        "weight": "ExtraBold",
+        "size": 42,
+        "color": "#FFFFFF",
+        "emph": "#FFD23F",
+        "y": 0.9,
+        "max_chars": 44,
+        "band": 0.25
+      },
+      "accent": "#1F4E9C",
+      "board_bg": "paper"
+    },
+    "ink-chronicle": {
+      "label": "Ink Chronicle (ref: Genius History, 'The ENTIRE History of China in 20 Minutes')",
+      "wpm": 200,
+      "median_shot_sec": 3.5,
+      "captions": false,
+      "lower_thirds": false,
+      "boards": false,
+      "music": "tension",
+      "voice": {
+        "edge": {
+          "voice": "en-US-BrianNeural",
+          "rate": "+4%",
+          "pitch": "-2Hz"
+        }
+      },
+      "grade": {
+        "contrast": 1.03,
+        "saturation": 0.97,
+        "vignette": 0.15,
+        "grain": 0.0
+      },
+      "caption_style": {
+        "font": "Montserrat.ttf",
+        "weight": "ExtraBold",
+        "size": 42,
+        "color": "#FFFFFF",
+        "emph": "#F2C14E",
+        "y": 0.9,
+        "max_chars": 44,
+        "band": 0.25
+      },
+      "accent": "#8C2F1B",
+      "board_bg": "parchment"
+    }
+  },
+  "i2v_share": {
+    "_note": "Share of shots that should be real image-to-video clips (the rest: animated stills + fx). The references animate ~100%. With free daily credits aim for min-target; when tools.clips_unlimited is true, aim for target_unlimited.",
+    "min": 0.2,
+    "target": 0.35,
+    "target_unlimited": 0.85
+  },
+  "tools": {
+    "_note": "Where the user makes stills and clips by hand. stills: adobe-firefly (the user's Adobe plan: unlimited Nano Banana, no visible watermark) | gemini (free app: sparkle watermark, daily limit). clips_unlimited: false - the user confirmed on 2026-11-28 that only image generation is free on their Adobe plan; video costs credits.",
+    "stills": "adobe-firefly",
+    "stills_takes": 3,
+    "wm_crop": false,
+    "clips_unlimited": false
+  }
+}
