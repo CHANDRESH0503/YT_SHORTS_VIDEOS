@@ -31,5 +31,7 @@ Example: `example/` = **HOW ONE BAKERY BURNED DOWN LONDON** (1666; 41 s, 10 shot
 
 ## Motion polish (core/motion.js)
 Pure easing helpers shared with the 3D styles: `anticip`, `overshoot`, `spring`, `follow`, `squash` (→ `{y, xz}`), `stagger`,
-`ramp`. Every key action = anticipation → move → overshoot settle; one follow-through element per moving hero part
-(hair, tail, cape, shadow); stagger groups so one thing moves at a time.
+`ramp`. Use anticipation for deliberate movement and overshoot for a springy response. Pin feet and hand-held props
+at contact, let loose parts lag, and stagger groups so the focal action reads at phone size.
+
+Use the [realistic motion guide](../../references/realistic-motion.md) for contact, weight and time-based motion.

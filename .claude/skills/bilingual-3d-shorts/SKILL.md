@@ -124,13 +124,13 @@ Ask for approval or edits. **Do not spend credits before approval.**
    continuous (repeated taps, staggered pops, a draw-on that runs most of the shot) rather than a single hit.
 3. Rewrite `faceless/src/shots.js`: one shot per slot, `add({ id: 'Sxx', at: L(k), draw(lt, d, t, blit) {...} })`, reusing the style's
    kit (sets, `Human`, x-ray, look2d), with `new Human(CAST.hero)` from `./cast.js` and a facial reaction (`brow`, `mouth`) in every
-   real-world shot of the hero. Follow the shot's `scene` and `camera_move`, and keep the camera moving. Don't use `Wd()` (no words here),
+   real-world shot of the hero. Follow the shot's `scene` and `camera_move`. Don't use `Wd()` (no words here),
    and don't draw captions or text pills over the lower third: Remotion adds captions and overlays.
    **Safe zone for the first shot:** keep its subject between y ≈ 700 and y ≈ 1250 of the 1920-px clip. The hook title band
    (around 22% height) plus Remotion's own ~10% push-in hide anything higher, and captions sit at 70%.
-   **Film and motion (core/film.js, core/motion.js; style-guide §Camera language and motion):** move the camera with
-   `dolly` / `orbitAround` / `craneReveal` / `scaleJump` (+ `handheld`); give every key action `anticip` → move →
-   `overshoot`/`spring`, one follow-through element (`follow`) and `squash` on impacts; read the shot's fx with
+   **Film and motion:** use the [faceless realistic motion guide](../faceless-shorts/references/realistic-motion.md) to stage
+   weight, contact and secondary motion. Use camera helpers such as `dolly` or `orbitAround` where they clarify the action.
+   Use `spring` and `squash` for objects that visibly flex or rebound. Read the shot's fx with
    `fx('Sxx')` and apply `lt = ramp(lt, fx('Sxx').ramp)` and `focus: focusPull(lt, fx('Sxx').focus_pull, <default>)`;
    for a `pin` overlay call `pin('<id>', vec3)` right after `E.render`. `faceless.py` writes `look.json` (the grade's LUT,
    halation, CA) so the clips come out already graded; an older `faceless/` copy prints how to upgrade it.

@@ -1,8 +1,8 @@
 // Motion polish helpers (pure functions of time, no three.js): the animation principles that make movement read as
 // "animated" instead of "interpolated". Identical copy in every style's src/core/motion.js; edit them together.
 //   anticipation · overshoot/settle · follow-through · squash & stretch · staging (stagger) · speed ramp
-// Rules (STYLE.md "Motion rules"): every key action = anticip → move → overshoot; every hero moving part has one
-// follow-through element (tail, hair, cable, splash, shadow); one focal motion per shot; stagger the rest.
+// Pick helpers to suit the material and the force. Hold rigid contacts steady and use follow-through for loose parts.
+// Read the style guide and choose one focal action per shot.
 
 const c01 = (x) => Math.max(0, Math.min(1, x));
 const smooth = (x) => { x = c01(x); return x * x * (3 - 2 * x); };

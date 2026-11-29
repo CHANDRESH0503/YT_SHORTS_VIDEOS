@@ -27,14 +27,18 @@ function draw(t) {
 
 (async () => {
   try {
+    const q = new URLSearchParams(location.search);
+    const demo = q.get('demo') === 'contact' ? await import('./realism-demo.js') : null;
     await document.fonts.load('900 100px Inter'); await document.fonts.load('800 100px Inter');
-    const script = await (await fetch('script.json', { cache: 'no-store' })).json();
-    await loadTiming();
+    const script = demo ? { title: 'Brass sphere motion study', lines: [] }
+      : await (await fetch('script.json', { cache: 'no-store' })).json();
+    if (demo) T.dur = demo.duration;
+    else await loadTiming();
     buildCaptions(script);
-    await loadFilm();   // look.json + slots.json (optional; written by the bilingual pipeline)
+    if (!demo) await loadFilm();   // optional look.json + slots.json from the bilingual pipeline
     GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
-    const { shots, cues } = buildShots(E);
+    const { shots, cues } = demo ? demo.buildShots(E) : buildShots(E);
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;
@@ -45,7 +49,6 @@ function draw(t) {
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
     OP.pins = () => FILM.pinLog; OP.clearPins = () => { FILM.pinLog.length = 0; return true; };
     OP.ready = true;
-    const q = new URLSearchParams(location.search);
     if (!q.has('capture')) {
       if (q.has('t')) draw(+q.get('t'));
       else {

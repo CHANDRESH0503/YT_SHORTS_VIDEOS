@@ -32,6 +32,12 @@ you do" → **Stick Story** · a historical event, "how X happened" → **Paper 
 Each style = `styles/<style>/style-sheet.png` (the look in one image, drawn by the style's own code) + `STYLE.md` (the rules + the engine manual) +
 `example/` (a complete project that renders as-is). **Read the style's STYLE.md in full before planning.**
 
+## Realistic code-rendered shots
+
+For believable movement, read [Realistic motion from code](references/realistic-motion.md) before blocking. Build subjects and surfaces from procedural geometry, rigged shapes, shaders or Canvas paths. Plan the action around support, force, contact and follow-through. Evaluate the pose from the requested time so capture can seek, repeat and sample subframes.
+
+Start with the existing style engine and use the guide's technique for the action, such as a planted-foot rig, a ballistic arc or a fixed-step simulation. The Deep Dive contact study renders a procedural sphere that drops, rebounds and rolls to rest through the standard capture tool. Preview motion at playback speed and check the frames around the contact before the final export.
+
 ## 0. First use on a computer
 `bash SKILL/scripts/setup.sh` until it prints **All set** (checks Node 22+, ffmpeg, Chrome; builds `~/.faceless-shorts/venv`;
 downloads the Kokoro voice ~340 MB and Whisper small.en ~0.5 GB). Install anything missing the free, official way, and ask

@@ -37,6 +37,9 @@ Example: `example/` = **WHAT HAPPENS IF YOU HOLD YOUR BREATH?** (37 s, 11 shots)
 | `src/main.js` | renders the 3D frame into the hidden `#gl` canvas, copies it to `#cv`, then 2D + captions |
 
 ## Film, camera and motion (core/film.js, core/motion.js)
+
+For grounded limbs, rigid contact and physics-driven shots, use the [realistic motion guide](../../references/realistic-motion.md). Run the brass sphere contact study through the example's capture CLI with `QS='&demo=contact'` to see the timing, procedural material and camera in action.
+
 Shared by the 3D styles (identical copies in deep-dive, night-file and tall-tale: edit them together).
 - **Film finish**: `look.json` in the project root (written by the bilingual pipeline's `faceless.py`, or by hand:
   `{"tonemap": "aces", "lut": "look/lut.cube", "lut_mix": 0.9, "halation": 0.35, "ca": 0.8}`) turns on a 3D LUT, halation
@@ -48,7 +51,8 @@ Shared by the 3D styles (identical copies in deep-dive, night-file and tall-tale
 - **Animation principles** (`motion.js`, pure functions of time): `anticip(t, t0, dur)` (dip back, then go),
   `overshoot(t, t0, dur)` / `spring(t, t0)` (settle), `follow(fn, t, lag)` (secondary parts lag: tails, hair, cables, splash),
   `squash(t, impactT)` → `{y, xz}` scale (volume kept), `stagger(t, t0, i)` (one element at a time).
-  Rule: every key action = anticipation → move → overshoot; one follow-through element per hero moving part; one focal motion per shot.
+  Stage one focal action around its cause and point of contact. Use anticipation for a deliberate move,
+  overshoot for a springy response, and follow-through for loose parts that lag. Keep rigid contact grounded.
 - **Speed ramp / rack focus**: `lt = ramp(lt, fx('S04').ramp)` at the top of a shot plays its event in slow motion and keeps
   it on the same wall time; `focus: focusPull(lt, fx('S10').focus_pull, 3)` pulls focus on the key word. `fx(id)` reads
   `slots.json` (bilingual pipeline) or returns nulls.

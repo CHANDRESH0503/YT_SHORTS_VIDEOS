@@ -50,7 +50,9 @@ Shared by the 3D styles (identical copies in deep-dive, night-file and tall-tale
 - **Animation principles** (`motion.js`, pure functions of time): `anticip(t, t0, dur)` (dip back, then go),
   `overshoot(t, t0, dur)` / `spring(t, t0)` (settle), `follow(fn, t, lag)` (secondary parts lag: tails, hair, cables, splash),
   `squash(t, impactT)` → `{y, xz}` scale (volume kept), `stagger(t, t0, i)` (one element at a time).
-  Rule: every key action = anticipation → move → overshoot; one follow-through element per hero moving part; one focal motion per shot.
+  Stage one focal action around its cause and point of contact. Use anticipation for a deliberate move,
+  overshoot for a springy response, and follow-through for loose parts that lag. Keep rigid contact grounded.
+  Use the [realistic motion guide](../../references/realistic-motion.md) for contact, weight and time-based motion.
 - **Speed ramp / rack focus**: `lt = ramp(lt, fx('S04').ramp)` at the top of a shot plays its event in slow motion and keeps
   it on the same wall time; `focus: focusPull(lt, fx('S10').focus_pull, 3)` pulls focus on the key word. `fx(id)` reads
   `slots.json` (bilingual pipeline) or returns nulls.
