@@ -37,11 +37,13 @@ Rules for entries:
 
 - [2026-11-30 · how-raghavendra-swamy-stopped-the-flood-for-his-] Never use canvas `ctx.filter` (blur) in faceless shots: frames render, but `--export --mb 4` deadlocks headless Chrome at 0% CPU. Fake depth with a translucent haze fill. Run long exports under `caffeinate -dims`, one `--only Sxx` per call, so a sleep or hang costs one shot. (why: S12 hung twice, once overnight)
 - [2026-11-30 · how-raghavendra-swamy-stopped-the-flood-for-his-] Story/legend Shorts in paper-atlas: build a project `faceless/src/art.js` (sky, weather, water, a parametric figure with poses + face controls, set pieces) and drive every shot with a linear `camera()` + parallax `layer()`; build one representative shot first (code-animation-direction). 22/22 shots code-rendered. (why: user asked for PROD-level animation)
+- [2026-11-30 · why-farmers-hang-old-cds-and-shiny-tapes-in-thei] anim figure(): arms reach only ~100 px at s=1, so hands 'above the head' land at head level and read as hands on head; stage tying/reaching at chest height (`reach`) and check poses on the contact sheet. Glints on big props: cap the starburst at ~60 + 230·g px and any full-frame wash at ≤ 0.12 alpha. (why: 7 of 26 shots needed a fix pass after the first sheet)
 
 ## Clips & motion (Stage 4)
 
 ## Voice & pacing (Stage 5)
 - [2026-11-25 · how-a-7-segment-display-works] ElevenLabs is on the free tier and the key has no `user_read`, so credits can't be read: `voice.py credits` warns and continues. Estimate characters from the script instead. (why: doctor and credits failed on permissions)
+- [2026-11-30 · why-farmers-hang-old-cds-and-shiny-tapes-in-thei] Check ElevenLabs credits at Stage 0 (`voice.py credits`) and raise a shortfall before writing; the user can add another free-account key to .env. A script validated to zero warnings gave one clean take per language (George, multilingual v2: 0 pauses > 0.7 s, hooks 2.98 s / 2.21 s). (why: 540 chars left, reset 26 days away)
 
 ## Timeline, render & QA (Stages 6-7)
 - [2026-11-28 · one-hill-two-shrines-how-thiruparankundram-s-mur] 2D faceless styles: use linear camera moves that last the whole shot (≥0.3 scale change on 4 s shots); eased moves that settle early make polish flag the second half as static, since flat paper gives less frame energy than 3D. Keep frame-0 subjects between y≈700 and y≈1250 in the clip, because the hook title plus Remotion's extra ~10% push-in hides anything higher. (why: 12 static flags; the dargah was under the hook title) → promoted to style-guide §Camera language and motion (2D styles) and SKILL.md Stage 3a-2 step 3 (safe zone)
@@ -49,6 +51,7 @@ Rules for entries:
 - [2026-11-28 · mother-birds-touched-chick-myth] qa.py's soft-frame WARN (≈65%) is expected on deep-dive clips with DOF + `--mb 4`; don't chase it, the threshold needs calibrating (proposal in retro.md). With `assets/sfx/foley/` empty, ffmpeg-synthesised foley (aevalsrc sweeps / filtered noise, normalised to -3 dB) works as a stopgap. (why: measured)
 
 - [2026-11-30 · how-raghavendra-swamy-stopped-the-flood-for-his-] 2D faceless shots need a zoom change of ~0.35 across the whole shot (plus drifting particles in still interiors) to clear polish's static check; 0.1-0.2 flagged 16 shots, 0.35 left 6 borderline ones on intentionally quiet beats. (why: measured) → refines the 2D camera line above
+- [2026-11-30 · why-farmers-hang-old-cds-and-shiny-tapes-in-thei] macOS has no `timeout`/`gtimeout`: export loops are plain `caffeinate -dims python3 anim.py … --only Sxx`, one per call; a near-static 2D shot (polish 0.75) cleared with a ~0.5 zoom change over a 4 s camera plus prop motion at 5-7 rad/s. polish's 'says one with no number' MED fires on the article 'one' (false positive). (why: the first loop failed instantly; S15 HIGH)
 
 ## Publish kit (Stage 8)
 - [2026-11-28 · sebastian-of-portugal] Keep thumbnail text to one line when the subject’s eyes sit under the upper-third headline. Check the 270px preview. A native wide layout keeps the heading and the portrait readable in the 16:9 alternate. (why: the first cover hid the eyes and the padded wide export shrank the heading)

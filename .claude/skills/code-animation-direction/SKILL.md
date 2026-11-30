@@ -20,6 +20,8 @@ animation style in the pipeline: the faceless-shorts styles were removed. It is 
 - `scripts/review_frames.py`: contact sheets of every frame of a reference video, plus `frames.csv`.
 - Worked example: `projects/how-raghavendra-swamy-stopped-the-flood-for-his-/anim/` (22 shots, storm to dawn).
 
+Landscape code-drawn documentaries and explainers use [code-animation-long](../code-animation-long/SKILL.md).
+
 ## Workflow
 
 1. **Direction.** From the story and the references, decide for every narration beat what the viewer looks at first and
@@ -33,7 +35,9 @@ animation style in the pipeline: the faceless-shorts styles were removed. It is 
    that adds depth (independent layer parallax, selective light, particles, follow-through). Everything is computed from
    shot-local time and stable seeds (`rnd(i)`), so capture can seek and repeat frames. Each shot runs a linear `camera()`
    across its whole length (about 0.3 zoom change) with `layer()` parallax.
-4. **Pipeline.** Time actions to the real voice timeline (EN and TA trim differently) and keep the key action inside the
+4. **Pipeline.** Use [natural bilingual narration](../bilingual-3d-shorts/references/voice-and-captions.md#natural-bilingual-narration)
+   before timing the animation. Read both scripts aloud, audition the hook and a tonal turn, and aim for a continuous take
+   in each language. Lock the takes and align the word timings. Time actions to each actual voice timeline and keep the key action inside the
    shot's real length (1-4.6 s). `anim.py <slug> --check`, then `caffeinate -dims python3 anim.py <slug> --export --mb 4 --only Sxx`
    one shot per call. The bilingual render adds captions, overlays, audio, grade and the channel end card.
 5. **Review.** Preview at normal speed, then step through the frames before, on and after each cut, accent and final hold.

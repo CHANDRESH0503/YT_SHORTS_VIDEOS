@@ -1,6 +1,7 @@
 ---
 name: bilingual-3d-shorts
-description: Turn a one-line idea into two production-ready 35-90s vertical 3D explainer YouTube Shorts, one in English and one in Tamil, each with its own voiceover and burned-in word-synced captions (plus SRTs). It researches the topic, writes a curiosity-loop script, transcreates it into spoken Tamil, generates 3D keyframes, writes a free image-to-video prompt pack, and renders and QA-checks both videos. Use when the user gives a short idea, question or topic and wants a Short, Reel or 3D explainer video made from it, says "make a short about …", or asks to continue an existing short project. Also plans long-form videos (4-12 min, 16:9, chapters): use it when the user asks for a long video, a full-length or 10-minute video, a documentary or a video essay.
+description: >-
+  Turn a one-line idea into two production-ready 35-90s vertical 3D explainer YouTube Shorts, one in English and one in Tamil, each with its own voiceover and burned-in word-synced captions (plus SRTs). It researches the topic, writes a curiosity-loop script, transcreates it into spoken Tamil, generates 3D keyframes, writes a free image-to-video prompt pack, and renders and QA-checks both videos. Use when the user gives a short idea, question or topic and wants a Short, Reel or 3D explainer video made from it, says "make a short about …", or asks to continue an existing short project. Also plans long-form videos (4-12 min, 16:9, chapters): use it when the user asks for a long video, a full-length or 10-minute video, a documentary or a video essay.
 ---
 
 # Bilingual 3D Explainer Shorts (EN + TA)
@@ -9,7 +10,7 @@ One line in, two finished 9:16 Shorts (35-90 s, **hard cap 90 s**) out: `final/<
 The look follows `YT_VIDEOS/References/`: realistic game-engine 3D, teal/cyan grade, an always-moving camera, 2-3s shots,
 whip/zoom transitions, glowing number/icon overlays, and 2-3 word white captions.
 **Budget is $0.** Shots come from three visual sources: code-built 3D (Claude), **code animation** (Claude: layered Canvas illustration, code-animation-direction skill)
-and Nano Banana (you make the stills in the Gemini app / AI Studio, free, from a prompt sheet), the voices come from the ElevenLabs free tier or the free Microsoft Edge voices (`config.json → voice.provider`; references/voice-and-captions.md §Providers), hero clips come from free web tools
+and Nano Banana (you make the stills in the Gemini app / AI Studio, free, from a prompt sheet), narration can come from recorded takes or the configured voice provider, hero clips come from free web tools
 (added by the user by hand), and Remotion renders.
 
 Paths: `SK=YT_VIDEOS/.claude/skills/bilingual-3d-shorts`, scripts in `$SK/scripts` (run them with `python3`, cwd = scripts),
@@ -163,6 +164,9 @@ Do not wait idle. If the user says skip, or wants a preview first, go straight o
 Clips can be added later and only Stages 6-7 need re-running.
 
 ## Stage 5: Voices
+Use [natural bilingual narration](references/voice-and-captions.md#natural-bilingual-narration) to audition, direct, lock, and review both takes.
+For a recorded or manually assembled take, provide the same audio and timing files before running the timeline stage.
+
 `python3 voice.py render <slug>` renders both languages with the configured provider (`--provider edge|elevenlabs`
 for one run), checking ElevenLabs credits first. If ElevenLabs runs out, offer the free edge voice
 (audition first: `voice.py sample "<line>" --lang ta --provider edge --out /tmp/x.mp3`).
@@ -231,6 +235,8 @@ This makes every Short better than the last one. Do it even when the project wen
 6. **Report** to the user in 3-6 lines: the lessons added or refined, any rule promoted (file and section), and any code changes proposed.
 
 ## Long-form mode (4-12 min videos)
+For an all-code landscape film, use [code-animation-long](../code-animation-long/SKILL.md) for the render and QA path. The planning stages below also apply.
+
 For a long video, read `references/long-form-playbook.md` in full first. It has the teardown of the reference video, the
 research, the structure template and the `outline.json` format. A long video is **planned before it is scripted**: chapters, time
 budget, open loops, re-hooks, recurring cast and sets, and the voice-credit budget are agreed at Gate L, then `beats.json` is
@@ -269,7 +275,7 @@ seconds, the character caps). Then **Gate 1** as usual, showing the script chapt
 After the voices, re-run `project.py plan <slug>`: it writes `final/chapters_<lang>.txt` from the real audio, for the video description.
 Stage 9 also records long-form lessons in learnings.md under their own heading.
 
-**Not built yet (propose these as code changes before a long video reaches Stage 3; don't improvise them):**
+**Shared hybrid long-form path gaps.** The separate all-code renderer above supplies landscape visuals, code cards and bilingual chapter timing. The generic mixed-source workflow still has these gaps:
 - a 16:9 render path. Remotion's composition, captions and overlays, `keyframes.py` (9:16 crop) and the anim 5 s 1080x1920
   slots are all portrait today, and `qa.py` checks `video.width/height`.
 - chapter cards, black text cards and date/place tags drawn by `timeline.py`. Today `chapter_card` is only printed in `script_<lang>.txt`.

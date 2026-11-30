@@ -36,7 +36,7 @@
         "use_speaker_boost": true,
         "speed": 1.04
       },
-      "chars_per_sec": 14.57
+      "chars_per_sec": 15.2
     },
     "ta": {
       "voice_id": "JBFqnCBsd6RMkjVDRZzb",
@@ -48,7 +48,7 @@
         "use_speaker_boost": true,
         "speed": 1.02
       },
-      "chars_per_sec": 14.27
+      "chars_per_sec": 15.02
     },
     "edge": {
       "note": "Microsoft Edge online voices (edge-tts). The *Multilingual* voices return no audio (2026-11-28); audition with voice.py sample --provider edge",

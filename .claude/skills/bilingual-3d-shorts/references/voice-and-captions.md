@@ -1,5 +1,15 @@
 # Voice & captions
 
+## Natural bilingual narration
+
+1. **Write for speech.** Read each English and Tamil draft aloud before locking it. Transcreate Tamil in the register a fluent speaker would use to tell this story. Shorten clauses that are hard to say in one breath. Make a pronunciation list for names, places, unfamiliar terms, and numbers.
+2. **Audition and direct the read.** Prefer a recorded human performance when the project has access to a suitable narrator. Apply the same direction to synthetic voices. Audition a representative passage in each language before doing the full take. Use the hook and one tonal turn for a Short, or about 30–45 seconds for a long video. Include a quiet line, a shift in emphasis, and a proper name where the script has one. Listen with the picture off. Mark where a thought needs a breath, which word deserves stress, and where the scene should speak for itself. Keep performance notes separate from the text sent to speech synthesis unless the provider explicitly supports them.
+3. **Keep the performance continuous.** Record or generate a Short in one continuous take per language when possible. For a long video, work in complete chapters or sustained sections with consistent voice, mic distance, room tone, and level. If a line needs a pickup, redo it with the sentence before and after it so the pitch, pace, and energy can carry through the edit. Preserve breaths and pauses that help the story land. Fix distracting stalls, clipped breaths, and abrupt changes in delivery.
+4. **Lock and align the voice.** Finish edits and any speed changes before aligning the spoken transcript to the final narration. For recorded takes or assembled chapters, run forced alignment against the assembled audio or verify and offset the chapter timings to that audio. The pipeline consumes `audio/<lang>/vo.mp3` and `words.json` with audio duration, word timings, and beat spans for each language. Rebuild timing, captions, chapter markers where applicable, and the picture timeline whenever the narration changes.
+5. **Listen to both finished cuts.** Check the hook, turns, names, and pauses with a fluent listener where one is available. Listen through the narration on its own for flow, then check that captions, scene actions, and music follow the performance in the finished cut. Transcription and timing checks cover words and sync. Record when pronunciation or delivery still needs a listening review.
+
+For example, read “A year later, a memorial opened at Lethpora” plainly. Then leave a beat before “It carries forty names.” The pause gives the viewer time to look at the wall.
+
 ## Providers (config.json → voice.provider; voice.<lang>.provider for one language; `voice.py … --provider` for one run)
 Both write the same `audio/<lang>/vo.mp3` + `words.json` (one entry per script word, mapped to beats), so the timeline,
 captions and QA don't care which one made the voice. words.json records `provider` and `timing`.
@@ -67,5 +77,4 @@ Tested 2026-11-28 (scratch fixtures, no project):
   (`captions.highlight_color` #FFD43B), centered at 70% height
   (keeps clear of the Shorts title/description area and the right-side action buttons).
 - Tamil uses Noto Sans Tamil (Google Fonts, loaded by Remotion → Chromium/HarfBuzz shaping = correct conjuncts and vowel signs).
-- `final/<slug>_<lang>.srt` is also written: upload the *other* language's SRT as a CC track on each video
-  (Tamil video gets English CC and vice versa).
+- Pair each `final/<slug>_<lang>.srt` with the cut it was timed to. For a translated subtitle track, translate the captions and time them against the destination cut.
