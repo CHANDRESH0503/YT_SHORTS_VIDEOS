@@ -4,8 +4,8 @@
   python3 make_luts.py            # (re)write all four: teal, warm-sunlit, night, neutral
   python3 make_luts.py --sheet    # also write qa/lut_sheet.png in the scratch dir given by --out (a ramp + hue swatches per LUT)
 
-Generated here so no third-party LUT licences are involved. The 3D engines (faceless-shorts deep-dive, night-file,
-tall-tale) apply them after tone mapping (core/film.js); faceless.py copies the video's LUT into the project.
+Generated here so no third-party LUT licences are involved. Remotion applies the
+video's grade preset; the LUTs are kept for code3d scenes that want an in-engine film look.
 Each look = gentle filmic S-curve + split-tone (shadows / highlights pushed toward two hues, weighted by luma)
 + saturation, kept small so whites stay white and skin stays skin.
 """

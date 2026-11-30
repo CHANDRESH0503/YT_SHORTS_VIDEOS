@@ -28,12 +28,11 @@ AUDIO_EXTS = (".wav", ".mp3", ".m4a", ".aac", ".ogg")
 
 
 def pick_grade(beats: dict, cfg: dict) -> tuple[str, dict]:
-    """One colour grade per video: visual_plan.grade, else the faceless style's default, else teal."""
+    """One colour grade per video: visual_plan.grade, else the default for the plan's mode (grade_by_mode), else teal."""
     presets = cfg.get("grade_presets") or {}
     vp = beats.get("visual_plan") or {}
-    by_style = cfg.get("grade_by_style") or {}
-    name = vp.get("grade") or (by_style.get(vp.get("faceless_style")) if vp.get("mode") in ("faceless", "hybrid")
-                               and vp.get("faceless_style") else None) or by_style.get("_default", "teal")
+    by_mode = cfg.get("grade_by_mode") or {}
+    name = vp.get("grade") or by_mode.get(vp.get("mode")) or by_mode.get("_default", "teal")
     if name not in presets:
         if vp.get("grade"):
             die(f"visual_plan.grade '{name}' not in config.grade_presets ({', '.join(presets)})")
@@ -433,10 +432,6 @@ def build(slug: str, lang: str, cfg: dict) -> dict:
             music[-1]["dur"] = total - music[-1]["from"]
 
     cap = cfg["captions"]
-    # clip already graded in-engine (film.js LUT) for every shot -> Remotion's tint only unifies
-    if segs and all(sg["clip"] for sg in segs) and grade.get("engine") and (pdir / "faceless" / "look.json").exists() \
-            and (beats.get("visual_plan") or {}).get("mode") == "faceless":
-        grade = {**grade, "tint_opacity": round(grade.get("tint_opacity", 0) * grade.get("in_engine_tint_scale", 1), 3), "in_engine": True}
     grade = {k: v for k, v in grade.items() if k not in ("engine", "in_engine_tint_scale")}
     return {
         "lang": lang, "fps": fps, "width": V["width"], "height": V["height"], "durationInFrames": total,

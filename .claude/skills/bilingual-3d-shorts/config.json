@@ -36,7 +36,7 @@
         "use_speaker_boost": true,
         "speed": 1.04
       },
-      "chars_per_sec": 15.25
+      "chars_per_sec": 14.57
     },
     "ta": {
       "voice_id": "JBFqnCBsd6RMkjVDRZzb",
@@ -48,7 +48,7 @@
         "use_speaker_boost": true,
         "speed": 1.02
       },
-      "chars_per_sec": 14.64
+      "chars_per_sec": 14.27
     },
     "edge": {
       "note": "Microsoft Edge online voices (edge-tts). The *Multilingual* voices return no audio (2026-11-28); audition with voice.py sample --provider edge",
@@ -235,13 +235,8 @@
       "accent": "#FFD43B"
     }
   },
-  "grade_by_style": {
-    "deep-dive": "warm-sunlit",
-    "tall-tale": "warm-sunlit",
-    "night-file": "night",
-    "inside-out": "neutral",
-    "stick-story": "neutral",
-    "paper-atlas": "neutral",
+  "grade_by_mode": {
+    "anim": "neutral",
     "_default": "teal"
   },
   "hook": {
@@ -275,7 +270,7 @@
     "whoosh_under_voice": 0.45,
     "min_sentence_words": 4
   },
-  "grade_presets_note": "engine = the in-engine film look for code-rendered 3D (faceless deep-dive/night-file/tall-tale): tone map, LUT (assets/luts, make_luts.py), lut_mix, halation 0..1, ca px. faceless.py writes it to faceless/look.json. Remotion's tint is scaled by in_engine_tint_scale when every shot is code-rendered. Tone map: ACES + LUT tested best on deep-dive sets (2026-11-28); AgX came out flat and muddy, so use it only per video via visual_plan.film {\"tonemap\": \"agx\"} for scenes with blown saturated lights.",
+  "grade_presets_note": "engine = optional in-engine film look (tone map, LUT from assets/luts via make_luts.py, lut_mix, halation, ca) for code3d scenes; Remotion always applies the preset's tint, vignette, contrast and grain.",
   "polish": {
     "static_energy": 0.8,
     "monotony_ratio": 0.2,

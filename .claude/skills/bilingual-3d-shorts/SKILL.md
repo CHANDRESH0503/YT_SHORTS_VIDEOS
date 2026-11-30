@@ -8,7 +8,7 @@ description: Turn a one-line idea into two production-ready 35-90s vertical 3D e
 One line in, two finished 9:16 Shorts (35-90 s, **hard cap 90 s**) out: `final/<slug>_en.mp4` and `final/<slug>_ta.mp4`, plus SRTs, thumbnails and metadata.
 The look follows `YT_VIDEOS/References/`: realistic game-engine 3D, teal/cyan grade, an always-moving camera, 2-3s shots,
 whip/zoom transitions, glowing number/icon overlays, and 2-3 word white captions.
-**Budget is $0.** Shots come from three visual sources: code-built 3D (Claude), the **faceless-shorts** engines (Claude, in code)
+**Budget is $0.** Shots come from three visual sources: code-built 3D (Claude), **code animation** (Claude: layered Canvas illustration, code-animation-direction skill)
 and Nano Banana (you make the stills in the Gemini app / AI Studio, free, from a prompt sheet), the voices come from the ElevenLabs free tier or the free Microsoft Edge voices (`config.json → voice.provider`; references/voice-and-captions.md §Providers), hero clips come from free web tools
 (added by the user by hand), and Remotion renders.
 
@@ -21,7 +21,7 @@ projects in `YT_VIDEOS/projects/<slug>/`. Read these when you reach the step tha
 ## Invocation
 - `/bilingual-3d-shorts <one-line idea>` starts a new project.
 - `/bilingual-3d-shorts continue <slug>` resumes. Run `python3 project.py status <slug>` and continue from the first incomplete stage
-  (`faceless_renders_missing` lists faceless shots that still need `faceless.py --export`).
+  (`anim_renders_missing` lists anim shots that still need `anim.py --export`).
   If every stage is done but `projects/<slug>/retro.md` is missing, run Stage 9.
 - `/bilingual-3d-shorts long <idea> [minutes]` (or any request for a video over ~3 min) starts a **long-form** project: see
   "Long-form mode" below. `continue <slug>` on a project with `outline.json` resumes there too.
@@ -70,18 +70,18 @@ Write `beats.json` following script-playbook §2, §2b and §4 and style-guide (
 - Each shot needs a concrete `scene`, `asset_refs`, a `camera_move` (never the same one twice in a row) and `lighting_camera`.
   Hero shots also need a `motion_prompt`. Add 4-7 `overlay`s with triggers that appear in both languages.
 **Visual source decision (required):** before validating, score every shot against `references/visual-source-decision.md` and pick
-one of three sources. Set `"source": "code3d" | "faceless" | "nano"` and a one-line `source_reason` on every shot, plus a top-level
-`visual_plan` {mode: code3d|faceless|nano|hybrid, reason, and `faceless_style` when any shot is faceless}.
+one of three sources. Set `"source": "code3d" | "anim" | "nano"` and a one-line `source_reason` on every shot, plus a top-level
+`visual_plan` {mode: code3d|anim|nano|hybrid, reason}.
 - `code3d`: precision, process and geometric subjects (custom three.js scenes).
-- `faceless`: stylised people, bodies and stories, using a **faceless-shorts** style (`deep-dive`, `night-file`, `inside-out`,
-  `stick-story`, `paper-atlas` or `tall-tale`; one style per video). Read that style's `STYLE.md` before choosing.
+- `anim`: stories, people, places, legends, atmosphere and motion graphics, drawn as layered Canvas illustration with the
+  [code-animation-direction skill](../code-animation-direction/SKILL.md) (one project art kit per video). The only
+  code-drawn animation style in this pipeline (faceless-shorts was removed on 2026-11-30).
 - `nano`: anything that must look photoreal. A realistic (photoreal) person, face, animal, food or landscape is always `nano`.
-Keep code3d + faceless within the ~90 min build budget. If code3d or faceless shots are few (1-2), use nano instead.
+Keep code3d + anim within the build budget. If code3d or anim shots are few (1-2), use nano instead.
 **Look and sound fields (required for quality):**
 - `visual_plan.grade`: one colour grade for the whole video: `teal` | `warm-sunlit` | `night` | `neutral` (`config.grade_presets`).
-  If you leave it out, timeline.py picks it from `faceless_style` (deep-dive and tall-tale → warm-sunlit, night-file → night,
-  the 2D styles → neutral) or uses teal.
-- `cast` when any shot is faceless: `{"hero": {"skin", "shirt", "pants", "shoes", "hair", "iris"}}`, the same person in every shot.
+  If you leave it out, timeline.py picks it from `config.grade_by_mode` (anim → neutral, otherwise teal).
+- `cast` when any shot is anim (each character's colours, read from `src/cast.js`): `{"hero": {"skin", "shirt", "pants", "shoes", "hair", "iris"}}`, the same person in every shot.
 - `music_mood`, and on one shot per mechanism beat `"sfx": [{"name": "crack", "trigger": {"en": "…", "ta": "…"}}]`.
   The name is a file in `assets/sfx/foley/` (assets/DOWNLOADS.md); the sound lands on the trigger word.
   Layer 2-3 sounds in each mechanism beat (style-guide §Sound design: ≥ 3 deliberate sounds per 10 s).
@@ -103,60 +103,58 @@ Show the user:
   (`python3 voice.py credits`); the edge voice has no limit
 - 2-3 key sources
 - the `music_mood`, and which track it will use (or that the folder is empty)
-- the **visual plan**: mode, which shots are code-built 3D, which are faceless-shorts (and which style), and which you make in Nano Banana (with counts), and the one-line reason
+- the **visual plan**: mode, which shots are code-built 3D, which are code animation (anim), and which you make in Nano Banana (with counts), and the one-line reason
 
 Ask for approval or edits. **Do not spend credits before approval.**
 
-## Stage 3: Keyframes (code-built 3D and faceless-shorts first, then Nano Banana)
+## Stage 3: Keyframes (code-built 3D and code animation first, then Nano Banana)
 **3a. Code-built shots** (`source: code3d`): Claude builds these as three.js + Remotion scenes and renders each to
 `clips/Sxx.mp4` (5s) plus `keyframes/Sxx.png`. Reference: `projects/how-a-7-segment-display-works/scenes3d/`.
 
-**3a-2. Faceless-shorts shots** (`source: faceless`), built by Claude with the faceless-shorts skill's engine (skip if there are none):
-1. Read `../faceless-shorts/styles/<faceless_style>/STYLE.md` in full and look at its `style-sheet.png`. Do **not** run the
-   faceless-shorts setup.sh, voice.py, words.py or mix.py: only its visual engine is used (Node 22+ and a Chrome; `doctor.py` shows
-   "faceless-shorts engine ... ready", using Remotion's Chrome for Testing when Chrome isn't installed).
-2. `python3 faceless.py <slug>` copies the style's example engine to `projects/<slug>/faceless/` and gives every faceless shot a silent,
-   caption-free 5 s slot. It prints the slot list (`L(k) = Sxx: scene`) and writes `faceless/slots.json`.
+**3a-2. Code-animation shots** (`source: anim`), drawn by Claude on the Canvas engine of the
+[code-animation-direction skill](../code-animation-direction/SKILL.md) (skip if there are none):
+1. Read that skill's SKILL.md and `references/production-guide.md` in full. The engine needs Node 22+ and a Chrome (`doctor.py`
+   shows "code-animation engine ... ready", using Remotion's Chrome for Testing when Chrome isn't installed).
+2. `python3 anim.py <slug>` copies the engine to `projects/<slug>/anim/` (once) and gives every anim shot a silent, caption-free
+   5 s slot. It prints the slot list (`L(k) = Sxx: scene`) and writes `anim/slots.json`, `src/slots.js` and `src/cast.js`.
    **Time the shots to the real cut first:** run Stage 5 (voices) now, then run `timeline.py` on a scratchpad copy of the project
-   (beats.json, audio, brand, plus placeholder `keyframes/Sxx.png`) and read each shot's real length (often 1.1-4.4 s, not 5 s)
+   (beats.json, audio, brand, plus placeholder `keyframes/Sxx.png`) and read each shot's real length (often 1.1-4.6 s, not 5 s)
    and where its trigger words land. Every clip plays from its frame 0 at the shot's start, so the key action must happen
    within the shot's real length. Triggers often land in the neighbouring shot (shots split a beat evenly), so make events
-   continuous (repeated taps, staggered pops, a draw-on that runs most of the shot) rather than a single hit.
-3. Rewrite `faceless/src/shots.js`: one shot per slot, `add({ id: 'Sxx', at: L(k), draw(lt, d, t, blit) {...} })`, reusing the style's
-   kit (sets, `Human`, x-ray, look2d), with `new Human(CAST.hero)` from `./cast.js` and a facial reaction (`brow`, `mouth`) in every
-   real-world shot of the hero. Follow the shot's `scene` and `camera_move`. Don't use `Wd()` (no words here),
-   and don't draw captions or text pills over the lower third: Remotion adds captions and overlays.
+   continuous rather than a single hit.
+3. Grow the project art kit `anim/src/art.js` (the engine ships a starter: sky, weather, water, a parametric figure with poses
+   and face controls, set pieces, light, finish) and write `anim/src/shots.js`: one `shot('Sxx', (lt, t) => {...})` per slot,
+   a linear `camera()` over the whole shot (~0.3 zoom change, so polish doesn't flag it static) and `layer()` parallax.
+   Build **one representative shot first** and look at it before the rest. Follow the shot's `scene` and `camera_move`; don't
+   draw captions or text pills over the lower third (Remotion adds captions and overlays). Never use canvas `ctx.filter`:
+   it deadlocks the export.
    **Safe zone for the first shot:** keep its subject between y ≈ 700 and y ≈ 1250 of the 1920-px clip. The hook title band
    (around 22% height) plus Remotion's own ~10% push-in hide anything higher, and captions sit at 70%.
-   **Film and motion:** use the [faceless realistic motion guide](../faceless-shorts/references/realistic-motion.md) to stage
-   weight, contact and secondary motion. Use camera helpers such as `dolly` or `orbitAround` where they clarify the action.
-   Use `spring` and `squash` for objects that visibly flex or rebound. Read the shot's fx with
-   `fx('Sxx')` and apply `lt = ramp(lt, fx('Sxx').ramp)` and `focus: focusPull(lt, fx('Sxx').focus_pull, <default>)`;
-   for a `pin` overlay call `pin('<id>', vec3)` right after `E.render`. `faceless.py` writes `look.json` (the grade's LUT,
-   halation, CA) so the clips come out already graded; an older `faceless/` copy prints how to upgrade it.
-4. `python3 faceless.py <slug> --check` (must print CHECK OK). Iterate on single frames with
-   `node tools/capture.mjs frames review/f "<t>"` inside `faceless/`, and look at them.
-5. `python3 faceless.py <slug> --export --mb 4` renders every faceless shot to `clips/Sxx.mp4` (5 s, 1080x1920, 30 fps) + `keyframes/Sxx.png`,
-   with real motion blur (~35 s per shot). Use it without `--mb` for quick drafts.
-   Re-export one shot with `--only S04`. No GPU: put `SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024'` in front of the command (slow, so tell the user).
+   **Film and motion:** use the skill's [motion guide](../code-animation-direction/references/realistic-motion.md) for weight,
+   contact and follow-through.
+4. `python3 anim.py <slug> --check` (must print CHECK OK). Iterate on single frames with
+   `node tools/capture.mjs frames review/f "<t>"` inside `anim/` (slot k starts at 0.5 + 5k s), and look at them.
+5. `caffeinate -dims python3 anim.py <slug> --export --mb 4 --only Sxx` renders shots to `clips/Sxx.mp4` (5 s, 1080x1920, 30 fps)
+   + `keyframes/Sxx.png` with real motion blur (~30-75 s per shot). Export one shot per call so a hang costs one shot; drop
+   `--mb` for quick drafts.
 
 **3b. Nano Banana shots** (`source: nano`), made by the user (skip this if there are none):
 1. Run `python3 keyframes.py <slug>`. It writes `keyframes/NANO_BANANA.md`: one ready-to-paste prompt per asset reference sheet and per
-   nano shot (code3d and faceless shots are listed as "skip"), with the exact filename and which reference image to upload. Give the user the path.
+   nano shot (code3d and anim shots are listed as "skip"), with the exact filename and which reference image to upload. Give the user the path.
 2. **Wait for the user** to drop the frames in. Never call an image API.
 3. When the user says `continue <slug>`, run `python3 keyframes.py <slug> --check`. It renames loose names (`s1.png`, `S01 (1).jpg`),
    centre-crops to 9:16, normalises to a 1404x2496 PNG (1.3x, lanczos + light sharpen, so push-ins stay crisp; originals kept in `keyframes/originals/`), flags low-resolution frames and builds
-   `qa/keyframes_sheet.jpg` across all sources. It exits non-zero while any nano frame is missing or any code3d or faceless shot is unrendered.
+   `qa/keyframes_sheet.jpg` across all sources. It exits non-zero while any nano frame is missing or any code3d or anim shot is unrendered.
 4. View the contact sheet. Flag clear failures with a fix for that shot's prompt: text or letters in the image, a visible watermark,
    broken anatomy, the wrong subject, a mismatched world, a frame that lost its subject in the 9:16 crop, or a look that clashes with the 3D
-   or faceless shots. For faceless shots, also ask the faceless-shorts QA questions (one visual mode per shot, props move with what
-   holds them, nothing in the caption zone).
+   or anim shots. For anim shots, also check: one visual mode per shot, props move with what holds them, the same character
+   proportions and palette in every shot, nothing in the caption zone.
 
 ### GATE 2: look approval (stop and wait)
 Show the contact sheet path and your notes. Ask which shots to redo, if any. The user replaces `keyframes/Sxx.png` and you re-run `--check`.
 
 ## Stage 4: Prompt pack (hybrid clips)
-Run `python3 prompt_pack.py <slug>` (code3d and faceless shots are skipped because they already have clips). Give the user the path of `prompt_pack.md` and a short summary of the steps: which hero shots
+Run `python3 prompt_pack.py <slug>` (code3d and anim shots are skipped because they already have clips). Give the user the path of `prompt_pack.md` and a short summary of the steps: which hero shots
 need clips, which free tools to use (free-video-tiers.md), and the exact filenames.
 
 ### GATE 3 (optional)
@@ -187,7 +185,7 @@ for one run), checking ElevenLabs credits first. If ElevenLabs runs out, offer t
    "Subscribe" button. It is visual only (no extra voice credits) and its length is already in the duration budget. Never skip it.
 3. **Deep Polish (Stage 6b, required):** `python3 render.py <slug> --preview`, then `python3 polish.py <slug>`. Read
    `qa/polish_<lang>.md` and view `qa/polish_sheet_<lang>.jpg` (before/after every cut). Fix every HIGH and the real MED
-   items (static or washed-out shots: re-export with `faceless.py --export --only Sxx`; thin sound: add foley / ambience;
+   items (static or washed-out shots: re-export with `anim.py --export --only Sxx`; thin sound: add foley / ambience;
    a number with nothing on screen: add an infographic), re-run timeline.py, and repeat once. Say at Gate 4 what was left and why.
 4. `python3 render.py <slug>` renders both languages at 1080x1920, normalizes loudness, and writes the SRTs and thumbnails. It takes a few minutes per language on an M4.
 
@@ -248,8 +246,8 @@ Pick the length the story needs. Never pad to reach 8:00 for mid-roll.
 **L2. Outline → `outline.json`** (playbook §3, §7): the cold open (most dramatic moment, stakes, dramatic irony, the central question),
 3-7 chapters (2-5 word card title, goal, but/therefore turn, analogy, re-hooks, numbers, skits, sets, cliffhanger, est_sec),
 the midpoint twist (35-70 %), open loops (each closed in a later chapter), the ending (resolution, what it means for the viewer,
-callback to the cold-open image, final line), the recurring cast/sets/motifs, the visual plan (playbook §4, usually faceless
-`tall-tale` + `paper-atlas` maps + a few nano heroes) and 2-3 Shorts cut-downs.
+callback to the cold-open image, final line), the recurring cast/sets/motifs, the visual plan (playbook §4, usually anim
+illustration + anim maps + a few nano heroes) and 2-3 Shorts cut-downs.
 Run `python3 project.py plan <slug>` until `ok: true`. It writes `plan.md`: chapter map, re-hook map, estimated YouTube chapters,
 mid-roll break points (8:00+), the production budget (words, shots, sets, voice characters per language), and the warnings.
 
@@ -272,14 +270,14 @@ After the voices, re-run `project.py plan <slug>`: it writes `final/chapters_<la
 Stage 9 also records long-form lessons in learnings.md under their own heading.
 
 **Not built yet (propose these as code changes before a long video reaches Stage 3; don't improvise them):**
-- a 16:9 render path. Remotion's composition, captions and overlays, `keyframes.py` (9:16 crop) and the faceless 5 s 1080x1920
+- a 16:9 render path. Remotion's composition, captions and overlays, `keyframes.py` (9:16 crop) and the anim 5 s 1080x1920
   slots are all portrait today, and `qa.py` checks `video.width/height`.
 - chapter cards, black text cards and date/place tags drawn by `timeline.py`. Today `chapter_card` is only printed in `script_<lang>.txt`.
 - a long-form publish kit (16:9 thumbnail, chapters in the description).
 
 ## Hard rules
-- Requests for a Short in this workspace go through this pipeline (EN + TA). The faceless-shorts skill is used only as the
-  `faceless` visual source, never as a separate end-to-end path, unless the user asks for a standalone faceless-shorts video.
+- Requests for a Short in this workspace go through this pipeline (EN + TA). Code-drawn animation is always the `anim` source
+  (code-animation-direction); the faceless-shorts styles were removed and are not used.
 - $0: never call paid APIs or add paid services. If a free source fails, report it and offer the manual drop-in path.
 - No real people's likenesses, celebrities, logos, brand names, or another creator's name or branding, in prompts, titles or metadata.
 - Facts must trace to research.md sources. Medical and safety topics are explanatory only.

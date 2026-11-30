@@ -1,7 +1,7 @@
 # Long-form playbook (4-12 min videos)
 
 Read this for any request for a long video (over ~3 minutes, "a full video", "a documentary", "a 10-minute video").
-Long-form is a **format** of this pipeline: same EN + TA outputs, same visual sources (code3d / faceless / nano), same voice,
+Long-form is a **format** of this pipeline: same EN + TA outputs, same visual sources (code3d / anim / nano), same voice,
 timeline, polish and QA stages, but it is **planned first in `outline.json`** (chapters, time budget, open loops, re-hooks,
 recurring cast and sets, production budget) and approved at **Gate L** before any `beats.json` is written.
 Limits live in `config.json → long_form` and apply when `beats.json` / `outline.json` has `"format": "long"`.
@@ -86,8 +86,8 @@ Measured craft rules:
 - **Aspect 16:9 (1920x1080).** YouTube long-form is landscape. Keep Shorts at 9:16.
 - **Budget comes from reuse.** 150-240 shots cannot each be a new world. Plan **4-8 recurring sets** and a **cast bible**
   (`recurring.cast`, the same look in every shot), plus 1-3 **motifs** (a prop or line that comes back). Every chapter names
-  the sets it uses. The faceless-shorts engines fit best: `tall-tale` (flat 2D cartoon people in a 3D world, the closest
-  match to the reference), `night-file` (spy/crime scenes), `paper-atlas` (maps, dates, routes), `inside-out` (mechanism cutaways).
+  the sets it uses. Code animation (`anim`, code-animation-direction) fits best: one project art kit draws the cast, the sets,
+  maps with dates and routes, and mechanism cutaways in one consistent illustrated look.
   Use `nano` for the few photoreal hero stills, and `code3d` for mechanisms and data.
 - **Cheap interrupts** for long-form: black **text cards** (one punch line or number each, about every 20-40 s), **date/place tags**
   on every time jump, **maps** with a route line, infographic overlays for every number, and **chapter cards** (2-3 s).
@@ -129,7 +129,7 @@ Measured craft rules:
   "ending": {"resolution": "…", "you_angle": "what it means for the viewer", "callback": "the cold-open image again",
              "final_line": "…", "est_sec": 40},
   "recurring": {"cast": [{"id": "hero", "who": "…", "look": "…"}], "sets": [{"id": "diner", "desc": "…"}], "motifs": ["the empty chair"]},
-  "visual_plan": {"mode": "faceless|hybrid|…", "faceless_style": "tall-tale", "reason": "…"},
+  "visual_plan": {"mode": "anim|hybrid|…", "reason": "…"},
   "shorts_cutdowns": [{"chapter": "C2", "hook": "…"}]
 }
 ```

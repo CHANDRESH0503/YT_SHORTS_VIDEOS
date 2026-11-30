@@ -1,6 +1,6 @@
 # Free image-to-video options for hero shots (manual, $0)
 
-Only for `nano` hero shots (code3d and faceless shots already move). Free allowances change often: the numbers below are
+Only for `nano` hero shots (code3d and anim shots already move). Free allowances change often: the numbers below are
 from Nov 2026 roundups, so check each tool's own page. Always use **image-to-video with the keyframe as the start frame**,
 9:16, ~5s, sound off. Save as `clips/<SHOT>.mp4`.
 

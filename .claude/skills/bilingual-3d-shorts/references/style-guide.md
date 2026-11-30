@@ -21,7 +21,7 @@ Measured from the two reference Shorts (ffprobe + frame sampling every 3s):
 - Keep one consistent **world** per video (`beats.world`) – e.g. "bright teal-tiled research lab" – so stills feel like one film.
 - First frame must be visually striking on its own (it is also the thumbnail/scroll-stopper). Shot 1 is the cold open
   (script-playbook §2c): the most extreme image of the video, `hero: true`, never `static_drift`.
-- **One look per video.** Don't mix photoreal `nano` people with stylised `faceless`/`code3d` people in the same video; keep one
+- **One look per video.** Don't mix photoreal `nano` people with stylised `anim`/`code3d` people in the same video; keep one
   hero character (same clothes, hair, skin) in every shot they appear in, one set per beat, and the same key-light direction.
 - **Sound moments:** every mechanism beat has one shot built around an action with a clear, close-up sound.
 

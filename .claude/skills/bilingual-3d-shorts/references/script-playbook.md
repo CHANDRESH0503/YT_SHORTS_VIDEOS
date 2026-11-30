@@ -215,7 +215,7 @@ using the `answer`? Is every "how" followed by a "why"? If not, rewrite that bea
 `hook_text` is required (§2c: the 3-6 word on-screen title from frame 0); `hook_options` holds the 3 candidate hooks shown at Gate 1.
 Optional per shot: `weight` (relative duration within the beat, default 1), `seed`, `background`.
 Top level: `music_mood` (`tension|curious|upbeat|mystery|none`, a folder in `assets/music/`); optional `music` (`"tension/tension-02.mp3"`) picks one exact track;
-`cast` (faceless shots: one consistent person); `visual_plan.grade` (`teal|warm-sunlit|night|neutral`).
+`cast` (anim shots: one consistent look per character); `visual_plan.grade` (`teal|warm-sunlit|night|neutral`).
 Per shot, optional `sfx`: `[{"name": "gulp", "trigger": {"en": "swallow", "ta": "முழுங்க"}, "volume": 0.6, "offset_frames": 0}]`
 (a close-up sound from `assets/sfx/foley/<name>.*`, placed on the trigger word).
 `overlay.text` may be a string (numbers/icons) or `{"en": "...", "ta": "..."}` (labels).
@@ -239,7 +239,7 @@ mechanism beat (the action, a texture, a tail); validate warns below ~1 foley ev
   as the camera moves. Needs `pin('beak', vec3)` after `E.render` in that shot of `shots.js` (code-rendered shots only).
 Pick by the claim: a speed / count → counter, a share or level → gauge, A vs B → compare, size → scale, "this part" → pin.
 
-**Film fx for code-rendered shots (`faceless` / `code3d`, read in shots.js with `fx('Sxx')` from core/film.js):**
+**Film fx for code3d shots (anim shots stage their own timing in shots.js):**
 - `event_sec`: when the shot's key action happens (seconds into the shot); re-time it to the trigger word after the voice render.
 - `ramp`: `{"slow": 0.35, "len_sec": 0.6, "at_sec": 2.2}`: slow motion around the event (hits, splashes, bursts). ≤ 2 per video.
 - `focus_pull`: `{"from_m": 3, "to_m": 0.8, "at_sec": 1.5}`: rack focus from the background to the subject on the key word.

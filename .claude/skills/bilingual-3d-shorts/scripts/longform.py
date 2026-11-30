@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import re
 
-from common import LANGS, SOURCES, end_card_sec, faceless_styles, load_config, project_dir
+from common import LANGS, SOURCES, end_card_sec, load_config, project_dir
 
 TITLE_STING_SEC = 2.5   # silent title card after the cold open
 CARD_SEC = 2.5          # each chapter card (the voice pauses under it)
@@ -66,7 +66,7 @@ def outline_skeleton(idea: str, minutes: float, cfg: dict) -> dict:
         "loops": [{"question": "", "opened_in": "cold_open", "closed_in": f"C{n}"}],
         "ending": {"resolution": "", "you_angle": "", "callback": "", "final_line": "", "est_sec": ending},
         "recurring": {"cast": [], "sets": [], "motifs": []},
-        "visual_plan": {"mode": "", "faceless_style": "", "reason": ""},
+        "visual_plan": {"mode": "", "reason": ""},
         "shorts_cutdowns": [],
     }
 
@@ -210,8 +210,6 @@ def check_outline(o: dict, cfg: dict) -> tuple[list[str], list[str], dict]:
     vp = o.get("visual_plan") or {}
     if vp.get("mode") not in (*SOURCES, "hybrid"):
         errs.append(f"visual_plan.mode must be one of {(*SOURCES, 'hybrid')} (references/visual-source-decision.md + playbook §4)")
-    if vp.get("mode") in ("faceless", "hybrid") and vp.get("faceless_style") and vp["faceless_style"] not in faceless_styles():
-        errs.append(f"visual_plan.faceless_style must be one of {faceless_styles()}")
     if o.get("aspect", lf["aspect"]) != lf["aspect"]:
         warns.append(f"aspect {o.get('aspect')} - long-form is {lf['aspect']} (YouTube long-form is landscape)")
     if not o.get("shorts_cutdowns"):
@@ -277,7 +275,7 @@ def cmd_plan(a):
     lines += ["## Production budget", f"- Voice: ~{b['chars_en']} characters EN ({b['voice_en']}) + ~{b['chars_ta']} TA ({b['voice_ta']}) "
               f"= ~{b['chars_total']} (ElevenLabs: ~{lf['voice_free_chars_month']} free a month, ≤ 10,000 per take; edge: no limit)",
               f"- Shots: ~{b['shots']} at ~{lf['avg_shot_sec']} s; sets: {b['sets']}; cast: {len((o.get('recurring') or {}).get('cast') or [])}",
-              f"- Visual plan: {(o.get('visual_plan') or {}).get('mode')} {(o.get('visual_plan') or {}).get('faceless_style') or ''} "
+              f"- Visual plan: {(o.get('visual_plan') or {}).get('mode')} "
               f"- {(o.get('visual_plan') or {}).get('reason', '')}", ""]
     if o.get("shorts_cutdowns"):
         lines += ["## Shorts cut-downs"] + [f"- {s.get('chapter')}: {s.get('hook')}" for s in o["shorts_cutdowns"]] + [""]

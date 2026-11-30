@@ -149,7 +149,7 @@ export const Label: React.FC<{children: React.ReactNode; lang: Lang; size?: numb
 	</div>
 );
 
-// tiny stick person (faceless trader)
+// tiny stick person (trader, no face)
 export const Person: React.FC<{x: number; y: number; s?: number; color?: string; o?: number; arms?: number}> = ({x, y, s = 1, color = C.cyan, o = 1, arms = 0}) => (
 	<g transform={`translate(${x},${y}) scale(${s})`} opacity={o}>
 		<circle cx={0} cy={-62} r={14} fill="none" stroke={color} strokeWidth={5} />

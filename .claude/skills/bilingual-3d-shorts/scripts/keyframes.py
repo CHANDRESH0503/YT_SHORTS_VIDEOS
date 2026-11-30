@@ -67,7 +67,7 @@ def write_pack(pdir: Path, beats: dict, cfg: dict) -> Path:
             L += [f"### `{stem}.png` - {done(stem)}", "```", build_asset_prompt(beats, a, cfg), "```", ""]
     code = [s["id"] for _, s in iter_shots(beats) if s.get("source") in CODE_SOURCES]
     if code:
-        L.append(f"\n> Built by Claude in code (code3d / faceless-shorts) - **skip these**: {', '.join(code)}\n")
+        L.append(f"\n> Built by Claude in code (code3d / anim) - **skip these**: {', '.join(code)}\n")
     L.append("\n## Step 2 - one frame per shot (vertical 9:16)\n")
     for b, s in iter_shots(beats):
         if s.get("source") in CODE_SOURCES:
@@ -217,7 +217,7 @@ def main():
         if res["missing"]:
             die(f"{len(res['missing'])} Nano Banana frame(s) still missing: {' '.join(res['missing'])}", 2)
         if res["code3d_pending"]:
-            die(f"code-rendered shots not done yet: {' '.join(res['code3d_pending'])} - render them first (code3d scenes, or faceless.py --export) -> clips/Sxx.mp4 + keyframes/Sxx.png", 2)
+            die(f"code-rendered shots not done yet: {' '.join(res['code3d_pending'])} - render them first (code3d scenes, or anim.py --export) -> clips/Sxx.mp4 + keyframes/Sxx.png", 2)
         return
     pack = write_pack(pdir, beats, cfg)
     shots = [s["id"] for _, s in iter_shots(beats)]

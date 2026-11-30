@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import urllib.request
 
-from common import ASSETS_DIR, LANGS, REMOTION_DIR, ROOT, SKILL_DIR, disk_free_gb, faceless_styles, find_chrome, load_config, load_env
+from common import ASSETS_DIR, LANGS, REMOTION_DIR, ROOT, SKILL_DIR, disk_free_gb, find_chrome, load_config, load_env
 
 
 def check(name, ok, detail="", fix=""):
@@ -77,14 +77,15 @@ def main():
             else:
                 all_ok &= check("ElevenLabs API reachable", False, str(e)[:200])
     check("Keyframes", True, "Nano Banana (manual, free) - keyframes.py writes the prompt sheet")
-    # faceless-shorts engine (source: "faceless") - only needed when a project uses it, so it never FAILs the preflight
-    fs_styles = faceless_styles()
+    # code-animation engine (source: "anim") - only needed when a project uses it, so it never FAILs the preflight
+    from common import ANIM_ENGINE
     node_major = int(subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip().lstrip("v").split(".")[0] or 0) if shutil.which("node") else 0
     chrome = find_chrome()
-    fs_ok = bool(fs_styles) and node_major >= 22 and chrome
-    check("faceless-shorts engine (optional)", True,
-          f"ready - styles: {', '.join(fs_styles)}" if fs_ok else
-          "not usable for source 'faceless': " + ", ".join(x for x, bad in (("skill missing", not fs_styles), (f"node {node_major} < 22", node_major < 22),
+    eng_ok = (ANIM_ENGINE / "tools/capture.mjs").exists()
+    fs_ok = eng_ok and node_major >= 22 and chrome
+    check("code-animation engine (optional)", True,
+          "ready - Canvas engine in code-animation-direction/engine" if fs_ok else
+          "not usable for source 'anim': " + ", ".join(x for x, bad in (("engine missing", not eng_ok), (f"node {node_major} < 22", node_major < 22),
                                                                             ("Google Chrome missing", not chrome)) if bad))
     gi = ROOT / ".gitignore"
     check(".env is git-ignored", gi.exists() and ".env" in gi.read_text(), fix="add '.env' to YT_VIDEOS/.gitignore")

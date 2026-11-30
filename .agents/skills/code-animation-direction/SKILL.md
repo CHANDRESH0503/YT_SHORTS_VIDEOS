@@ -1,16 +1,18 @@
 ---
 name: code-animation-direction
-description: Direct reference-led, code-rendered vertical animation in YT_VIDEOS. Use when a Short needs layered illustration, atmospheric grading, expressive character poses, or timed motion graphics, or when reviewing a reference to improve those techniques.
+description: The code-drawn animation style for YT_VIDEOS Shorts - layered Canvas illustration with its own engine and a project art kit, atmospheric grading, expressive character poses, weather and light, and timed motion graphics. Use for every `anim` shot of a Short, or when reviewing a reference to improve those techniques. Replaces the removed faceless-shorts styles.
 ---
 
 # Code Animation Direction
 
-Use this skill during visual development or when revising a code-rendered Short whose staging, movement, or grade needs work. Read the [production guide](references/production-guide.md) for shot design, implementation, and review. Read the [three-video teardown](references/reference-teardown.md) when selecting techniques from the workspace benchmarks.
+Read the [workspace skill](../../../.claude/skills/code-animation-direction/SKILL.md): it owns the Canvas engine
+(`.claude/skills/code-animation-direction/engine/`), the production guide, the motion guide and the reference teardown.
+Interpret tool names as their Codex equivalents.
 
 1. Choose a direction from the story and the references. Identify what the viewer should look at and what should change at each narration beat. Build one representative shot before expanding to the whole edit.
-2. Reuse the [faceless Shorts engines](../faceless-shorts/SKILL.md). Start with Canvas for illustration or graphic layouts. Use an existing Three.js style when orientation, lighting, or contact needs scene geometry. Keep the visual language in the project's scene code and treat the engine example as a scaffold.
-3. Block the large shapes and story poses first. Add independent layer motion, selective lighting, or a graphic transition when motivated by the shot. Compute pose, camera, and procedural detail from shot-local time so capture can seek and repeat frames. Use the existing realistic-motion guide for contact, weight, and foot plants.
-4. Follow the [bilingual Shorts workflow](../bilingual-3d-shorts/SKILL.md) for channel releases. Use its existing faceless shot source and bridge. Review English and Tamil framing and action timing against the actual timelines. For standalone work, follow the faceless Shorts delivery route.
-5. Inspect the clean preview at normal speed, then step through the cuts, accents, and final holds. Compare a representative revised shot with the reference and the initial draft at phone size before exporting the rest.
+2. Run `python3 anim.py <slug>` from `.claude/skills/bilingual-3d-shorts/scripts/`. It copies the engine into `projects/<slug>/anim/`. Grow `anim/src/art.js` into the video's own art kit and write `anim/src/shots.js`, one shot per slot.
+3. Block the large shapes and story poses first, then the primary change, then secondary motion. Compute everything from shot-local time and stable seeds. Give every shot a linear camera over its whole length (about 0.3 zoom) with parallax layers.
+4. Follow the [bilingual Shorts workflow](../bilingual-3d-shorts/SKILL.md) for channel releases. Run `anim.py <slug> --check`, then export with `caffeinate -dims python3 anim.py <slug> --export --mb 4 --only Sxx`, one shot per call. Never use canvas `ctx.filter`, because it deadlocks the export.
+5. Inspect the clean preview at normal speed, then step through the cuts, accents and final holds. Run `polish.py` after the preview render and fix shots it flags as static.
 
-For a new reference, run `python3 .agents/skills/code-animation-direction/scripts/review_frames.py VIDEO OUTPUT_DIR` from the workspace root. Read the numbered sheets left to right and top to bottom, using `frames.csv` to locate each frame. Use source-resolution sequences for fast details and the original clip for audio. Record the coverage and distinguish visible behavior from your implementation hypothesis.
+For a new reference, run `python3 .claude/skills/code-animation-direction/scripts/review_frames.py VIDEO OUTPUT_DIR` from the workspace root.
