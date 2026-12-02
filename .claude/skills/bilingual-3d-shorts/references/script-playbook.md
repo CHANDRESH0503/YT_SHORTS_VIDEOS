@@ -59,6 +59,25 @@ Rules:
 Research (Nov 2026): 50-60% of viewers who leave do so in the first 3 seconds, and a hook in the first 1-2 seconds keeps
 noticeably more of them. Replays count toward retention, so a loop ending pays off.
 
+**How YouTube judges the opening (research Dec 2026).** Since 31 Mar 2025 every Short that starts playing counts as a
+view (YouTube Help 9082582), even a swipe-by; the old view survives as "engaged views". So the number that matters is
+YouTube Studio's **Viewed vs. Swiped Away** (Content → Shorts → "How many chose to view"). Creator studies and tool
+guides (vidIQ, Paddy Galloway's 3.3B-view study via virvid, gyre, blitzcut; not YouTube's own numbers) put it at
+**≥ 70% good, ≥ 75% strong, < 60% distribution stalls, < 50% the hook is broken**. Some argue the swipe window is
+2 s, not 3, so land the promise by ~2 s where you can. Ask the user for this number after publishing (Stage 9 step 5).
+
+### Frame 0 is the cover (required)
+In the swipe feed the viewer never sees our thumbnail: **the first frame is the thumbnail.** It plays muted for many
+viewers, on a near-black UI, so:
+- **Readable on frame 0:** the hook title is fully visible on the very first frame (Overlay.tsx gives it a punch-in,
+  never a fade or pop from nothing). No black frame, fade-in, logo, title card or establishing wide.
+- **Bright:** the first frame is the brightest, most saturated image of the hook. qa.py warns when frame 0 is dark
+  (YAVG < 60): dark-on-dark melts into the UI. Lift shot 1 or open on a lighter moment.
+- **Already moving:** camera push, moving subject or particles from frame 0. qa.py warns on a static first 0.5 s.
+- **Voice by 0.5 s:** the first word starts within 0.5 s (preroll 0.15 s); no music-only or silent lead-in. qa.py warns.
+- **The extreme moment, not the instrument:** open on the consequence (the ship in the storm), not on the calm object
+  that explains it (the compass on a table). The calm object comes second, as the answer's first clue.
+
 ### The first 2-4 seconds: the three-layer hook (required)
 Creator and tool guides (vidIQ, Opus, CapCut, Social Media Examiner; 2026) agree on one model: the viewer decides in the
 first frame and the first sentence, so **picture, voice and on-screen text must fire together and make the same promise**.
@@ -68,7 +87,10 @@ first frame and the first sentence, so **picture, voice and on-screen text must 
    past 4 s). Tamil too: shorten the Tamil hook first, it runs longer.
 3. **On-screen hook title (`hook_text`, frame 0 → when the spoken hook ends):** 3-6 words for sound-off viewers. It adds
    the stakes or poses the question; it does not repeat the caption word for word (`"Stolen from a bird?"` over the spoken
-   "This bullet train stole its nose from a bird."). timeline.py shows it from frame 0 with a pop; other callouts wait until it clears.
+   "This bullet train stole its nose from a bird."). timeline.py shows it from frame 0, already readable; other callouts wait until it clears.
+   It must be a **question, a claim or the stakes in plain words, never a poetic chapter title**: `"A Needle Against the
+   Storm"` (sounds like a book title, promises nothing) → `"Lost at sea — saved by a needle?"`. Test: would a stranger
+   who sees only this text and frame 0 want the answer?
 4. **Sound on frame 0:** the hook title's pop lands at frame 0, plus a foley `sfx` on the hook shot when the image has a sound.
 
 **Hook formulas** (write 3 in `hook_options`, each a different formula, then pick the strongest for B1; show them at Gate 1):

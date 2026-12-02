@@ -10,8 +10,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 
-from common import LANGS, ROOT, end_card_sec, fmt_cfg, load_beats, load_config, project_dir, run
+from common import LANGS, ROOT, end_card_sec, fmt_cfg, is_long, load_beats, load_config, project_dir, run
 
 
 def probe(f) -> dict:
@@ -104,6 +105,30 @@ def main():
         first_change = segs[1]["from"] / tl["fps"] if len(segs) > 1 else dur
         if first_change > 2.0:
             warns.append(f"first picture change at {first_change:.2f}s (want <= 2.0s: the hook needs a second image fast)")
+        # frame 0 is the feed's first impression (script-playbook §2c "Frame 0 is the cover"): sound, light, motion
+        if words:
+            onset = V["preroll_sec"] + words[0]["start"]
+            if onset > hc.get("voice_onset_max_sec", 0.5):
+                warns.append(f"first spoken word at {onset:.2f}s (want <= {hc.get('voice_onset_max_sec', 0.5)}s: dead air before the hook gets swiped)")
+        if not is_long(load_beats(pdir)):
+            y0 = re.findall(r"YAVG=([\d.]+)", run(["ffmpeg", "-hide_banner", "-i", str(f), "-frames:v", "1", "-vf",
+                                                   "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"]).stderr)
+            if y0:
+                report.append(f"- info: frame-0 brightness (YAVG) {float(y0[0]):.0f}\n")
+                if float(y0[0]) < hc.get("frame0_min_luma", 60):
+                    warns.append(f"frame 0 is dark (YAVG {float(y0[0]):.0f} < {hc.get('frame0_min_luma', 60)}): lift shot 1 or open on a brighter "
+                                 "moment - a dark first frame melts into the dark Shorts UI")
+
+            def gray(t: float) -> bytes:
+                return subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(t, 0):.2f}", "-i", str(f), "-frames:v", "1", "-vf",
+                                       "scale=72:128,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+            g0, g1 = gray(0.0), gray(min(0.5, first_change - 0.05))
+            if g0 and len(g0) == len(g1):
+                motion = sum(abs(a - b) for a, b in zip(g0, g1)) / len(g0)
+                report.append(f"- info: opening motion (frame 0 → 0.5 s, mean pixel change) {motion:.1f}\n")
+                if motion < hc.get("open_min_motion", 2.0):
+                    warns.append(f"the opening is static (mean change {motion:.1f} in the first 0.5 s): shot 1 must already be moving on frame 0 "
+                                 "(camera push, moving subject, particles) - a still first frame invites the swipe")
         if mus and not all(m.get("duckCurve") for m in mus):
             warns.append("music is not ducked under the voice (re-run timeline.py)")
         bl = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(f), "-vf", "fps=2,blurdetect,metadata=print:key=lavfi.blur",

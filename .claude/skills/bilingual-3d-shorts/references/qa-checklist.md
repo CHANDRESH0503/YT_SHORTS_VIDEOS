@@ -8,7 +8,8 @@ Automated (`qa.py`, must all PASS):
 - every spoken word appears in a caption · caption position inside safe area
 - channel end card present at the very end, with that language's logo file
 - background music present (unless `music_mood: "none"`) · caption highlight colour differs from the base colour
-- WARN (fix if you can): first picture change after 2.0s · hook ends after 3 s · narration stalls (pauses > 0.7 s) · music not ducked · >25% of frames soft (blurdetect; threshold
+- WARN (fix if you can): first picture change after 2.0s · hook ends after 3 s · first word after 0.5 s · frame 0 dark
+  (YAVG < 60) · static first 0.5 s (script-playbook §2c "Frame 0 is the cover") · narration stalls (pauses > 0.7 s) · music not ducked · >25% of frames soft (blurdetect; threshold
   `video.soft_blur`, a starting guess: calibrate it on the first real Short) · info lines show grade and foley count
 
 Deep Polish (`polish.py`, Stage 6b, on the preview render; all WARN, thresholds in `config.polish`):
@@ -19,6 +20,8 @@ Deep Polish (`polish.py`, Stage 6b, on the preview render; all WARN, thresholds 
 
 Visual review (Claude views `qa/contact_en.jpg`, `qa/contact_ta.jpg`, `qa/reference_sheet.jpg`):
 - [ ] First frame is striking and readable as a thumbnail
+- [ ] **Frame-0 test:** look at frame 0 alone, small, on a dark background. It is bright, the hook title is fully
+  readable, and it shows the most extreme moment (not the calm explaining object). It is the Short's cover in the feed.
 - [ ] **Muted 3-second test:** watch only 0-3s with the sound off. The picture plus the hook title alone make you curious, and
   the picture changes at least once by 2s. If not, re-order or replace shot 1 (the cold open) or sharpen `hook_text`
 - [ ] **Sound-on 3-second test:** the spoken hook is done by ~3 s, the first frame has a sound, and image, voice and title make the same promise

@@ -36,7 +36,7 @@
         "use_speaker_boost": true,
         "speed": 1.04
       },
-      "chars_per_sec": 15.2
+      "chars_per_sec": 14.71
     },
     "ta": {
       "voice_id": "JBFqnCBsd6RMkjVDRZzb",
@@ -48,7 +48,7 @@
         "use_speaker_boost": true,
         "speed": 1.02
       },
-      "chars_per_sec": 15.02
+      "chars_per_sec": 14.72
     },
     "edge": {
       "note": "Microsoft Edge online voices (edge-tts). The *Multilingual* voices return no audio (2026-11-28); audition with voice.py sample --provider edge",
@@ -247,6 +247,9 @@
     "text_min_sec": 2.0,
     "text_max_sec": 3.5,
     "rehook_every_sec": 15,
+    "voice_onset_max_sec": 0.5,
+    "frame0_min_luma": 60,
+    "open_min_motion": 2.0,
     "banned_openers": [
       "did you know",
       "in this video",

@@ -16,7 +16,12 @@ const Callout: React.FC<{ov: OverlayT; style: Timeline['overlayStyle']; fontFami
 	const s = spring({frame: f, fps, config: {damping: 10, stiffness: 180, mass: 0.7}});
 	const out = interpolate(f, [ov.dur - 8, ov.dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const bob = Math.sin(f / 9) * 8;
-	const glitch = f < 6 ? (f % 2 === 0 ? 6 : -6) : 0;
+	// The hook title is the feed's first impression: fully readable on frame 0 (no fade-in, no pop from nothing, no
+	// glitch), with only a quick punch-in for motion. Other callouts keep the pop-in.
+	const isHook = ov.kind === 'hook';
+	const glitch = !isHook && f < 6 ? (f % 2 === 0 ? 6 : -6) : 0;
+	const scale = isHook ? interpolate(s, [0, 1], [1.12, 1]) : interpolate(s, [0, 1], [0.3, 1]);
+	const tilt = isHook ? 0 : interpolate(s, [0, 1], [50, 0]);
 	const base: React.CSSProperties = {
 		position: 'absolute',
 		top: (height * style.yPercent) / 100,
@@ -24,8 +29,8 @@ const Callout: React.FC<{ov: OverlayT; style: Timeline['overlayStyle']; fontFami
 		right: 0,
 		display: 'flex',
 		justifyContent: 'center',
-		transform: `translate(${glitch}px, calc(-50% + ${bob}px)) scale(${interpolate(s, [0, 1], [0.3, 1])}) rotateX(${interpolate(s, [0, 1], [50, 0])}deg)`,
-		opacity: Math.min(1, s * 1.4) * out,
+		transform: `translate(${glitch}px, calc(-50% + ${isHook ? 0 : bob}px)) scale(${scale}) rotateX(${tilt}deg)`,
+		opacity: (isHook ? 1 : Math.min(1, s * 1.4)) * out,
 	};
 
 	let content: React.ReactNode;

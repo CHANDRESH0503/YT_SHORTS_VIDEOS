@@ -12,12 +12,34 @@ field is written natively for that audience. Tamil is **transcreated**, never tr
 - **Tamil:** spoken, punchy Tamil ("…ஏமாத்துது!", "…தெரியுமா?", "…எப்படி?"). You may keep ONE English search keyword
   as people type it (7-Segment, LED, DNA). The validator requires ≥40% Tamil script.
 
+## Thumbnail design (research Dec 2026)
+**Where it shows.** A Short's cover appears on the home Shorts shelf, search, the channel's Shorts tab and subscriptions,
+never in the swipe feed (there, frame 0 is the cover: bilingual-3d-shorts script-playbook §2c). YouTube asks for 9:16,
+2160x3840 recommended (Help 72431); we render at that size. The shelf/search/channel card is **2:3**, so ~7.8% is cut
+top and bottom (about 150 px of 1920), and it is seen **~150 px wide on a near-black UI**. Design for that size:
+`qa/thumb_grid.png` shows it. (Crop and grid sizes from byso's DOM measurement and vidIQ; not official.)
+
+**Rules**
+- **One subject, big and bright.** One focal point that is recognisable in the 150 px card; enlarge it with `thumb_zoom`
+  (1.0-1.6, `thumb_focus_y` = its centre height in %). A dark or muted frame disappears on the dark UI: the script warns
+  below mean luma 60. Pick the extreme moment or the payoff, not a calm establishing frame.
+- **2-4 words, 2 lines.** Heavy type with a black stroke; break into two lines with `|` so the words stay big (a one-line
+  3-4 word text shrinks; validate warns). Exception: one line when the subject's eyes sit right under the headline (learnings).
+- **One accent word on a solid plate** (`*word*`): near-black text on the hook-title yellow (`config.thumbnail.accent`),
+  which pops at grid size and matches the in-video hook title, so the cover, frame 0 and title read as one promise.
+- **Same promise as the title, different words.** The cover, title and opening must promise the same thing; the cover
+  adds the emotion or the stakes, the title the searchable words. Never promise what the video doesn't show.
+- **No clutter:** no arrows, circles, collages, screenshots or sentences. The channel badge stays small (it must never
+  compete with the subject); set `config.thumbnail.badge` false to drop it.
+- **Safe area:** text from 12% of the height down, nothing important in the bottom 20% (titles and buttons sit there).
+
 ## Thumbnail text (`thumb_text`)
 - 2-4 words, ≤34 chars, **different from the title** (the two work together; don't repeat).
-- `|` breaks lines, and `*word*` marks the one accent word (cyan glow). Example: `Your clock is|*LYING*`.
+- `|` breaks lines, and `*word*` marks the one accent word (solid yellow plate). Example: `Your clock is|*LYING*`.
 - Tamil: 1-3 short words, for example `கடிகாரம்|*ஏமாத்துது!*`. Long Tamil words shrink automatically.
-- Frame (`thumb_shot`): the most striking clean frame. Run `frames` and pick from the sheet. Prefer one clear subject,
-  high contrast, and space in the upper third for the text. `thumb_time` (sec) grabs a frame from `clips/Sxx.mp4` instead.
+- Write a claim or question, not a poetic title: `A Needle at|*Sea*` says nothing; `Lost at sea?|Trust a *NEEDLE*` promises an answer.
+- Frame (`thumb_shot`): pick from the `frames` sheet by the design rules above. `thumb_time` (sec) grabs a frame from
+  `clips/Sxx.mp4` instead (pick a late moment in an orbiting shot so the key detail is whole).
 
 ## Description
 The script assembles it in this order, so write only `hook_line` and `body`:

@@ -3,13 +3,15 @@
 
   python3 publish_kit.py frames   <slug>   # clean thumbnail candidates -> qa/thumb_candidates.jpg
   python3 publish_kit.py validate <slug>   # check publish.json against YouTube limits + channel rules
-  python3 publish_kit.py thumbs   <slug>   # render final/thumbnail_<lang>.jpg (9:16) + thumbnail_<lang>_16x9.jpg
+  python3 publish_kit.py thumbs   <slug>   # render final/thumbnail_<lang>.jpg (9:16, 2160x3840) + thumbnail_<lang>_16x9.jpg
+                                           # + qa/thumb_grid.png (how the covers look as 2:3 cards at ~150 px on dark UI)
   python3 publish_kit.py finalize <slug>   # write final/publish_<lang>.md (copy-paste ready)
   python3 publish_kit.py all      <slug>   # validate + thumbs + finalize
 
 publish.json (written by Claude in the project dir) - see references/seo-playbook.md for the rules:
 {
   "thumb_shot": "S01", "thumb_time": null,          # keyframe Sxx, or a time (sec) inside clips/Sxx.mp4
+  "thumb_zoom": 1.12, "thumb_focus_y": 55,          # optional: enlarge the subject (1.0-1.6), kept at this height (0-100 %)
   "sources": ["https://..."],
   "en": {"title": "...", "title_options": ["...", "...", "..."], "thumb_text": "Your clock is|*LYING*",
          "hook_line": "...", "body": "...", "hashtags": ["#shorts", ...], "tags": ["...", ...]},
@@ -117,6 +119,11 @@ def validate(pub: dict, kc: dict, pdir: Path) -> tuple[list[str], list[str]]:
             errs.append(f"thumb_time given but clips/{sid}.* missing")
     elif not find_file(pdir / "keyframes", sid, IMG_EXTS):
         errs.append(f"keyframes/{sid}.* missing")
+    z = pub.get("thumb_zoom", 1.12)
+    if not (1.0 <= float(z) <= 1.6):
+        errs.append(f"thumb_zoom {z} out of range (1.0-1.6)")
+    if not (0 <= float(pub.get("thumb_focus_y", 55)) <= 100):
+        errs.append("thumb_focus_y must be 0-100")
     for lang in LANGS:
         L = pub.get(lang)
         if not L:
@@ -143,6 +150,10 @@ def validate(pub: dict, kc: dict, pdir: Path) -> tuple[list[str], list[str]]:
             errs.append(f"{lang}: thumb_text has {len(tt.split())} words (max {lim['thumb_words_max']})")
         if len(tt) > lim["thumb_chars_max"]:
             errs.append(f"{lang}: thumb_text {len(tt)} chars (max {lim['thumb_chars_max']})")
+        if "|" not in L["thumb_text"] and len(tt.split()) > 2:
+            warns.append(f"{lang}: thumb_text is one line of {len(tt.split())} words - break it with | into 2 lines so the words stay big at grid size")
+        if "*" not in L["thumb_text"]:
+            warns.append(f"{lang}: thumb_text has no *accent* word (it gets the solid plate that pops at grid size)")
         hs = L["hashtags"]
         if not (lim["hashtags_min"] <= len(hs) <= lim["hashtags_max"]):
             errs.append(f"{lang}: {len(hs)} hashtags (want {lim['hashtags_min']}-{lim['hashtags_max']})")
@@ -213,19 +224,39 @@ def cmd_thumbs(slug: str) -> None:
     out_dir = pdir / "final"
     out_dir.mkdir(exist_ok=True)
     W, H = kc["thumbnail"]["landscape"]
+    grids = []
     for lang in LANGS:
         props = {"lang": lang, "image": rel, "text": pub[lang]["thumb_text"], "channel": kc["channels"][lang]["name"],
-                 "accent": kc["thumbnail"]["accent"], "grade": cfg["grade"]}
+                 "accent": kc["thumbnail"]["accent"], "grade": cfg["grade"], "zoom": float(pub.get("thumb_zoom", 1.12)),
+                 "focusY": float(pub.get("thumb_focus_y", 55)), "badge": kc["thumbnail"].get("badge", True)}
         pf = pdir / "qa" / f"thumb_props_{lang}.json"
         pf.write_text(json.dumps(props, ensure_ascii=False))
         out = out_dir / f"thumbnail_{lang}.jpg"
         run(["npx", "remotion", "still", "src/index.ts", "Thumbnail", str(out), f"--props={pf}", f"--public-dir={pdir}",
-             "--image-format=jpeg", f"--jpeg-quality={kc['thumbnail']['jpeg_quality']}", "--log=error"], cwd=REMOTION_DIR)
+             "--image-format=jpeg", f"--jpeg-quality={kc['thumbnail']['jpeg_quality']}", f"--scale={kc['thumbnail'].get('scale', 2)}",
+             "--log=error"], cwd=REMOTION_DIR)
         land = out_dir / f"thumbnail_{lang}_16x9.jpg"
         fc = (f"[0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12[bg];"
               f"[0]scale=-2:{H}[fg];[bg][fg]overlay=(W-w)/2:0")
         run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-filter_complex", fc, "-frames:v", "1", "-q:v", "2", str(land)])
-        print(json.dumps({"lang": lang, "thumbnail": str(out), "landscape": str(land)}))
+        # brightness of the cover: the cards sit on YouTube's near-black UI, so a dark cover disappears
+        yl = run(["ffmpeg", "-hide_banner", "-i", str(out), "-vf", "scale=270:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                  "-f", "null", "-"]).stderr
+        m = re.findall(r"YAVG=([\d.]+)", yl)
+        luma = float(m[0]) if m else None
+        warn = None
+        if luma is not None and luma < kc["thumbnail"].get("min_luma", 60):
+            warn = (f"cover is dark (mean luma {luma:.0f} < {kc['thumbnail'].get('min_luma', 60)}): pick a brighter frame "
+                    "(thumb_shot/thumb_time) - dark-on-dark vanishes on the dark UI")
+        grids.append(out)
+        print(json.dumps({"lang": lang, "thumbnail": str(out), "landscape": str(land), "luma": luma, "warn": warn}, ensure_ascii=False))
+    # grid preview: each surface (shelf, search, channel tab) shows a 2:3 card ~150 px wide on #0f0f0f
+    grid = pdir / "qa" / "thumb_grid.png"
+    ins = sum((["-i", str(g)] for g in grids), [])
+    chains = ";".join(f"[{i}]crop=iw:iw*1.5,scale=150:225,pad=190:265:20:20:0x0f0f0f[g{i}]" for i in range(len(grids)))
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex",
+         f"{chains};{''.join(f'[g{i}]' for i in range(len(grids)))}hstack={len(grids)}", "-frames:v", "1", str(grid)])
+    print(json.dumps({"grid_preview": str(grid)}))
 
 
 # ---------------------------------------------------------------- finalize
@@ -243,7 +274,7 @@ def cmd_finalize(slug: str) -> None:
             md = f"""# Publish kit - {ch} (English)
 
 **Video:** `final/{slug}_en.mp4`
-**Thumbnail:** `final/thumbnail_en.jpg` (9:16), `final/thumbnail_en_16x9.jpg` (16:9)
+**Thumbnail:** upload `final/thumbnail_en.jpg` (9:16) in YouTube Studio on a computer. `final/thumbnail_en_16x9.jpg` is NOT for the Short (YouTube swaps a 16:9 cover on a vertical video for an auto 4:5 frame); use it only for posts or long-form links
 **Captions:** upload `final/{slug}_en.srt` (English) and `final/{slug}_{other}.srt` as a Tamil CC track
 
 ## Title ({len(L['title'])} chars)
@@ -269,7 +300,7 @@ def cmd_finalize(slug: str) -> None:
             md = f"""# Publish kit - {ch} (தமிழ்)
 
 **வீடியோ:** `final/{slug}_ta.mp4`
-**Thumbnail:** `final/thumbnail_ta.jpg` (9:16), `final/thumbnail_ta_16x9.jpg` (16:9)
+**Thumbnail:** upload `final/thumbnail_ta.jpg` (9:16) in YouTube Studio on a computer. `final/thumbnail_ta_16x9.jpg` is NOT for the Short (YouTube swaps a 16:9 cover on a vertical video for an auto 4:5 frame); use it only for posts or long-form links
 **வசனங்கள்:** `final/{slug}_ta.srt` (தமிழ்) மற்றும் `final/{slug}_{other}.srt`-ஐ English CC track-ஆ அப்லோட் பண்ணுங்க
 
 ## தலைப்பு ({len(L['title'])} chars)

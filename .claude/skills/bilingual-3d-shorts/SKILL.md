@@ -59,6 +59,8 @@ Write `beats.json` following script-playbook §2, §2b and §4 and style-guide (
   moving; the spoken hook is ≤ 9 words and finished by 3 s (both languages); `hook_text` {en, ta} is a 3-6 word on-screen title
   shown from frame 0 that adds the stakes or the question; the hook beat has 2 shots so the first cut lands by ~1.5 s. Write 3
   `hook_options` with different formulas and pick the strongest. No warm-up openers ("Did you know", "In this video", …).
+  **Frame 0 is the cover** in the swipe feed (§2c): bright, already moving, the hook title readable on the first frame, the
+  voice in by 0.5 s, and the extreme moment (the consequence), not the calm object. `hook_text` is a question or claim, never a poetic title.
 - **Retention format (§2c):** second person, escalate every beat, a re-hook (twist, question, "But here's the catch") every
   ~10-15 s, one close-up sound moment per mechanism beat, a loop ending that echoes the hook, and a `music_mood`.
 - **Narration flow (§2d, required):** write the whole narration as one paragraph and read it aloud before splitting it into
@@ -199,10 +201,11 @@ for one run), checking ElevenLabs credits first. If ElevenLabs runs out, offer t
    Especially check that the Tamil glyphs are intact.
    Also run the explanation check: listen to each language once and confirm the "why" in every mechanism beat is audible, not lost to fast pacing.
    Then the **muted 3-second test** (qa-checklist): frames 0-3s alone (picture + hook title) must make you curious. If not, fix
-   shot 1 or `hook_text` before delivering. qa.py FAILs if the spoken hook ends after 4 s or the hook title is missing at frame 0.
+   shot 1 or `hook_text` before delivering. qa.py FAILs if the spoken hook ends after 4 s or the hook title is missing at frame 0,
+   and WARNs on a dark frame 0, a static first 0.5 s or a first word after 0.5 s: fix those, they are what the swipe reacts to.
    Also listen once end to end for **flow**: the voice never stalls, every beat follows from the one before.
 3. Run Stage 8 below before Gate 4. It replaces the old hand-written `metadata_<lang>.md`.
-4. **GATE 4.** Show the final paths (videos, SRTs, `thumbnail_<lang>.jpg` (9:16) and `thumbnail_<lang>_16x9.jpg` (16:9), `publish_<lang>.md`), the chosen titles, QA results, a one-line summary of anything you could not verify, and the remaining ElevenLabs credits when ElevenLabs was used.
+4. **GATE 4.** Show the final paths (videos, SRTs, `thumbnail_<lang>.jpg` (9:16, the one to upload), `qa/thumb_grid.png`, `publish_<lang>.md`), the chosen titles, QA results, a one-line summary of anything you could not verify, and the remaining ElevenLabs credits when ElevenLabs was used.
    Also ask: "Anything you'd want done differently next time?" (optional, feeds Stage 9).
    Never upload or publish anything. The user publishes.
 
@@ -229,9 +232,12 @@ This makes every Short better than the last one. Do it even when the project wen
    - Publish-kit lessons (thumbnails, titles, SEO) go in learnings.md "Publish kit" and, when firm, in `../shorts-publish-kit/references/seo-playbook.md`.
    - Lessons that need a **script/code change** are not applied silently: list them for the user as proposals and change code only if they approve.
    - Never weaken a Hard rule through a lesson.
-5. **Retention follow-up (optional, after publishing):** when the user pastes a YouTube Studio retention curve (or the
-   drop-off seconds), map each big drop to its beat and shot via `timeline_<lang>.json` (segment `from`/`dur` ÷ fps), find the
-   cause (slow shot, weak line, late picture change) and add the lesson to `references/learnings.md`.
+5. **Retention follow-up (optional, after publishing):** ask the user for each language's **Viewed vs. Swiped Away** %
+   (Studio → Content → the Short → Analytics) and, if they have it, the retention curve. Log `VVSA en/ta` with the hook formula,
+   `hook_text` and frame-0 description in learnings.md "Hooks", so the hook that keeps the most viewers can be seen over time
+   (≥ 70% good, < 60% the opening needs work: script-playbook §2c). For a curve (or drop-off seconds), map each big drop to its
+   beat and shot via `timeline_<lang>.json` (segment `from`/`dur` ÷ fps), find the cause (slow shot, weak line, late picture
+   change) and add the lesson to `references/learnings.md`.
 6. **Report** to the user in 3-6 lines: the lessons added or refined, any rule promoted (file and section), and any code changes proposed.
 
 ## Long-form mode (4-12 min videos)

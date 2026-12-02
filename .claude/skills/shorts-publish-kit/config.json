@@ -30,8 +30,11 @@
     "tamil_script_min_ratio": 0.4
   },
   "thumbnail": {
-    "accent": "#7DF9FF",
-    "jpeg_quality": 95,
+    "accent": "#FFD43B",
+    "jpeg_quality": 92,
+    "scale": 2,
+    "min_luma": 60,
+    "badge": true,
     "landscape": [1280, 720]
   },
   "banned_terms": []
