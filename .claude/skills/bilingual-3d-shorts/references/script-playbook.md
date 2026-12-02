@@ -46,7 +46,7 @@ The table below is for a ~45 s Short; for longer ones add mechanism/escalation b
 | 3-4 | mechanism / escalation | 12-30s | Step-by-step how it works; each line raises a new question. |
 | 5 | twist | 30-38s | "But…" – the counter-intuitive turn. Gets the flash cut + riser. |
 | 6-7 | escalation / payoff | 38-50s | Consequence, scale, or real-world result. |
-| last | payoff | final 3-5s | Satisfying answer that **echoes the hook** (loop-friendly ending, no "subscribe" in the narration: the automatic channel end card asks for it). |
+| last | payoff | final 5-7s | Satisfying answer that **echoes the hook**, then **one question to the viewers** as the very last sentence (§2f). No "subscribe" in the narration: the automatic channel end card asks for it. |
 
 Rules:
 - Every sentence must open a micro-question the next sentence answers ("…which is exactly the problem.").
@@ -107,8 +107,10 @@ answer comes only in the payoff. **Never over-promise:** the payoff must deliver
 feel the bait and the retention curve drops.
 
 ### Keeping them after the hook
-- **Re-hook every ~10-15 s** (validate warns past ~18 s without one): a twist, a new question, a time jump or
-  "But here's the catch…". In a 75-90 s Short, plan 4-5 of them; each one opens the next mini-loop.
+- **Re-hook every ~10-15 s** (validate warns past ~18 s without one): a twist, a new question or a time jump that comes
+  **out of the story itself** ("Yet that dog is a strange companion…", "So why would a god pick the most unlucky animal?").
+  A stock phrase ("But here's the catch", "Here's where it turns") is not a re-hook; it only announces one (§2e).
+  In a 75-90 s Short, plan 4-5 of them; each one opens the next mini-loop.
 
 Rules:
 - **Cold open on the most extreme moment.** Shot 1 shows the consequence or the strangest image, not the setup.
@@ -119,8 +121,8 @@ Rules:
   "after 2 minutes…" work well).
 - **One sound moment per mechanism beat:** write a line whose action has a clear, close-up sound (a crack, a gulp, a
   heartbeat), so the edit can land a sound on it.
-- **Loop ending:** the last line flows back into the first ("…which is why you should never hold your breath.").
-  The payoff restates the answer *and* repeats a key word from the hook.
+- **Loop ending:** the payoff line flows back into the first ("…which is why you should never hold your breath.").
+  The payoff restates the answer *and* repeats a key word from the hook. Only the comment question (§2f) comes after it.
 - **Pick a `music_mood`** in beats.json: `tension` (body/danger), `curious` (science/how-it-works), `upbeat` (funny
   stories), `mystery` (unexplained/true crime).
 - Never copy another creator's scripts, shots, titles or name, even when imitating a format.
@@ -131,8 +133,9 @@ sounds like a storyteller or like a stack of slides. Discontinuity comes from th
 topic cold, new characters with no introduction, and a full stop every four words (each one is a 0.4-0.8 s stall).
 **Write the narration as one paragraph first**, read it aloud start to finish, and only then cut it into beats at natural
 breath points. Rules:
-- **Every beat starts from the last one.** Open with a bridge (But / So / That's why / Here's the trick / Now / Within
-  seconds / Which means…) or end the previous beat on a question the next one answers. validate warns on a cold start.
+- **Every beat starts from the last one.** The link is the *story*, not a connector word: the next beat is caused by the last
+  one ("so…", "because…"), turns against it ("but…", "yet…"), or picks up the thing the last beat ended on ("…plucks off the
+  head. / Taking that head is a sin…"). A connector glued onto an unrelated sentence is still a cold start (§2e).
 - **One storyline.** Introduce people and objects before they act ("one engineer on the team was a birdwatcher…", not
   "A birdwatching engineer thought of…" out of nowhere). A twist turns the same story; it never switches topic.
 - **No fragments.** "Here's why." / "A dive, not a belly flop." / "Ten percent." are fragments: fold them into the sentence
@@ -146,7 +149,78 @@ breath points. Rules:
 
 **Before → after** (bullet-train Short, B3-B5):
 - ✗ "Here's why. The train squeezes tunnel air like a pump. That makes a pressure wave, a wall of air that bursts out the far end. / A birdwatching engineer thought of the kingfisher, which dives in with barely a splash."
-- ✓ "Here's why: the train shoves tunnel air ahead of it like a pump, building a pressure wave, a wall of squeezed air that bursts out the far end. / So the team needed a nose that slips in quietly, and one of their engineers, a birdwatcher, knew a bird that does exactly that: the kingfisher, which dives into water with barely a splash."
+- ✓ "The boom comes from the tunnel air: the train shoves it ahead like a pump, building a pressure wave, a wall of squeezed air that bursts out the far end. / So the team needed a nose that slips in quietly, and one of their engineers, a birdwatcher, knew a bird that does exactly that: the kingfisher, which dives into water with barely a splash."
+
+## 2e. Storytelling continuity: a narrator, not a checklist (required)
+A script can pass every §2c/§2d rule and still sound odd: each beat opens with a connector, yet the beats don't follow from
+each other, so it plays like a stack of re-hooks read by a machine. Fix it in the story, before the words.
+
+**1. Write the story line first (5 lines, in research.md, before beats.json).** One sentence per stage, each joined to the
+next by **"but"** or **"so / therefore"**, never "and then": *question → who/where it starts → what happens, so → but →
+so the answer*. If two stages can only be joined by "and then" or "also", they are two facts, not a story: cut one or find
+the cause that links them. This line, read aloud, is the whole video in 15 seconds.
+
+**2. Keep the hook's subject on stage.** The thing the hook asks about (the dog, the bullet train, the crow) must be seen
+or named at least every ~2 beats, or the backstory must say why it matters to it. A three-beat backstory that never touches
+the hook's subject makes the viewer forget the question ("wait, where's the dog?"). If the sources keep the subject out of
+the backstory, end the backstory on the place or person that leads back to it.
+
+**3. Hand the baton.** Each beat ends on a noun, an action or a question, and the next beat starts by picking it up
+("…plucks off the head that mocked. / Taking that head is a sin…"). Carried nouns make a story; connector words only
+decorate one.
+
+**4. Stock signposts: at most one per script.** "But here's the catch", "here's where it turns", "here's the twist",
+"then comes the shock", "to find out", "here's the thing", "but wait", "and that's not all", "it gets better/worse",
+"this is where it gets interesting" announce a turn instead of making one. Replace each with the turn itself: "But here's
+the catch: in the old stories the dog is unlucky" → "Yet that dog is a strange companion, because the old stories call
+dogs unlucky". validate warns on the second one.
+
+**5. Set up before you reveal.** Every "instead", "the same", "that one", "him" needs its referent already said. "When the
+Vedas name Shiva *instead*" fails unless the line before asked the Vedas who is supreme. Introduce a person by role before
+they act; give a place one concrete detail the first time.
+
+**6. Vary the openers.** Never start two beats in a row with the same word (But / But, So / So, ஆனா / ஆனா), and keep
+"But" for real turns. validate warns.
+
+**7. One payoff, said once.** The answer lands in one beat and echoes the hook's words; a second payoff beat that restates
+it ("…he chooses to ride it" after "…rides the very thing we fear") sounds like the narrator lost their place. Use the
+last beat for the echo and the image that closes the loop, not a summary of the beat before.
+
+**8. A narrator's voice.** One teller with an attitude (curious, wry, hushed), the same "you" throughout, present tense for
+the scene. A storyteller gives the viewer a moment to picture a scene before moving on ("Picture Mount Meru…" once, not
+in every beat).
+
+**Listener test (Gate 1, with the §2d read-aloud):** read the narration to yourself as someone who has never heard of the
+topic and ask after each beat: *Who is this? Why are we here now? What do I want to know next?* Any beat where the answer
+to the last is "nothing" or the answer to the first two is "not sure" gets rewritten.
+
+**Before → after** (kala-bhairava-and-his-dog, 2026-12-02; the old take is the "before"):
+- ✗ B2 "To find out, go back to Mount Meru, where Brahma boasts that he alone is supreme. But here's where it turns: when
+  the Vedas name Shiva instead, his fifth head sneers, and that starts everything." / B3 "Then comes the shock: Shiva turns
+  his anger into Kalabhairava…" / B5 "But here's the catch: in the old stories the dog is an unlucky animal…" / B7 "…rides
+  the very thing we fear…" / B8 "…the dog is fear, and he chooses to ride it."
+  (four signposts, "instead" with no referent, the dog absent from B2-B4, two payoffs saying the same thing)
+- ✓ B1 "Why does Shiva's fiercest form ride a dog?" / B2 "The rider is Kala Bhairava, and his story starts on Mount Meru with a boast. Brahma claims he alone is supreme, but the Vedas name Shiva instead, so Brahma's fifth head mocks him." / B3 "So Shiva's anger takes a shape of its own, a god so terrifying that even Time fears him. With a single fingernail, he plucks off the head that mocked." / B4 "But taking that head is a sin, so he wanders the three worlds, the skull his begging bowl. He is freed only in Kashi, the city he still guards with his dog." / B5 "Yet that dog is a strange choice, because the stories call dogs unlucky and chase them from temples. So why make one his vahana, his mount?" / B6 "One famous reading says the dog is fear itself, because it barks whenever its ground is threatened. And Bhairava's own name is tied to bhaya, the Sanskrit word for fear." / B7 "So a god whose very name is tied to fear sits calmly on the creature of fear. He's like a rider holding a wild horse that would throw anyone else." / B8 "That's why Shiva's fiercest form rides a dog: the fear is still there, but he's in the saddle."
+  (each beat picks up the last one's noun: rider → boast → head → sin → dog → fear; two spoken sentences per beat, 8-18 words;
+  the dog is named by B4; one signpost-free turn at B5; the analogy in B7 and the hook echo once in B8)
+
+## 2f. End with the viewers: the comment question (required)
+Every video, Short or long, ends by talking **to** the viewer: after the payoff line, the narrator asks one question that
+viewers answer in the comments. Comments tell YouTube people engaged, and a question they want to answer turns a viewer
+into a commenter.
+- Write it in beats.json as `comment_prompt` {en, ta} and say it **word for word as the last sentence of the final beat's
+  narration** (same take, same voice; validate errors if the narration does not end with it). timeline.py also shows it on
+  the channel end card as a comment bubble, so sound-off viewers see the ask too.
+- **Specific to this video**, answerable in one comment, and easy: an A-or-B pick ("Would you ride the dog, or the bull?"),
+  "which one…", "have you ever…", a guess, or the next topic ("Which god's vahana should we explain next? Tell us in the
+  comments."). Never generic: "What do you think?", "Let me know your thoughts", "Comment below", "Like and subscribe"
+  (validate warns).
+- **Short:** one sentence, ≤ 16 EN words (~2-3 s); a closing "Tell us in the comments." may follow it. Count it in the word
+  and Tamil-character budget. In Tamil, say it the way a person asks friends (`கமெண்ட்ல சொல்லுங்க!`), not a formal
+  translation.
+- It never replaces the payoff and never adds a new fact: the loop line still ends the story, the question only hands the
+  floor to the viewer. Keep the music under it and let the end card follow with no gap.
+- Shown at Gate 1 with the hook.
 
 ## 2b. Narrative style: explain, don't just list facts
 A Short that only *states* facts ("the east side grows faster") leaves the viewer nodding but not understanding.
@@ -164,7 +238,8 @@ The narration must make the viewer able to **explain it to a friend afterwards**
   "because", "so", "which means", "that's why", "here's how". A chain of bare facts with no "why" is a list, not an explanation.
 - **Define on first use**, in the same sentence: "an inner clock, a twenty-four-hour timer inside every cell". Never leave a term undefined.
 - Put the **analogy at the hardest step**, and say it in plain words ("like a banana: the longer side is always the outside of the curve").
-- **Bridge every beat** to the one before: "But…", "So…", "That's why…", "Here's the catch…". The viewer must never wonder why we're now talking about this.
+- **Bridge every beat** to the one before through cause or contrast ("because", "so", "but", "which means") or by picking up
+  the last beat's noun (§2e.3), not with a stock signpost. The viewer must never wonder why we're now talking about this.
 - Point at the picture: "watch the stem", "see this side?". The visual and the words explain the same step at the same time.
 - One new idea per beat. If a beat teaches two things, split it or cut one.
 - A provocative hook ("clocks are lying to you") is fine only if a later beat says literally what it means.
@@ -191,8 +266,10 @@ using the `answer`? Is every "how" followed by a "why"? If not, rewrite that bea
 - Overlay `trigger.ta` must be a word that actually appears in that beat's Tamil narration; `label` overlays need a Tamil text.
 - Length: Tamil characters per second are lower – `project.py validate` estimates duration from config `chars_per_sec`
   (auto-calibrated after each render). Trim Tamil until est. ≤ 90 s (and within ~10% of the English) **before** spending credits.
-- Flow applies in Tamil too (§2d): open each beat with a bridge (ஆனா, அதனால, அப்போ, இப்போ, அதான்…), avoid one-word
-  sentences, and keep the Tamil hook short enough to finish by 3 s.
+- Flow applies in Tamil too (§2d, §2e): link each beat by cause, contrast or a carried noun (அதனால, அப்போ, அந்தத் தலை…, இப்போ,
+  அதான்…), avoid one-word sentences, and keep the Tamil hook short enough to finish by 3 s. **Don't mirror English
+  signposts** ("But here's the catch" → "ஆனா ஒரு திருப்பம்" sounds dubbed): say the turn itself the way a Tamil storyteller
+  would ("ஆனா பாருங்க, அந்த நாய்…"). Never open two beats in a row with ஆனா; Tamil leans on it even more than English on "But".
 
 ## 4. beats.json schema
 ```json
@@ -207,6 +284,7 @@ using the `answer`? Is every "how" followed by a "why"? If not, rewrite that bea
   "world": "bright teal-tiled research lab, glossy steel benches, soft overhead strip lights",
   "hook_text": {"en": "Crows can COUNT?", "ta": "காகம் எண்ணுமா?"},
   "hook_options": ["Scientists just proved crows can count out loud.", "This bird can count to four, out loud.", "Why is this crow cawing exactly three times?"],
+  "comment_prompt": {"en": "Which animal should we test next? Tell us in the comments.", "ta": "அடுத்து எந்த மிருகத்தை டெஸ்ட் பண்ணலாம்? கமெண்ட்ல சொல்லுங்க!"},
   "explainer": {
     "question": "Can a bird really count, or is it just guessing?",
     "answer": "Crows have brain cells that each fire for one number, so they can learn to caw exactly that many times.",
@@ -235,6 +313,7 @@ using the `answer`? Is every "how" followed by a "why"? If not, rewrite that bea
 ```
 `explainer` is required (see §2b); every `terms[].term` must appear in the English narration.
 `hook_text` is required (§2c: the 3-6 word on-screen title from frame 0); `hook_options` holds the 3 candidate hooks shown at Gate 1.
+`comment_prompt` is required (§2f): the viewer question, also the exact last sentence of the final beat's narration in each language.
 Optional per shot: `weight` (relative duration within the beat, default 1), `seed`, `background`.
 Top level: `music_mood` (`tension|curious|upbeat|mystery|none`, a folder in `assets/music/`); optional `music` (`"tension/tension-02.mp3"`) picks one exact track;
 `cast` (anim shots: one consistent look per character); `visual_plan.grade` (`teal|warm-sunlit|night|neutral`).

@@ -5,7 +5,8 @@
 
 Same visuals for both languages; cut points follow each language's own narration timing.
 Shots use clips/Sxx.mp4 when present (trimmed or slowed to >=0.8x), otherwise keyframes/Sxx.* with a 2.5D move.
-Every video ends with the channel end card (config.json -> end_card): that language's channel logo + a subscribe ask.
+Every video ends with the channel end card (config.json -> end_card): that language's channel logo + a subscribe ask,
+plus beats.comment_prompt (the question the narration just asked viewers to answer in the comments).
 """
 from __future__ import annotations
 
@@ -413,7 +414,7 @@ def build(slug: str, lang: str, cfg: dict) -> dict:
     for bd in beds:
         bd["duckCurve"] = duck_pts_all
 
-    # ---- end card: channel logo + subscribe ask, appended after the last shot ----
+    # ---- end card: channel logo + subscribe ask + the viewer comment question, appended after the last shot ----
     end_card = None
     if end_card_sec(cfg):
         ec = cfg["end_card"]
@@ -424,7 +425,8 @@ def build(slug: str, lang: str, cfg: dict) -> dict:
         dst = pdir / "brand" / f"logo_{lang}{logo.suffix.lower()}"
         shutil.copy2(logo, dst)
         end_card = {"from": total, "dur": F(end_card_sec(cfg)), "logo": f"brand/{dst.name}",
-                    "channel": ec["channel"][lang], "cta": ec["cta"][lang], "subline": ec.get("subline", {}).get(lang, "")}
+                    "channel": ec["channel"][lang], "cta": ec["cta"][lang], "subline": ec.get("subline", {}).get(lang, ""),
+                    "comment": " ".join(str((beats.get("comment_prompt") or {}).get(lang, "")).split())}  # viewer question (§2f)
         sfx.append({"from": total, "src": "sfx/whoosh2.wav", "volume": vol["whoosh"]})
         sfx.append({"from": total + 14, "src": "sfx/pop.wav", "volume": vol["pop"]})
         total += end_card["dur"]

@@ -13,7 +13,7 @@ export type LCap = {from: number; to: number; text: string; words: {text: string
 export type LongTimeline = {
 	lang: Lang; fps: number; width: number; height: number; durationInFrames: number;
 	shots: LShot[]; cards: LCard[]; captions: LCap[]; chapters: {num: number; text: string; from: number}[];
-	endCard: {from: number; dur: number; logo: string; channel: string; cta: string};
+	endCard: {from: number; dur: number; logo: string; channel: string; cta: string; comment?: string};
 };
 
 const REG: Record<string, React.FC<any>> = {
@@ -166,6 +166,10 @@ const EndCard: React.FC<{tl: LongTimeline}> = ({tl}) => {
 					<div style={{fontFamily: font(tl.lang), fontWeight: 700, fontSize: 92, color: '#EAFBFD', textShadow: '0 0 30px rgba(125,249,255,0.45)'}}>{e.channel}</div>
 					<div style={{alignSelf: 'flex-start', transform: `scale(${btn * pulse})`, background: '#E62117', color: '#fff', fontFamily: font(tl.lang, 'body'), fontWeight: 900,
 						fontSize: tl.lang === 'ta' ? 54 : 64, padding: '22px 60px', borderRadius: 18, boxShadow: '0 12px 40px rgba(230,33,23,0.5)'}}>{e.cta}</div>
+					{e.comment ? (
+						<div style={{maxWidth: 900, opacity: btn, fontFamily: font(tl.lang, 'body'), fontWeight: 700, fontSize: tl.lang === 'ta' ? 40 : 46, lineHeight: 1.3, color: '#EAFBFD',
+							background: 'rgba(234,251,253,0.10)', border: '3px solid rgba(125,249,255,0.55)', borderRadius: 28, padding: '22px 34px'}}>💬 {e.comment}</div>
+					) : null}
 				</div>
 			</Center>
 		</AbsoluteFill>

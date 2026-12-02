@@ -96,7 +96,12 @@ BRIDGE = {"en": r"^(but|so|and|and so|that's|that|this|these|those|here's|now|th
                 r"meanwhile|plus|only|worse|better|the catch|the trick|the answer|the reason|why|how|what|seconds later|"
                 r"minutes later|over|by)\b",
           "ta": r"^(ஆனா|அதனால|அதான்|அப்போ|இப்போ|அப்புறம்|அதுக்கு|அது|இது|இந்த|அந்த|ஏன்னா|ஏன்|எப்படி|என்ன|அப்படின்னா|"
-                r"இதனால|அதாவது|அதுமட்டுமில்ல|இன்னும்|கொஞ்ச|சில|உடனே|அடுத்து|ஒரு)"}
+                r"இதனால|அதாவது|இன்னும்|கொஞ்ச|சில|உடனே|அடுத்து|ஒரு)"}
+# Stock signposts announce a turn instead of making one (script-playbook §2e.4): at most one per script.
+SIGNPOSTS = {"en": [r"here'?s the (catch|twist|thing|kicker|problem|crazy part)", r"here'?s where it", r"then comes the",
+                    r"to find out", r"but wait", r"and that'?s not all", r"it gets (better|worse|weirder|crazier)",
+                    r"(this|that) is where it gets", r"here'?s what happen", r"plot twist", r"you won'?t believe"],
+             "ta": [r"ஒரு திருப்பம்", r"இங்கதான் ட்விஸ்ட்", r"அதுமட்டுமில்ல", r"அடுத்து நடந்தது"]}
 ACRONYM_OK = {"DNA", "RNA", "NASA", "WIFI", "LED", "GPS", "CPU", "USB", "UFO", "MRI", "CT", "UV", "TV", "AI", "ISRO", "LCD", "OK"}
 
 
@@ -146,6 +151,44 @@ def check_hook(beats: dict, cfg: dict, errs: list, warns: list) -> None:
             warns.append(f"{s['id']}: overlay in the hook beat collides with hook_text - timeline.py delays it until the title clears")
 
 
+# Viewer interaction (script-playbook §2f): the video ends by asking viewers one specific question to answer in the comments.
+GENERIC_ASK = [r"what do you think\??$", r"let (me|us) know (your thoughts|what you think)", r"smash", r"like and subscribe",
+               r"\bsubscribe\b", r"hit the bell", r"^comment below[.!]?$", r"thoughts\?$"]
+
+
+def check_comment_prompt(beats: dict, cfg: dict, errs: list, warns: list) -> None:
+    """comment_prompt {en, ta}: spoken as the last sentence of the final beat and shown on the end card (§2f)."""
+    cp = beats.get("comment_prompt")
+    if not isinstance(cp, dict) or not all(str(cp.get(l, "")).strip() for l in LANGS):
+        errs.append("comment_prompt {en, ta} missing - end by asking viewers one specific question to answer in the comments "
+                    "(say it as the last sentence of the final beat; it also goes on the end card, script-playbook §2f)")
+        return
+    ccfg = cfg.get("comment_prompt") or {}
+    last = beats["beats"][-1] if beats.get("beats") else {}
+    flat = lambda x: " ".join(str(x).split()).rstrip()  # noqa: E731
+    for lang in LANGS:
+        ask, nar = flat(cp[lang]), flat(last.get("narration", {}).get(lang, ""))
+        if not nar.endswith(ask):
+            errs.append(f"{last.get('id', 'last beat')}.{lang}: narration must end with comment_prompt.{lang} word for word "
+                        f"(the voice says the question after the payoff line): '{ask[:50]}'")
+        if "?" not in ask:
+            warns.append(f"comment_prompt.{lang} has no question mark - ask a real question viewers can answer in one comment")
+    en = flat(cp["en"])
+    n = len(en.split())
+    if n > ccfg.get("max_words", 16):
+        warns.append(f"comment_prompt.en is {n} words - keep it <= {ccfg.get('max_words', 16)} (about 2-3 s spoken)")
+    low = en.lower()
+    for pat in GENERIC_ASK:
+        if re.search(pat, low):
+            warns.append(f"comment_prompt.en sounds generic ('{en[:40]}') - ask something only this video raises: an A-or-B pick, "
+                         "'which one would you…', 'have you ever…', or the next topic to explain")
+            break
+    words = lambda x: {w for w in re.findall(r"[a-z']+", x.lower()) if len(w) > 3 and w not in STOP}  # noqa: E731
+    body = " ".join(b.get("narration", {}).get("en", "") for b in beats["beats"]).replace(cp["en"], " ")
+    if not words(en) & words(body):
+        warns.append("comment_prompt.en shares no word with the story - tie the question to this video's topic")
+
+
 def check_flow(beats: dict, cfg: dict, errs: list, warns: list) -> None:
     """Narration must read as one continuous story when spoken end to end (script-playbook §2d)."""
     fc = cfg.get("flow") or {}
@@ -156,11 +199,16 @@ def check_flow(beats: dict, cfg: dict, errs: list, warns: list) -> None:
             nar = " ".join(b.get("narration", {}).get(lang, "").split())
             if not nar:
                 continue
-            if i > 0 and not re.search(BRIDGE[lang], nar, re.I):
-                prev = bl[i - 1].get("narration", {}).get(lang, "").rstrip()
-                if not prev.endswith(("?", ":", "…", "—")):
-                    warns.append(f"{b['id']}.{lang}: opens with no bridge from {bl[i - 1]['id']} ('{nar[:30]}...') - start with "
-                                 f"But/So/That's why/Here's.../Now..., or end the last beat on a question (§2d)")
+            prev = bl[i - 1].get("narration", {}).get(lang, "").rstrip() if i > 0 else ""
+            # A beat is linked when it opens on cause/contrast, picks up a word from the last beat (§2e.3) or answers its question.
+            tok = lambda x: {w.strip(".,!?:;'\"…—") for w in x.lower().split() if len(w) > 3}  # noqa: E731
+            carried = tok(prev) & tok(" ".join(nar.split()[:8]))
+            if i > 0 and not re.search(BRIDGE[lang], nar, re.I) and not carried - STOP and not prev.endswith(("?", ":", "…", "—")):
+                warns.append(f"{b['id']}.{lang}: starts cold after {bl[i - 1]['id']} ('{nar[:30]}...') - make it follow from the last "
+                             f"beat (so/because/but, or pick up the thing it ended on), not a stock phrase (§2d, §2e)")
+            first = lambda x: (x.lower().split() or [""])[0].strip(".,!?:;'\"…—")  # noqa: E731 (\w splits Tamil vowel signs)
+            if i > 0 and prev and first(nar) == first(prev) and first(nar) not in ("the", "a"):
+                warns.append(f"{b['id']}.{lang}: opens with '{first(nar)}' like {bl[i - 1]['id']} - vary the openers (§2e.6)")
             sents = _sentences(nar)
             if lang == "en" and i > 0:
                 frags = [x for x in sents if len(x.split()) < min_w and not x.endswith("?")]
@@ -173,16 +221,28 @@ def check_flow(beats: dict, cfg: dict, errs: list, warns: list) -> None:
                 warns.append(f"{b['id']}.{lang}: ALL-CAPS {caps} - the voice may spell it out or jump in volume; write it in lower case (§2d)")
             if re.search(r"\(|\)|\[|/|&|\.\.\.(?!$)", nar):
                 warns.append(f"{b['id']}.{lang}: brackets, slashes, '&' or mid-line '...' read badly aloud - rewrite as spoken words (§2d)")
+    for lang in LANGS:
+        hits = [(b["id"], m.group(0)) for b in bl for pat in SIGNPOSTS[lang]
+                for m in re.finditer(pat, b.get("narration", {}).get(lang, ""), re.I)]
+        if len(hits) > 1:
+            warns.append(f"{lang}: {len(hits)} stock signposts {hits} - keep at most one; say the turn itself instead (§2e.4)")
+    pays = [b for b in bl if b.get("role") == "payoff"]
+    ans = {w for w in re.findall(r"[a-z']+", str((beats.get("explainer") or {}).get("answer", "")).lower()) if len(w) > 3 and w not in STOP}
+    if len(pays) > 1 and ans:
+        early = [b["id"] for b in pays[:-1] if len(ans & set(re.findall(r"[a-z']+", b["narration"].get("en", "").lower()))) >= 2]
+        if early:
+            warns.append(f"the answer already lands in {early} and again in {pays[-1]['id']} - one payoff, said once; use the last beat "
+                         f"for the hook echo and the closing image (§2e.7)")
     # re-hooks: Shorts over ~45 s need a fresh question or turn at least every rehook_every_sec seconds
     every = (cfg.get("hook") or {}).get("rehook_every_sec", 15)
     cps = cfg["voice"]["en"]["chars_per_sec"]
     t, last = cfg["video"]["preroll_sec"], 0.0
     for b in bl:
         nar = b.get("narration", {}).get("en", "")
-        if b.get("role") in ("hook", "twist", "escalation", "payoff") or "?" in nar or re.search(r"\b(but|here's the|the catch|until)\b", nar, re.I):
+        if b.get("role") in ("hook", "twist", "escalation", "payoff") or "?" in nar or re.search(r"\b(but|yet|until|instead|except)\b", nar, re.I):
             if t - last > every + 3:
-                warns.append(f"no re-hook between ~{last:.0f}s and ~{t:.0f}s - add a twist, a question or a 'But here's the catch' "
-                             f"line roughly every {every}s (§2c)")
+                warns.append(f"no re-hook between ~{last:.0f}s and ~{t:.0f}s - add a twist or a question that comes out of "
+                             f"the story roughly every {every}s (§2c)")
             last = t
         t += len(nar) / cps
 
@@ -362,6 +422,7 @@ def validate(beats: dict, cfg: dict, outline: dict | None = None) -> tuple[list[
         warns.append("no 'twist' beat - curiosity loop will feel flat")
     check_narrative(beats, errs, warns)
     check_flow(beats, cfg, errs, warns)
+    check_comment_prompt(beats, cfg, errs, warns)
     seen, n_shots, heroes, n_code, n_anim = set(), 0, 0, 0, 0
     for b in beats["beats"]:
         if b.get("role") not in ROLES:

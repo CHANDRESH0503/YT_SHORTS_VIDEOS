@@ -51,6 +51,10 @@ Tested 2026-11-28 (scratch fixtures, no project):
   atempo, sounded rushed and uneven.
 - Punctuation drives pacing: a full stop is a ~0.4-0.8 s stop, a comma or em-dash a short breath. Use full stops only where a
   speaker would really stop; join the rest (§2d). Write ALL-CAPS words in lower case.
+- **Pause trimming keeps the story's breaths.** When shortening edge/neural full-stop pauses (learnings: ~0.47 s), trim only
+  stalls inside a thought. Leave ~0.6-0.8 s before the `twist` beat and before the final payoff, and after the hook question:
+  those pauses are where the listener catches up, and flattening every gap to the same length makes the read sound like a
+  list being recited.
 - Small length overruns: `voice.py` speeds up ≤6% (`max_atempo` 1.06) with `atempo` for free and rescales timings. More than that
   sounds hurried: cut words instead.
 - After each render voice.py reports `hook_end_sec` and every pause > `flow.max_gap_sec`; fix the text and re-render if the

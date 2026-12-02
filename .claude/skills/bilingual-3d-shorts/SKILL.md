@@ -61,11 +61,14 @@ Write `beats.json` following script-playbook §2, §2b and §4 and style-guide (
   `hook_options` with different formulas and pick the strongest. No warm-up openers ("Did you know", "In this video", …).
   **Frame 0 is the cover** in the swipe feed (§2c): bright, already moving, the hook title readable on the first frame, the
   voice in by 0.5 s, and the extreme moment (the consequence), not the calm object. `hook_text` is a question or claim, never a poetic title.
-- **Retention format (§2c):** second person, escalate every beat, a re-hook (twist, question, "But here's the catch") every
+- **Retention format (§2c):** second person, escalate every beat, a re-hook (a twist or question that comes out of the story, not a stock phrase) every
   ~10-15 s, one close-up sound moment per mechanism beat, a loop ending that echoes the hook, and a `music_mood`.
 - **Narration flow (§2d, required):** write the whole narration as one paragraph and read it aloud before splitting it into
-  beats. Every beat opens with a bridge from the last one, no fragments, no new character without an introduction, no ALL-CAPS,
+  beats. Every beat follows from the last one (cause, contrast or a carried noun), no fragments, no new character without an introduction, no ALL-CAPS,
   sentences of 8-18 words that run into each other. The voice is one take, so the text decides whether it flows.
+- **Storytelling continuity (§2e, required):** write the 5-line "but / so" story line in research.md first; keep the hook's
+  subject on stage every ~2 beats; at most one stock signpost ("here's the catch", "then comes the shock"…); set up every
+  referent before the reveal; no two beats opening with the same word; one payoff, said once. Run the listener test before Gate 1.
 - **Length (§2): 35-90 s, hard cap 90 s** including the end card. Use the shortest length that explains the idea fully (most land
   45-70 s); never pad. Scale beats and shots with length (§2 table: ~45 s → 6-9 beats, 14-20 shots; ~90 s → 10-13 beats,
   26-33 shots), always a new picture every 2-3 s, hook first, payoff last, at least one twist, ~1 in 3 shots `hero`.
@@ -94,13 +97,14 @@ Keep code3d + anim within the build budget. If code3d or anim shots are few (1-2
   `scale`; `pin` to point at a part of a code-rendered 3D object). style-guide §Overlays.
 - Code-rendered hero events: `event_sec`, and on 1-2 of them `ramp` (slow motion) or `focus_pull` (rack focus).
 Then run `python3 project.py validate <slug>`. Fix every error and re-run until `ok: true`. Resolve warnings unless there is a reason not to;
-the hook (§2c) and flow (§2d) warnings always get fixed, since they are what makes viewers scroll away or hear a choppy voice.
+the hook (§2c), flow (§2d) and continuity (§2e) warnings always get fixed, by rewriting the story, never by gluing a connector word onto the line, since they are what makes viewers scroll away or hear a choppy voice.
 
 ### GATE 1: script approval (stop and wait)
 Show the user:
 - the improved hook, the 3 `hook_options` it beat, and the `hook_text` on-screen title, with the estimated second the spoken hook ends
+- the **comment question** (`comment_prompt` en/ta, script-playbook §2f) that closes the video and goes on the end card
 - the **explanation spine** (question, one-sentence answer, chain, analogy, defined terms; it heads `script_en.txt`)
-- both scripts beat by beat (from `script_en.txt` and `script_ta.txt`), after passing the §2d read-aloud test
+- the 5-line "but / so" story line (§2e.1), then both scripts beat by beat (from `script_en.txt` and `script_ta.txt`), after passing the §2d read-aloud test and the §2e listener test
 - the estimated seconds per language (≤ 90) and where the re-hooks land
 - the voice provider per language and how many characters the voices will use: against the ElevenLabs credits left
   (`python3 voice.py credits`); the edge voice has no limit
@@ -186,9 +190,10 @@ for one run), checking ElevenLabs credits first. If ElevenLabs runs out, offer t
    automatically (`audio.music_duck`). The printed summary shows `grade`, `music` and the number of `foley` sounds placed;
    if `music` is null or a WARN lists missing foley files, tell the user which files to add (assets/DOWNLOADS.md).
 2. Optional fast draft: `python3 render.py <slug> --preview`. Extract 2-3 frames with ffmpeg and view them.
-   Every video ends with the **channel end card** (`config.json → end_card`, ~2.5s after the last word): that language's channel
-   logo (`YT_VIDEOS/brand/icon_en.png` → How is this, `brand/icon_ta.png` → How is this - Tamil), the channel name and an animated
-   "Subscribe" button. It is visual only (no extra voice credits) and its length is already in the duration budget. Never skip it.
+   Every video ends with the **channel end card** (`config.json → end_card`, ~3s after the last word): that language's channel
+   logo (`YT_VIDEOS/brand/icon_en.png` → How is this, `brand/icon_ta.png` → How is this - Tamil), the channel name, an animated
+   "Subscribe" button and the viewer's **comment question** (`beats.comment_prompt`, just spoken as the last line) in a comment bubble.
+   It adds no extra voice credits and its length is already in the duration budget. Never skip it.
 3. **Deep Polish (Stage 6b, required):** `python3 render.py <slug> --preview`, then `python3 polish.py <slug>`. Read
    `qa/polish_<lang>.md` and view `qa/polish_sheet_<lang>.jpg` (before/after every cut). Fix every HIGH and the real MED
    items (static or washed-out shots: re-export with `anim.py --export --only Sxx`; thin sound: add foley / ambience;

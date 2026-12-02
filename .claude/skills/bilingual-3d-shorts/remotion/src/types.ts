@@ -39,7 +39,7 @@ export type Sfx = {from: number; src: string; volume: number};
 // music scored in segments (a drop before the twist, a switch of mood); duckCurve is in absolute frames
 export type MusicSeg = {src: string; from: number; dur: number; trimBefore: number; fadeIn: number; fadeOut: number; volume: number; duck?: number; duckCurve?: number[][]};
 export type Bed = {src: string; from: number; dur: number; fade: number; volume: number; duck?: number; duckCurve?: number[][]};
-export type EndCard = {from: number; dur: number; logo: string; channel: string; cta: string; subline: string};
+export type EndCard = {from: number; dur: number; logo: string; channel: string; cta: string; subline: string; comment?: string};
 
 export type Timeline = {
 	lang: 'en' | 'ta';

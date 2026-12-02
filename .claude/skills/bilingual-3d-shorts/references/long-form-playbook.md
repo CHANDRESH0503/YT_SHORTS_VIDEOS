@@ -38,7 +38,8 @@ Measured craft rules:
 - **Teasers that keep loops open:** "Nobody looks at those photos twice. Later, someone will." "Hold that thought."
 - **Date / place tags** on every time jump ("JUNE 2024 · TAIPEI"), so a non-linear story never confuses.
 - **Recurring cast** with fixed looks: 2 leads + ~10 side characters, all in one flat-2D cartoon style in 2.5D sets.
-- **Ending:** resolution → open question → "here's where it reaches *you*" → callback to the cold-open image → final line from a key character.
+- **Ending:** resolution → open question → what it means for *you* → callback to the cold-open image → final line from a key character
+  → the **comment question** to viewers as the last spoken sentence (`comment_prompt`, script-playbook §2f; validate requires it).
 
 ## 2. What the research says (web, 2026-11-28)
 - **Cold open 0:00-0:45, outcome or most dramatic moment first, no logo, no intro**. Business-documentary teardowns put the arc
@@ -75,6 +76,7 @@ Measured craft rules:
 4. **Midpoint twist (35-70 % of the runtime).** A reveal that reframes everything before it (the example's lands at 50 %).
 5. **Ending.** Resolve the central question, admit the open one if real, say **what it means for the viewer**, then **call back
    to the cold-open image** and close on a line that loops. One sentence of lesson at most. Never "to recap".
+   Then hand the floor to the viewer: one specific **comment question** as the last spoken sentence (script-playbook §2f).
 
 | length | chapters | words (150 wpm) | shots (~3 s) | re-hooks (≤ 90 s apart) |
 |---|---|---|---|---|

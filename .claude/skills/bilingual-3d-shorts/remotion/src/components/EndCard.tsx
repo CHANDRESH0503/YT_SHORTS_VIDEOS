@@ -78,7 +78,29 @@ export const EndCardView: React.FC<{card: EndCard; lang: 'en' | 'ta'; fontFamily
 					</svg>
 					<div style={{fontFamily, fontWeight: 900, fontSize: ta ? 50 : 78, color: '#fff', letterSpacing: ta ? 0 : 3, lineHeight: 1}}>{card.cta}</div>
 				</div>
-				{card.subline ? (
+				{card.comment ? (
+					// the viewer question the narration just asked (script-playbook §2f), as a comment bubble
+					<div
+						style={{
+							display: 'flex',
+							alignItems: 'center',
+							gap: 26,
+							margin: '0 70px',
+							padding: ta ? '30px 44px 24px' : '30px 46px',
+							borderRadius: 36,
+							background: 'rgba(234,251,253,0.10)',
+							border: '3px solid rgba(125,249,255,0.55)',
+							boxShadow: '0 12px 34px rgba(0,0,0,0.45)',
+							transform: `translateY(${interpolate(textIn, [0, 1], [40, 0]) + Math.sin(f / 9) * 4}px)`,
+							opacity: textIn,
+						}}
+					>
+						<svg width={74} height={74} viewBox="0 0 24 24" fill="#7DF9FF" style={{flexShrink: 0}}>
+							<path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" />
+						</svg>
+						<div style={{fontFamily, fontWeight: 800, fontSize: ta ? 44 : 52, lineHeight: 1.25, color: '#EAFBFD', textAlign: 'left'}}>{card.comment}</div>
+					</div>
+				) : card.subline ? (
 					<div style={{fontFamily, fontWeight: 800, fontSize: ta ? 50 : 54, color: 'rgba(234,251,253,0.85)', textAlign: 'center', opacity: textIn, padding: '0 80px'}}>
 						{card.subline}
 					</div>

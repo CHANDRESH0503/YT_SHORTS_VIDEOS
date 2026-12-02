@@ -72,6 +72,7 @@ def main():
             ec = tl.get("endCard")
             ok = bool(ec) and ec["from"] + ec["dur"] == tl["durationInFrames"] and (pdir / ec["logo"]).exists()
             checks.append((ok, f"end card (channel logo + subscribe) {'at ' + str(round(ec['from'] / tl['fps'], 2)) + 's' if ec else 'MISSING - re-run timeline.py + render.py'}"))
+            checks.append((bool(ec and ec.get("comment")), f"end card comment question: {(ec or {}).get('comment') or 'MISSING - add beats.comment_prompt (§2f), re-run timeline.py + render.py'}"))
         cap = cfg["captions"]
         checks.append((55 <= cap["y_percent"] <= 75 and cap["max_width_percent"] <= 86,
                        f"caption safe area y={cap['y_percent']}% width={cap['max_width_percent']}%"))

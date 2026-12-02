@@ -32,6 +32,7 @@ Visual review (Claude views `qa/contact_en.jpg`, `qa/contact_ta.jpg`, `qa/refere
 - [ ] Overlays land on the right words and don't cover faces/captions; counters/gauges finish running before the next callout; a `pin` stays on its object
 - [ ] Music drops out before the twist and comes back on it; the stinger hits the payoff word; the ambience changes with the set
 - [ ] Last frames show the **right channel's** logo + name (EN → How is this, TA → How is this - Tamil) and the Subscribe button; Tamil CTA glyphs intact
+- [ ] **Comment question (§2f):** the narrator asks it as the last spoken line, it is specific to this video, and the end card shows the same question in its bubble (Tamil glyphs intact, nothing cut off)
 - [ ] Recurring character looks like the same character across shots
 
 Listening spot-check (extract 5 words per language via timestamps in `audio/<lang>/words.json`):

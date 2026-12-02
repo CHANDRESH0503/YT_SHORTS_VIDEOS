@@ -36,7 +36,7 @@
         "use_speaker_boost": true,
         "speed": 1.04
       },
-      "chars_per_sec": 14.71
+      "chars_per_sec": 14.52
     },
     "ta": {
       "voice_id": "JBFqnCBsd6RMkjVDRZzb",
@@ -48,7 +48,7 @@
         "use_speaker_boost": true,
         "speed": 1.02
       },
-      "chars_per_sec": 14.72
+      "chars_per_sec": 14.44
     },
     "edge": {
       "note": "Microsoft Edge online voices (edge-tts). The *Multilingual* voices return no audio (2026-11-28); audition with voice.py sample --provider edge",
@@ -141,9 +141,12 @@
       "note": "beats.music_cues [{at_beat, mode: switch|drop|stinger, mood|file, trigger {en,ta}}]; without it the bed drops out before the first twist line"
     }
   },
+  "comment_prompt": {
+    "max_words": 16
+  },
   "end_card": {
     "enabled": true,
-    "dur_sec": 2.5,
+    "dur_sec": 3.0,
     "logo": {
       "en": "brand/icon_en.png",
       "ta": "brand/icon_ta.png"
