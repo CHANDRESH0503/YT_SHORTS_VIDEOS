@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>cover</title><style>
+/* The Shorts cover (1080x1920). tools/capture.mjs thumb fills it from the URL: ?img=frame.jpg&l1=..&l2=..&tag=..&brand=..&btag=..&shift=170
+   Layout: a dark fade at the top for the title (l1 white, l2 big yellow), a red tilted hook tag, the frame shifted down so the
+   action sits mid-screen, the channel badge at the bottom. Titles auto-shrink to fit. */
+@font-face{font-family:T;src:url(../fonts/NotoSansTamil-Black.ttf)}@font-face{font-family:I;src:url(../fonts/Inter-Black.otf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0E1A1E;font-family:I,T}
+.bg{position:absolute;inset:0;background-repeat:no-repeat;background-size:1080px auto}
+.shade{position:absolute;inset:0;background:linear-gradient(#0B1418 0%,rgba(11,20,24,.92) 22%,rgba(11,20,24,0) 40%,rgba(11,20,24,0) 70%,rgba(11,20,24,.85) 100%)}
+.t{position:absolute;left:30px;right:30px;top:120px;text-align:center;font-weight:900;line-height:1.04;paint-order:stroke fill;-webkit-text-stroke:22px #14181C;white-space:nowrap}
+.t span{display:block}.t .a{font-size:140px;color:#fff}.t .b{font-size:196px;color:#FFD23F;filter:drop-shadow(0 0 28px rgba(255,190,60,.55))}
+.tag{position:absolute;left:50%;transform:translateX(-50%) rotate(-3deg);top:575px;background:#E5484D;color:#fff;font-size:60px;padding:14px 40px;border-radius:22px;border:7px solid #14181C;box-shadow:0 10px 0 #14181C;white-space:nowrap}
+.brand{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;display:flex;align-items:center;gap:18px;background:#0B2A30;border:5px solid #5FE6F5;border-radius:60px;padding:14px 34px 14px 16px;white-space:nowrap}
+.brand img{width:84px;height:84px;border-radius:50%;border:4px solid #5FE6F5}.brand .n{font-size:62px;color:#fff}.brand .n b{color:#5FE6F5;text-shadow:0 0 18px rgba(95,230,245,.8)}
+.brand .p{font-size:44px;background:#FFB547;color:#2A1500;border-radius:40px;padding:6px 24px}
+</style></head><body><div class="bg" id="bg"></div><div class="shade"></div>
+<div class="t"><span class="a" id="l1"></span><span class="b" id="l2"></span></div><div class="tag" id="tag"></div>
+<div class="brand"><img src="../assets/logo.png"><span class="n" id="bn"></span><span class="p" id="bt"></span></div>
+<script>
+const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
+$('bg').style.backgroundImage = `url(${q.get('img') || 'frame.jpg'})`; $('bg').style.backgroundPosition = `0 ${q.get('shift') ?? 170}px`;
+$('l1').textContent = q.get('l1') || ''; $('l2').textContent = q.get('l2') || '';
+if (q.get('tag')) $('tag').textContent = q.get('tag'); else $('tag').remove();
+const name = (q.get('brand') || 'How is this').split(' '), last = name.pop(); $('bn').innerHTML = `${name.join(' ')} <b>${last}</b>`;
+if (q.get('btag')) $('bt').textContent = q.get('btag'); else $('bt').remove();
+document.fonts.ready.then(() => { for (const el of [$('l1'), $('l2'), $('tag')]) { if (!el || !el.isConnected) continue; let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > 1020 && fs > 40) { fs -= 4; el.style.fontSize = fs + 'px'; } } document.title = 'ready'; });
+</script></body></html>
