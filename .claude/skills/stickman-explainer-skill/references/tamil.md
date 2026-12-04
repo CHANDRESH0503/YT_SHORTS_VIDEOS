@@ -67,4 +67,4 @@ host does, the beats). Add an English gloss only if the user asks.
 ## Cover, title, description, tags (Tamil)
 Cover title in Tamil script, but everyday English words the user writes in English letters stay English ("Bike எப்படி
 ஓடுது?"; the user asked for Bike in English). Title, description and tags in Tanglish Tamil script + a few English
-search words; the badge shows How is this + தமிழ்.
+search words; the badge shows the What's In logo + "What's In" + தமிழ் (the What's In - Tamil channel).

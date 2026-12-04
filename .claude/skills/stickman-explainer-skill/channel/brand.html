@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-Black.otf); font-weight: 900; }
+@font-face { font-family: NotoTamil; src: url(fonts/NotoSansTamil-Black.ttf); font-weight: 900; }
+html, body { margin: 0; background: #06222A; overflow: hidden; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// "What's In - Tamil" channel art: ?mode=logo (800x800 profile picture) | banner (2560x1440, YouTube safe area 1546x423)
+import { setCtx, C, TAU, circle, ell, rr, fo, line } from './core/lib.js';
+import { host, HOST } from './core/host.js';
+const mode = new URLSearchParams(location.search).get('mode') || 'logo';
+const [Wd, Ht] = mode === 'banner' ? [2560, 1440] : [800, 800];
+const cv = document.getElementById('c'); cv.width = Wd; cv.height = Ht; const g = cv.getContext('2d'); setCtx(g);
+const CYAN = '#5FE6F5', ORANGE = '#FFB547', INK = '#06222A';
+await document.fonts.load('900 80px Inter'); await document.fonts.load('900 80px NotoTamil', 'தமிழ்');
+const F = (s) => `900 ${s}px Inter, NotoTamil, sans-serif`;
+
+// ---------- background: deep teal with a blueprint grid and a soft centre glow ----------
+function bg(cx, cy, R) {
+  g.fillStyle = INK; g.fillRect(0, 0, Wd, Ht);
+  const rg = g.createRadialGradient(cx, cy, 0, cx, cy, R); rg.addColorStop(0, 'rgba(34,168,154,0.38)'); rg.addColorStop(1, 'rgba(6,34,42,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, Wd, Ht);
+  g.strokeStyle = 'rgba(95,230,245,0.07)'; g.lineWidth = 2; const s = mode === 'banner' ? 80 : 50;
+  for (let x = (Wd / 2) % s; x < Wd; x += s) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, Ht); g.stroke(); }
+  for (let y = (Ht / 2) % s; y < Ht; y += s) { g.beginPath(); g.moveTo(0, y); g.lineTo(Wd, y); g.stroke(); }
+}
+
+// ---------- the open cardboard box the host pops out of ("what's inside?") ----------
+// front face (x0..x1, y0..y1); back() draws the dark inside + back flaps (before the host), front() the face + front flaps
+const BOX = '#C98F55', BOXD = '#A0704C', BOXL = '#E2B07A';
+function boxBack(x0, x1, y0, ow) {
+  const w = x1 - x0, dep = w * 0.09;
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + dep, y0 - dep); g.lineTo(x1 - dep, y0 - dep); g.lineTo(x1, y0); g.closePath(); fo('#4A2E18', ow);
+  // back flaps leaning back
+  g.beginPath(); g.moveTo(x0 + dep, y0 - dep); g.lineTo(x0 + dep + w * 0.06, y0 - dep - w * 0.26); g.lineTo(x1 - dep - w * 0.06, y0 - dep - w * 0.26); g.lineTo(x1 - dep, y0 - dep); g.closePath(); fo(BOXD, ow);
+}
+function boxFront(x0, x1, y0, y1, ow, label) {
+  const w = x1 - x0;
+  // side flaps folding out
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 - w * 0.2, y0 - w * 0.16); g.lineTo(x0 - w * 0.13, y0 + w * 0.02); g.closePath(); fo(BOXL, ow);
+  g.beginPath(); g.moveTo(x1, y0); g.lineTo(x1 + w * 0.2, y0 - w * 0.16); g.lineTo(x1 + w * 0.13, y0 + w * 0.02); g.closePath(); fo(BOXL, ow);
+  // face with a shade band and tape
+  g.save(); rr(x0, y0, w, y1 - y0, w * 0.03); g.fillStyle = BOX; g.fill(); g.clip();
+  g.fillStyle = BOXD; g.fillRect(x0 + w * 0.78, y0, w, y1 - y0);
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x0, y0, w, (y1 - y0) * 0.1);
+  g.restore(); rr(x0, y0, w, y1 - y0, w * 0.03); fo(null, ow);
+  // front flap folded down
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.lineTo(x1 - w * 0.04, y0 + w * 0.12); g.lineTo(x0 + w * 0.04, y0 + w * 0.12); g.closePath(); fo(BOXL, ow);
+  if (label) label(x0, x1, y0 + w * 0.12, y1);
+}
+// light rays + sparkles coming out of the box
+function rays(cx, cy, len, n = 7) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (i - (n - 1) / 2) * 0.24, w = 0.07;
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, len); gr.addColorStop(0, 'rgba(95,230,245,0.35)'); gr.addColorStop(1, 'rgba(95,230,245,0)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, len, a - w, a + w); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+function sparkle(x, y, s, col = '#FFFFFF') {
+  g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? s * 0.28 : s; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fillStyle = col; g.fill();
+}
+function pill(x, y, h, text) {                       // the orange தமிழ் pill, centred on x
+  g.font = F(h * 0.58); const tw = g.measureText(text).width, w = tw + h * 0.9;
+  rr(x - w / 2, y - h / 2, w, h, h / 2); fo(ORANGE, h * 0.07, INK);
+  g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + h * 0.04); return w;
+}
+function glowText(t, x, y, size, col, glow) {
+  g.font = F(size); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  if (glow) { g.save(); g.shadowColor = col; g.shadowBlur = size * 0.35; g.fillStyle = col; g.fillText(t, x, y); g.restore(); }
+  g.lineJoin = 'round'; g.lineWidth = size * 0.1; g.strokeStyle = INK; g.strokeText(t, x, y);
+  g.fillStyle = col; g.fillText(t, x, y); return g.measureText(t).width;
+}
+function outlineIcons() {                            // faint cutaway things around the edges (banner, outside the safe area)
+  g.save(); g.strokeStyle = 'rgba(95,230,245,0.16)'; g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+  const gear = (x, y, r) => { g.beginPath(); for (let i = 0; i < 24; i++) { const a = i * TAU / 24, rr2 = i % 3 === 0 ? r * 1.18 : r; g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } g.closePath(); g.stroke(); g.beginPath(); g.arc(x, y, r * 0.35, 0, TAU); g.stroke(); };
+  const bulb = (x, y, r) => { g.beginPath(); g.arc(x, y, r, Math.PI * 0.8, Math.PI * 2.2); g.lineTo(x + r * 0.45, y + r * 1.3); g.lineTo(x - r * 0.45, y + r * 1.3); g.closePath(); g.stroke(); g.strokeRect(x - r * 0.45, y + r * 1.35, r * 0.9, r * 0.4); g.beginPath(); g.moveTo(x - r * 0.3, y + r * 0.3); g.lineTo(x - r * 0.1, y - r * 0.2); g.lineTo(x + r * 0.1, y + r * 0.3); g.lineTo(x + r * 0.3, y - r * 0.2); g.stroke(); };
+  const wheel = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.beginPath(); g.arc(x, y, r * 0.15, 0, TAU); g.stroke(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; g.beginPath(); g.moveTo(x + Math.cos(a) * r * 0.15, y + Math.sin(a) * r * 0.15); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.stroke(); } };
+  const phone = (x, y, s) => { rr(x - s * 0.5, y - s, s, s * 2, s * 0.15); g.stroke(); g.beginPath(); g.moveTo(x - s * 0.15, y + s * 0.8); g.lineTo(x + s * 0.15, y + s * 0.8); g.stroke(); };
+  const atom = (x, y, r) => { for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(x, y, r, r * 0.35, i * Math.PI / 3, 0, TAU); g.stroke(); } g.beginPath(); g.arc(x, y, r * 0.12, 0, TAU); g.stroke(); };
+  const plane = (x, y, s) => { g.beginPath(); g.moveTo(x - s, y); g.lineTo(x + s, y); g.moveTo(x + s, y); g.quadraticCurveTo(x + s * 1.2, y - s * 0.1, x + s, y - s * 0.05); g.moveTo(x - s * 0.1, y); g.lineTo(x - s * 0.4, y - s * 0.7); g.moveTo(x - s * 0.1, y); g.lineTo(x - s * 0.4, y + s * 0.7); g.moveTo(x - s * 0.85, y); g.lineTo(x - s * 1.05, y - s * 0.35); g.stroke(); };
+  gear(250, 330, 110); bulb(2330, 300, 80); wheel(2290, 1130, 150); phone(260, 1110, 90); atom(1280, 220, 120); plane(1300, 1250, 150);
+  gear(480, 1300, 60); atom(2120, 200, 50); gear(2460, 700, 70); bulb(110, 720, 50);
+  g.restore();
+}
+
+HOST.badgeOn = true;   // plain yellow chest badge (BRAND.logo stays null here)
+
+if (mode === 'logo') {
+  bg(400, 380, 420);
+  rays(400, 470, 430, 9);
+  const x0 = 215, x1 = 585, y0 = 500, y1 = 700, ow = 9;
+  boxBack(x0, x1, y0, ow);
+  g.save(); g.beginPath(); g.rect(0, 0, Wd, y1 - 20); g.clip();
+  host({ x: 400, y: 790, h: 600, t: 0.7, pose: 'cheer', mood: 'wow', dir: 0 }); g.restore();
+  boxFront(x0, x1, y0, y1, ow, (a, b, top, bot) => {
+    const cx = (a + b) / 2; g.font = F(62); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = INK; g.strokeText("What's In", cx, top + 70);
+    g.fillStyle = '#FFFFFF'; g.fillText("What's In", cx, top + 70);
+    pill(cx, top + 122, 64, 'தமிழ்');
+  });
+  sparkle(170, 300, 26, CYAN); sparkle(640, 250, 30, '#FFFFFF'); sparkle(625, 405, 18, ORANGE); sparkle(205, 450, 16, '#FFFFFF');
+} else {
+  bg(1280, 720, 1300);
+  outlineIcons();
+  // safe area 507..2053 x 508..931: the host pops out of the box on the left, the name on the right
+  const bx = 750, x0 = bx - 175, x1 = bx + 175, y0 = 735, y1 = 925, ow = 9;
+  rays(bx, 710, 430, 9);
+  boxBack(x0, x1, y0, ow);
+  g.save(); g.beginPath(); g.rect(0, 0, Wd, y1 - 20); g.clip();
+  host({ x: bx, y: 990, h: 470, t: 0.2, pose: 'wave', mood: 'happy', dir: 0.35 }); g.restore();
+  boxFront(x0, x1, y0, y1, ow, (a, b, top, bot) => { g.fillStyle = 'rgba(74,46,24,0.55)'; g.font = F(40); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('? ? ?', (a + b) / 2, (top + bot) / 2 + 4); });
+  sparkle(595, 600, 26, CYAN); sparkle(940, 560, 22, '#FFFFFF'); sparkle(985, 690, 14, ORANGE);
+  // the name: "What's" white + "In" glowing cyan + the தமிழ் pill, everything fitted inside the safe area (x <= 2030)
+  const tx = 1020, maxW = 2030 - tx, ty = 735, S = 160;
+  g.font = F(S); const nw = g.measureText("What's In").width + g.measureText(' ').width, ph = 92;
+  g.font = F(ph * 0.58); const pw = g.measureText('தமிழ்').width + ph * 0.9;
+  const k = Math.min(1, maxW / (nw + 34 + pw));
+  g.save(); g.translate(tx, ty); g.scale(k, k);
+  const w1 = glowText("What's ", 0, 0, S, '#F4F7F8', false);
+  const w2 = glowText('In', w1, 0, S, CYAN, true);
+  pill(w1 + w2 + 34 + pw / 2, -S * 0.36, ph, 'தமிழ்');
+  g.restore();
+  const fitText = (t, y, size, col) => { g.font = F(size); const w = g.measureText(t).width, f = Math.min(1, maxW / w);
+    g.save(); g.translate(tx + 6, y); g.scale(f, f); g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(t, 0, 0); g.restore(); };
+  fitText('உள்ள என்ன இருக்கு? வாங்க பார்க்கலாம்!', ty + 105, 58, ORANGE);
+  fitText('How things work, explained simply in Tamil', ty + 170, 42, 'rgba(244,247,248,0.75)');
+}
+document.title = 'ready';
+</script></body></html>

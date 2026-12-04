@@ -13,7 +13,7 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 | `src/core/host.js` | the host character (`HOST` = his look) | never per video |
 | `src/core/kit.js` | icons, gags, FX, extras, buttons (+ the older cut-mode scenes) | add reusable pieces only |
 | `src/core/{lib,timing,captions}.js`, `src/main.js`, `tools/*` | engine | no |
-| `assets/logo.png` | channel logo (host badge, poster) | no |
+| `assets/logo.png` / `logo-en.png` | channel logos: What's In - Tamil / How is this (wall banner, name tag, cover badge) | no |
 
 ## script.json
 ```json
@@ -37,7 +37,9 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
   dropped, the yellow word = the longest that is not a small word); `"caps": "FOR *MORE | *VIDEOS LIKE THIS"` on a line
   sets them by hand (`|` = next caption, `*` = the yellow word). On the cta line they sit at `CAP.yCta` (1330) above the
   subscribe button. `capture.mjs check` lists every caption with its time: read the list.
-- `brand`: `{ "name": "How is this", "tag": "" }`; without it the tag pill is தமிழ் for Tamil and none for English.
+- `brand`: picked by `lang` from `CHANNELS` (lib.js): Tamil `{ "name": "What's In", "tag": "தமிழ்", "logo": "assets/logo.png" }`,
+  English `{ "name": "How is this", "tag": "", "logo": "assets/logo-en.png" }`. A `brand` object in script.json overrides
+  any field. The last word of the name glows cyan. The host has no chest badge.
 - `cta.subscribe`: word index of சப்ஸ்கிரைப் / "subscribe" in the last line (the button is tapped there).
 - `music`: `bed` (light, default) · `tension` · `none` · `audio/file.mp3` (user's royalty-free track).
 - `text`: no dashes / hyphens and no "..."; commas and full stops where the speaker should pause.

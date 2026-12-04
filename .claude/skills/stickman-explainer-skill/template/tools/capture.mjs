@@ -144,8 +144,10 @@ else {
       const t = +(rest[0] || 0), out = path.resolve(ROOT, rest[4] || 'renders/thumbnail.jpg'), shift = ([...flags].find((f) => f.startsWith('--shift=')) || '--shift=170').slice(8);
       await P.ev('OP.noCaptions = true'); fs.mkdirSync(path.join(ROOT, 'thumb'), { recursive: true });
       fs.writeFileSync(path.join(ROOT, 'thumb/frame.jpg'), jpg(await P.ev(FRAME(t, 0.95))));
-      const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8')), b = sc.brand || {};
-      const qs = new URLSearchParams({ img: 'frame.jpg', l1: rest[1] || '', l2: rest[2] || sc.title || '', tag: rest[3] || '', shift, brand: b.name || 'How is this', btag: b.tag != null ? b.tag : (sc.lang === 'ta' ? 'தமிழ்' : '') });
+      const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8'));
+      const CH = { ta: { name: "What's In", tag: 'தமிழ்', logo: 'assets/logo.png' }, en: { name: 'How is this', tag: '', logo: 'assets/logo-en.png' } };   // = CHANNELS in lib.js
+      const b = { ...(CH[sc.lang] || CH.en), ...(sc.brand || {}) };
+      const qs = new URLSearchParams({ img: 'frame.jpg', l1: rest[1] || '', l2: rest[2] || sc.title || '', tag: rest[3] || '', shift, brand: b.name, btag: b.tag || '', logo: '../' + b.logo });
       const png = path.join(os.tmpdir(), `cover-${process.pid}.png`), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-cover-'));
       await new Promise((res) => spawn(CHROME, ['--headless=new', `--user-data-dir=${prof}`, '--hide-scrollbars', '--window-size=1080,1920', '--virtual-time-budget=5000', `--screenshot=${png}`,
         `http://127.0.0.1:${port}/thumb/cover.html?${qs}`], { stdio: 'ignore' }).on('close', res));

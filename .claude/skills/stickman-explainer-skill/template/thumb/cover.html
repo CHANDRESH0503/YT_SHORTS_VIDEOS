@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>cover</title><style>
-/* The Shorts cover (1080x1920). tools/capture.mjs thumb fills it from the URL: ?img=frame.jpg&l1=..&l2=..&tag=..&brand=..&btag=..&shift=170
+/* The Shorts cover (1080x1920). tools/capture.mjs thumb fills it from the URL: ?img=frame.jpg&l1=..&l2=..&tag=..&brand=..&btag=..&logo=..&shift=170
    Layout: a dark fade at the top for the title (l1 white, l2 big yellow), a red tilted hook tag, the frame shifted down so the
    action sits mid-screen, the channel badge at the bottom. Titles auto-shrink to fit. */
 @font-face{font-family:T;src:url(../fonts/NotoSansTamil-Black.ttf)}@font-face{font-family:I;src:url(../fonts/Inter-Black.otf)}
@@ -14,13 +14,14 @@
 .brand .p{font-size:44px;background:#FFB547;color:#2A1500;border-radius:40px;padding:6px 24px}
 </style></head><body><div class="bg" id="bg"></div><div class="shade"></div>
 <div class="t"><span class="a" id="l1"></span><span class="b" id="l2"></span></div><div class="tag" id="tag"></div>
-<div class="brand"><img src="../assets/logo.png"><span class="n" id="bn"></span><span class="p" id="bt"></span></div>
+<div class="brand"><img id="bl" src="../assets/logo.png"><span class="n" id="bn"></span><span class="p" id="bt"></span></div>
 <script>
 const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
 $('bg').style.backgroundImage = `url(${q.get('img') || 'frame.jpg'})`; $('bg').style.backgroundPosition = `0 ${q.get('shift') ?? 170}px`;
 $('l1').textContent = q.get('l1') || ''; $('l2').textContent = q.get('l2') || '';
 if (q.get('tag')) $('tag').textContent = q.get('tag'); else $('tag').remove();
-const name = (q.get('brand') || 'How is this').split(' '), last = name.pop(); $('bn').innerHTML = `${name.join(' ')} <b>${last}</b>`;
+if (q.get('logo')) $('bl').src = q.get('logo');
+const name = (q.get('brand') || "What's In").split(' '), last = name.pop(); $('bn').innerHTML = `${name.join(' ')} <b>${last}</b>`;
 if (q.get('btag')) $('bt').textContent = q.get('btag'); else $('bt').remove();
 document.fonts.ready.then(() => { for (const el of [$('l1'), $('l2'), $('tag')]) { if (!el || !el.isConnected) continue; let fs = parseFloat(getComputedStyle(el).fontSize);
   while (el.scrollWidth > 1020 && fs > 40) { fs -= 4; el.style.fontSize = fs + 'px'; } } document.title = 'ready'; });

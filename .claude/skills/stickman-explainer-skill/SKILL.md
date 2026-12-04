@@ -12,9 +12,12 @@ ffmpeg, numpy sound. No AI images or video. `SKILL` = this folder. Projects live
 below: **"பைக் எப்படி ஓடுது?" (How does a motorbike work?)** in Tamil, 32 lines, ~155 s. The same video was also made
 in English ("How does a bike run?", see `references/english.md`).
 
-**Two channels, one look.** Tamil videos are for **How is this தமிழ்** (banner and badge with the orange தமிழ் pill);
-English videos are for **How is this** (the name alone, no pill). `BRAND.tag` follows `lang` automatically
-(`"brand": {"tag": ""}` in script.json overrides it).
+**Two channels, one look.** Tamil videos are for **What's In - Tamil** ("What's" white + "In" glowing cyan + the orange
+தமிழ் pill; its logo is the host popping out of an open box, `template/assets/logo.png`). English videos are for
+**How is this** (the name alone, no pill, `template/assets/logo-en.png`). The brand follows `lang` automatically
+(`CHANNELS` in `lib.js`; `"brand": {"name", "tag", "logo"}` in script.json overrides). The channel art (profile logo
+800x800, banner 2560x1440 with everything inside YouTube's 1546x423 safe area) is in `SKILL/channel/`: edit
+`brand.html`, then `node render.mjs` there. The old Tamil channel name "How is this தமிழ்" is retired: never use it.
 
 ## The style (measured from the reference channel the user picked)
 The model is the "build it yourself" explainer: **a problem appears, one new part fixes it, then the next problem
@@ -68,8 +71,8 @@ temporary (soot, dizzy stars, sweat, knocked over); his look never changes.
   between the camera and the action (the first matchstick gag had his body over the intake: you saw nothing).
 
 **The host is fixed.** Same look in every video (`template/src/core/host.js`, see `assets/host-sheet.png`): never restyle
-him, never dress a side character like him. He wears the channel logo (`template/assets/logo.png`) as his chest badge
-(the sheet still shows an older bulb badge; host.js is right). The channel banner hangs on the back wall: the full name, "How is" white + "this" glowing cyan (+ the orange தமிழ் pill on Tamil videos), with the logo (`buildPoster()` in the template; no tagline under it), placed where the top-centre step pill never covers it.
+him, never dress a side character like him. **His tunic is plain: no logo or badge on his chest** (the user removed
+it; `HOST.badgeOn: false`; the old sheet still shows a badge, host.js is right). The channel banner hangs on the back wall: the logo + the channel name, last word glowing cyan ("What's **In**" + the orange தமிழ் pill on Tamil videos, "How is **this**" on English ones) (`buildPoster()` in the template; no tagline under it), placed where the top-centre step pill never covers it.
 
 ## 0. First use on a computer
 `bash SKILL/scripts/setup.sh` until it prints **All set** (Node 22+, ffmpeg, Chrome, a Python env in
@@ -187,7 +190,7 @@ Give the MP4 path and a phone copy to watch (`ffmpeg -i in.mp4 -vf scale=720:-2 
 -movflags +faststart phone.mp4`, ~25 MB). When asked, the upload pack, in the video's language:
 - **Cover** (1080x1920, < 2 MB): `node tools/capture.mjs thumb <t> "<title line 1>" "<title line 2>" "<hook tag>"
   renders/thumbnail.jpg`: the frame at t without subtitles, shifted down under a white + big yellow title, a red tilted
-  hook tag and the channel badge (`--shift=N` moves the frame). Pick the most dramatic frame with the host fully in view
+  hook tag and the channel badge (logo + name from the channel of `lang`) (`--shift=N` moves the frame). Pick the most dramatic frame with the host fully in view
   and his reaction readable (the big BOOM with the scared host). Look at it before sending. The user's picks so far:
   Tamil "Bike எப்படி ஓடுது?" (everyday English words like Bike stay in English letters on Tamil covers); English
   "HOW DOES A / BIKE RUN?" + "It starts with a firecracker!".

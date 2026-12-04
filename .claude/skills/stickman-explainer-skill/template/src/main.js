@@ -1,6 +1,6 @@
 // Boot: fonts → script + timing → captions → shots. Then draw(t) renders film time t (pure function of t).
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
-import { W, H, setCtx, ctx, clamp, eo, eio, BRAND, CAM } from './core/lib.js';
+import { W, H, setCtx, ctx, clamp, eo, eio, BRAND, CHANNELS, CAM } from './core/lib.js';
 import { buildPills, drawPills } from './core/ui.js';
 import { vignette, grain } from './core/fx.js';
 import { T, loadTiming } from './core/timing.js';
@@ -50,9 +50,9 @@ function draw(t) {
   try {
     await Promise.all([document.fonts.load('900 100px Inter'), document.fonts.load('900 100px NotoTamil', 'தமிழ்')]);
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
-    // channel brand: logo on the host's chest + the name tag in intro / outro
-    const b = script.brand || {}; if (b.name) BRAND.name = b.name; BRAND.tag = b.tag != null ? b.tag : (script.lang === 'ta' ? 'தமிழ்' : '');   // English channel: no tag pill
-    try { const img = new Image(); img.src = b.logo || 'assets/logo.png'; await img.decode(); BRAND.logo = img; } catch { BRAND.logo = null; }
+    // channel brand (wall banner, name tag): Tamil -> What's In + தமிழ், English -> How is this; script.json "brand" overrides
+    const ch = { ...(CHANNELS[script.lang] || CHANNELS.en), ...(script.brand || {}) }; BRAND.name = ch.name; BRAND.tag = ch.tag || '';
+    try { const img = new Image(); img.src = ch.logo; await img.decode(); BRAND.logo = img; } catch { BRAND.logo = null; }
     await loadTiming();
     buildCaptions(script); buildPills(script);
     const { shots, cues, steps } = buildShots(script);

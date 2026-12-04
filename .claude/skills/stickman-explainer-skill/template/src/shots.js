@@ -15,7 +15,7 @@ const G = K.GROUND, PI = Math.PI;
 
 // ───────────── the workshop (painted once, out of focus) ─────────────
 let DECOR = null, POSTER = null;
-// the channel banner on the back wall: "How is this" + the orange BRAND.tag pill when the channel has one (தமிழ் channel)
+// the channel banner on the back wall: logo + BRAND.name (last word glowing cyan) + the orange BRAND.tag pill when the channel has one
 function buildPoster() {
   POSTER = F.blurred(700, 400, (g) => {
     const keep = ctx; setCtx(g);
@@ -28,8 +28,10 @@ function buildPoster() {
     if (BRAND.logo) { g.save(); g.beginPath(); g.arc(110, 200, 66, 0, TAU); g.clip(); g.drawImage(BRAND.logo, 44, 134, 132, 132); g.restore(); circle(110, 200, 66, null, '#5FE6F5', 5); }
     g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '900 74px Inter, NotoTamil';
     const ty = BRAND.tag ? 150 : 200; if (!BRAND.tag) g.font = '900 86px Inter, NotoTamil';
-    g.fillStyle = '#F4F7F8'; g.fillText('How is', 205, ty); const w1 = g.measureText('How is ').width;
-    g.save(); g.shadowColor = 'rgba(95,230,245,0.85)'; g.shadowBlur = 24; g.fillStyle = '#5FE6F5'; g.fillText('this', 205 + w1, ty); g.restore();
+    const nw = BRAND.name.split(' '), last = nw.pop(), head = nw.length ? nw.join(' ') + ' ' : '';
+    { const fs = BRAND.tag ? 74 : 86, fit = 455 / g.measureText(head + last).width; if (fit < 1) g.font = `900 ${Math.floor(fs * fit)}px Inter, NotoTamil`; }
+    g.fillStyle = '#F4F7F8'; g.fillText(head, 205, ty); const w1 = g.measureText(head).width;
+    g.save(); g.shadowColor = 'rgba(95,230,245,0.85)'; g.shadowBlur = 24; g.fillStyle = '#5FE6F5'; g.fillText(last, 205 + w1, ty); g.restore();
     if (BRAND.tag) { rr(205, 212, 190, 76, 38); { const tg = g.createLinearGradient(0, 212, 0, 288); tg.addColorStop(0, '#FFC85C'); tg.addColorStop(1, '#F59E1B'); fo(tg, 0); }
       g.font = '900 46px Inter, NotoTamil'; g.textAlign = 'center'; g.fillStyle = '#2A1500'; g.fillText(BRAND.tag, 300, 254); }
     setCtx(keep);

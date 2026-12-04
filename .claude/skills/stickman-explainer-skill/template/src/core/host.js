@@ -1,12 +1,11 @@
 // THE HOST: the channel's fixed character. Same look in every video: glossy white round head with an ink outline,
-// teal cap, orange tunic with the channel logo badge (How is this தமிழ் "?" logo) on the chest, long thin stick arms
-// and legs. Talks with a lip-synced mouth. Change the look ONLY here (HOST) so every video stays on-model.
+// teal cap, plain orange tunic (NO logo or badge on the chest), long thin stick arms and legs. Talks with a lip-synced mouth. Change the look ONLY here (HOST) so every video stays on-model.
 import { ctx, C, TAU, lerp, clamp, circle, ell, line, rr, fo, BRAND } from './lib.js';
 
 let CUR = null;
 export const HOST = {
   hat: 'cap',                                 // cap | beanie | tophat | bow | hair | none  (extras use other hats)
-  badgeOn: true,
+  badgeOn: false,                             // no chest logo (the user's call); true brings back the round badge
   name: '',                                   // optional: the host's name (said in the greeting if set in script.json)
   cap: C.teal, capDark: C.tealDark, button: C.yellow,
   body: C.orange, bodyDark: C.orangeDark, badge: C.yellow,

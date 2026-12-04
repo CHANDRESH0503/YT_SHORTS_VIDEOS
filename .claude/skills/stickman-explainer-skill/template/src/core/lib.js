@@ -40,9 +40,14 @@ export function line(pts, color, w) {
 /** fill + ink outline for the current path */
 export function fo(fill, lw = OUT, stroke = C.ink) { if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (lw) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
 export function fillAll(color) { ctx.fillStyle = color; ctx.fillRect(-400, -400, W + 800, H + 800); }
-/** the channel's brand: logo (host's chest badge, name tag) + name "How is this" + tag pill "தமிழ்".
- *  Loaded once in main.js from assets/logo.png; script.json "brand": { "name", "tag", "logo" } overrides. */
-export const BRAND = { logo: null, name: 'How is this', tag: 'தமிழ்', ink: '#06222A', cyan: '#5FE6F5', tagFill: '#FFB547' };
+/** the channels, picked by script.json "lang": Tamil videos go to "What's In - Tamil", English ones to "How is this".
+ *  name: the last word glows cyan; tag: the orange pill ('' = none); logo: the round logo (wall banner, name tag, cover). */
+export const CHANNELS = {
+  ta: { name: "What's In", tag: 'தமிழ்', logo: 'assets/logo.png' },
+  en: { name: 'How is this', tag: '', logo: 'assets/logo-en.png' },
+};
+/** the channel's brand, set once in main.js from CHANNELS[lang]; script.json "brand": { "name", "tag", "logo" } overrides. */
+export const BRAND = { logo: null, ...CHANNELS.ta, ink: '#06222A', cyan: '#5FE6F5', tagFill: '#FFB547' };
 /** the font stack: Latin in Inter, Tamil (and any glyph Inter lacks) in Noto Sans Tamil */
 export const font = (size, weight = 900) => `${weight} ${size}px Inter, NotoTamil, sans-serif`;
 /** outlined bold text, centred at x, y; shrinks to fit maxW */
