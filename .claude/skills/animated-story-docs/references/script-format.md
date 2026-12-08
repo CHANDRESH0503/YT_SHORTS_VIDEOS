@@ -13,7 +13,7 @@
   "central_question": "Why did Vishnu need a new birth for a job a living avatar could do?",
   "tags": ["ramayana", "parashurama", "..."],
   "captions": true,                        // optional; default from the style
-  "voice": {"provider": "edge", "voice": "en-US-AndrewNeural", "rate": "-20%"},   // optional overrides
+  "voice": {"provider": "sarvam", "speaker": "girish_en_documentary", "pace": 0.82},   // optional overrides (edge: "voice", "rate")
   "music": {"mood": "mystery"},            // a mood folder in bilingual-3d-shorts/assets/music, or {"file": "music/x.mp3"}; null = none
 
   "cast": {                                // recurring characters: ONE locked description each

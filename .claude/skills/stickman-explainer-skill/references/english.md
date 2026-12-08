@@ -1,17 +1,17 @@
 # English videos (the "How is this" channel)
 
 ## Voice
-**The channel's English voice is Sarvam AI "Ratan"**: `"lang": "en"`, `"tts": "sarvam"`, `"voice": "ratan_hi_documentary"`,
-`"sarvam_model": "bulbul:v4-flash"`, `"speed": 1.0` (the user picked it). Sarvam lists the Ratan personas under Hindi,
-but the request's language code comes from `lang` (en-IN) and he reads English clearly with a light Indian accent.
-Other styles: `ratan_hi_social`, `ratan_hi_latenight_warm`, `ratan_hi_sports`; on bulbul:v3 the short name `ratan`.
-- Paid from the same key as Aparna; same price (~₹3.7 for the 32-line, ~156 s bike script). `voice.py --cost` first,
-  tell the user the figure, wait for a yes (unless they approved spending on this script).
+**The English voice is Sarvam AI "Aparna", the educational persona** (the same voice as the Tamil videos; the user set
+it): `"lang": "en"`, `"tts": "sarvam"`, `"voice": "aparna_en_edtech"`, `"sarvam_model": "bulbul:v4-flash"`,
+`"speed": 1.0`. The language code comes from `lang` (en-IN): a clear, friendly teacher reading plain English.
+The earlier English voice, Ratan (`ratan_hi_documentary`), is used only if the user asks for it.
+- Paid from the user's Sarvam key; same price as Tamil (~₹3.7 for the 32-line, ~156 s bike script). `voice.py --cost` first; no separate
+  yes needed: report the figure with the audio and transcript at the approval gate (SKILL.md section 2).
 - After `voice.py`: **`words.py <proj>`** (Whisper small.en on the CPU: exact word times; the subtitles need them), then
   **`check_voice.py <proj>`** (Whisper transcribes each line and flags any that doesn't match the script). In the bike
   video line 24 "Suck in, squeeze, bang, blow out." came out rushed ("Suck in, School, Ang"); rewritten as "Suck in.
   Squeeze. Bang. Blow out." and re-voiced alone, it was clean. Tell the user about such a fix and its tiny cost.
-- Free fallback: Kokoro `am_puck` (local, $0), then `words.py`.
+- Kokoro `am_puck` (local, free) only for a preview the user asks for, then `words.py`.
 
 ## Writing natural English for this style
 Plain spoken English a 12-year-old follows, short sentences, the same pattern as the Tamil:

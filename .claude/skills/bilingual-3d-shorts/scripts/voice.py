@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Narration with word timestamps -> audio/<lang>/vo.mp3 + words.json, from one of two providers
+"""Narration with word timestamps -> audio/<lang>/vo.mp3 + words.json, from one of three providers
 (config.json voice.provider, or voice.<lang>.provider for one language, or --provider for one run):
+  sarvam      Sarvam AI Bulbul (DEFAULT since 2026-12-03): Indian English + Tamil voices, prepaid credits; word timings
+              from Sarvam speech-to-text (config voice.sarvam; code in tts_providers.py)
   elevenlabs  ElevenLabs API, per-character timestamps (free tier ~10k chars/month, non-commercial, attribution)
   edge        Microsoft Edge online voices via edge-tts: free, no account, no length limit, real word timings
 (references/voice-and-captions.md §Providers; the edge code is in tts_providers.py)
 
   python3 voice.py credits                       # ElevenLabs characters left this cycle
-  python3 voice.py voices [--provider edge|elevenlabs]
-  python3 voice.py render <slug> [--lang en ta] [--force] [--provider edge]
-  python3 voice.py sample "<text>" --lang ta [--provider edge] [--voice <id>] --out /path/x.mp3   # short audition
+  python3 voice.py voices [--provider sarvam|edge|elevenlabs]
+  python3 voice.py render <slug> [--lang en ta] [--force] [--provider sarvam|edge|elevenlabs]
+  python3 voice.py sample "<text>" --lang ta [--provider sarvam|edge] [--voice <id>] --out /path/x.mp3   # short audition
 
 After rendering, prints measured duration and updates config chars_per_sec (calibration, running average).
 If a render lands slightly over the max duration (<= max_atempo), it is sped up with ffmpeg atempo and all
@@ -32,11 +34,11 @@ from common import (LANGS, die, end_card_sec, ffprobe_duration, fmt_cfg, load_be
                     project_dir, run, save_config)
 import tts_providers as tp
 
-PROVIDERS = ("elevenlabs", "edge")
+PROVIDERS = ("sarvam", "elevenlabs", "edge")
 
 
 def provider_for(cfg: dict, lang: str, override: str | None = None) -> str:
-    p = override or cfg["voice"][lang].get("provider") or cfg["voice"].get("provider", "elevenlabs")
+    p = override or cfg["voice"][lang].get("provider") or cfg["voice"].get("provider", "sarvam")
     if p not in PROVIDERS:
         die(f"voice provider '{p}' must be one of {PROVIDERS}")
     return p
@@ -44,7 +46,11 @@ def provider_for(cfg: dict, lang: str, override: str | None = None) -> str:
 
 def synth(text: str, lang: str, cfg: dict, provider: str, voice: str | None = None) -> tuple[bytes, list[dict], str, str, str]:
     """-> (mp3 bytes, words [{text, start, end}] one per whitespace token of text, voice id, model id,
-    timing: engine = the TTS itself gave the word times)"""
+    timing: engine = the TTS itself gave the word times, stt = speech-to-text timed the take)"""
+    if provider == "sarvam":
+        vc = dict(cfg["voice"]["sarvam"][lang], **({"speaker": voice} if voice else {}))
+        audio, words = tp.sarvam_tts_words(text, lang, vc)
+        return audio, words, vc["speaker"], vc.get("model", "bulbul:v4-flash"), "stt"
     if provider == "edge":
         vc = dict(cfg["voice"]["edge"][lang], **({"voice": voice} if voice else {}))
         audio, words = tp.edge_tts_words(text, vc)
@@ -176,7 +182,7 @@ def render_lang(slug: str, lang: str, cfg: dict, force: bool, provider: str | No
     if prov == "elevenlabs":
         c = credits()
         if c["remaining"] < len(text):
-            die(f"not enough ElevenLabs credits: need {len(text)}, have {c['remaining']} (free option: --provider edge)")
+            die(f"not enough ElevenLabs credits: need {len(text)}, have {c['remaining']} (use --provider sarvam or edge)")
         if len(text) > 10000:
             die(f"{lang}: {len(text)} characters - ElevenLabs takes at most 10,000 per request (one take); use --provider edge")
     audio, raw_words, voice_id, model_id, timing = synth(text, lang, cfg, prov)
@@ -232,8 +238,10 @@ def main():
     if a.cmd == "credits":
         print(json.dumps(credits()))
     elif a.cmd == "voices":
-        prov = a.provider or cfg["voice"].get("provider", "elevenlabs")
-        if prov == "edge":
+        prov = a.provider or cfg["voice"].get("provider", "sarvam")
+        if prov == "sarvam":
+            print("\n".join(tp.sarvam_voices()))
+        elif prov == "edge":
             print("\n".join(tp.edge_voices()))
         else:
             v = _req("GET", "/v1/voices")

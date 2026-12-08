@@ -4,7 +4,7 @@
 set -eu
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"; PY="$SKILL/scripts/py"
 TMP="$(mktemp -d)"; P="$TMP/selftest"
-bash "$SKILL/scripts/new_video.sh" selftest --dir "$TMP" >/dev/null
+STICKMAN_SELFTEST=1 bash "$SKILL/scripts/new_video.sh" selftest --dir "$TMP" >/dev/null
 cd "$P"
 "$PY" "$SKILL/scripts/estimate.py" . | tail -1
 node tools/capture.mjs check | tail -1 | grep -q "CHECK OK" || { node tools/capture.mjs check; echo "SELFTEST FAILED (check)"; exit 1; }

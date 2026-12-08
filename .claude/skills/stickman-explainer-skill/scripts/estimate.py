@@ -1,6 +1,12 @@
 """Estimated timing with NO voice: script.json -> data/lines.json + data/words.json.
 
-  scripts/py scripts/estimate.py <project> [--wps 2.8]
+  scripts/py scripts/estimate.py <project> [--wps 2.8] [--dry]
+
+--dry: only print the estimated length (and whether it is inside the 120-180 s rule); writes nothing. Use it on the
+draft script before showing it for approval, and on a project whose real voice already exists.
+Both modes also print a RETENTION MAP: swipe risks (hook over 3 s, lines over 8.5 s of talk, dead air, 22+ s without a
+new problem / question / beat, no beat in the middle 35-65 %, run-through over 30 s, ending over 14 s). It uses the real
+voice timing (data/lines.json) when it exists. Warnings only; see references/retention.md.
 
 Use it for a captions-only video (the user records the voiceover later, to the captions), or to preview a cut
 before the real voice exists. Each word gets a length from its letters; commas and mid-line full stops add pauses.
@@ -12,6 +18,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument('project')
+ap.add_argument('--dry', action='store_true', help='print the estimated length only; write nothing')
 ap.add_argument('--wps', type=float, default=None, help='speaking rate in words per second (default: English 2.8, Tamil 1.9)')
 a = ap.parse_args()
 P = Path(a.project)
@@ -39,8 +46,51 @@ for i, ln in enumerate(S['lines']):
     if bt > 0: lines[-1]['beat'] = [round(t, 3), round(t + bt, 3)]; t += bt
     t += float(ln.get('gap', S.get('gap', 0.32)))
 dur = lines[-1]['end'] + float(S.get('outro', 0.9))
+ok = 120 <= dur <= 180
+msg = f'estimated length {dur:.1f} s ({dur / 60:.2f} min): ' + ('inside the 120-180 s rule' + (' (near an edge: the real voice can drift ~10 %, aim for 135-165 s)' if not 132 <= dur <= 168 else '') if ok else 'OUTSIDE the 120-180 s rule: ' + ('add a real missing step or a clearer comparison' if dur < 120 else 'merge or drop the most technical step'))
+
+
+def retention_map(L, D, src):
+    """Swipe-risk warnings from line timing (references/retention.md). Warns only; never fails."""
+    W = []
+    sl = S['lines']
+    if L[0]['end'] > 3.0: W.append(f'hook line ends at {L[0]["end"]:.1f} s: the hook must be said (and its bang land) inside 3 s')
+    for x in L:
+        if x['end'] - x['start'] > 8.5:
+            W.append(f'line {x["i"]} is {x["end"] - x["start"]:.1f} s of talk: split it so the picture changes with each half')
+    for p, q in zip(L, L[1:]):
+        if 'beat' not in p and q['start'] - p['end'] > 0.7:
+            W.append(f'{q["start"] - p["end"]:.1f} s of dead air after line {p["i"]} with no beat: close it or make it a beat')
+    # a re-hook = a new visible problem (✗ pill), a question, or a big moment (beat)
+    hooks = [x['start'] for x, ln in zip(L, sl) if (ln.get('pill') or [''])[0] == 'x' or '?' in ln['text'] or ln.get('beat')]
+    last_x = max((i for i, ln in enumerate(sl) if (ln.get('pill') or [''])[0] == 'x'), default=0)
+    stop = L[last_x]['end']
+    prev = L[0]['end']
+    for h in [h for h in hooks if h > prev] + [stop]:
+        if h - prev > 22: W.append(f'{prev:.0f}-{h:.0f} s: {h - prev:.0f} s with no new problem, question or big moment (the mid-video swipe zone): bring the next ✗ forward or split the step')
+        prev = max(prev, h)
+    beats = [x['beat'][0] for x in L if 'beat' in x]
+    if not any(0.35 * D <= b <= 0.65 * D for b in beats):
+        W.append(f'no big moment (beat) between {0.35 * D:.0f} and {0.65 * D:.0f} s: the middle needs a payoff (first time it really works)')
+    run = next((i for i in range(last_x + 1, len(sl)) if (sl[i].get('pill') or [''])[0] == 'dot'), None)
+    end = next((i for i, ln in enumerate(sl) if ln.get('part') == 'end'), len(sl) - 1)
+    if run is not None and L[end]['start'] - L[run]['start'] > 30:
+        W.append(f'the run-through is {L[end]["start"] - L[run]["start"]:.0f} s: keep it under 30 s, the recap is where viewers who "got it" leave')
+    if D - L[end]['start'] > 14: W.append(f'the ending takes {D - L[end]["start"]:.0f} s: keep the payoff + subscribe under 14 s')
+    print(f'retention map ({src}): ' + ('no swipe risks found' if not W else f'{len(W)} swipe risk(s)'))
+    for w in W: print('  ! ' + w)
+
+
+real = P / 'data/lines.json'
+R = json.loads(real.read_text(encoding='utf-8')) if real.exists() else None
+if R and not R.get('estimated') and len(R['lines']) == len(lines):
+    retention_map(R['lines'], R['duration'], 'real voice timing')
+else:
+    retention_map(lines, dur, 'estimated timing')
+if a.dry: print(msg); raise SystemExit(0)
 (P / 'data').mkdir(exist_ok=True)
 (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'estimated': True, 'lines': lines}, indent=1, ensure_ascii=False), encoding='utf-8')
 (P / 'data/words.json').write_text(json.dumps(words, indent=1, ensure_ascii=False), encoding='utf-8')
 (P / 'data/mouth.json').unlink(missing_ok=True)
 print(f'estimated timing: {len(lines)} lines, {len(words)} words, {dur:.2f} s -> data/lines.json, data/words.json')
+print(msg)

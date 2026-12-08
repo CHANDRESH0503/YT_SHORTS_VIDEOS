@@ -4,7 +4,8 @@
 //   node tools/capture.mjs sheet review/all.jpg [step=0.5] [cols=9]   contact sheet, a frame every `step` s, time-stamped
 //   node tools/capture.mjs frames review/full "1.2,8.4"  full-size JPEGs of those times
 //   node tools/capture.mjs video renders/out.mp4 [start end] [--draft]   the film (30 fps) with data/mix.wav if it exists
-//   node tools/capture.mjs thumb 99.55 "HOW DOES A" "BIKE RUN?" "It starts with a firecracker!" [out.jpg] [--shift=170]
+//   node tools/capture.mjs thumb 99.55 "HOW DOES A" "BIKE RUN?" "It starts with a firecracker!" [out.jpg] [--shift=170] [--zoom=1.3] [--dx=0]
+//     (also writes <out>-phone.jpg, the cover at Shorts-feed size, to judge whether it makes people tap)
 //                                                        the Shorts cover: that frame (no subtitles) + title + hook tag + channel badge
 //   node tools/capture.mjs gpu                           which graphics card Chrome draws on + which video encoder is used
 //   node tools/capture.mjs preview                       serve the project and print a URL to watch it in a browser
@@ -103,7 +104,10 @@ else {
       if (l1 && sh.find((s) => s.id === 'L00')) { const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8')), beat = sc.lines[0].beat || 0, bang = l1.at - beat - (sc.gap ?? 0.24);
         if (bang > 3.2) console.log(`PACING WARNING: the hook line ends at ${bang.toFixed(2)} s; its big moment must land before 3 s (shorten line 0, or give it a "beat")`); }
       if (hk && hk.end - hk.at > 3.6) console.log(`PACING WARNING: the hook shot runs ${(hk.end - hk.at).toFixed(2)} s; its big moment must land before 3 s`);
-      console.log(bad || P.logs.length ? 'CHECK FAILED' : 'CHECK OK');
+      // length rule: every video is 2-3 minutes
+      const lenBad = dur < 120 || dur > 180;
+      if (lenBad) console.log(`LENGTH ERROR: the video runs ${dur.toFixed(1)} s; it must be 120-180 s (2-3 minutes). Fix the script (add or merge a step), never pad with beats.`);
+      console.log(bad || P.logs.length || lenBad ? 'CHECK FAILED' : 'CHECK OK');
     } else if (mode === 'cues') {
       const cues = await P.ev('OP.cues()');
       fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
@@ -141,19 +145,23 @@ else {
       videoCodec(false); console.log('video encoder:', NV ? 'h264_nvenc (NVIDIA GPU)' : 'libx264 (CPU)');
     } else if (mode === 'thumb') {
       // the Shorts cover: frame at t WITHOUT subtitles, shifted down under a two-line title + hook tag + channel badge (thumb/cover.html)
-      const t = +(rest[0] || 0), out = path.resolve(ROOT, rest[4] || 'renders/thumbnail.jpg'), shift = ([...flags].find((f) => f.startsWith('--shift=')) || '--shift=170').slice(8);
+      const t = +(rest[0] || 0), out = path.resolve(ROOT, rest[4] || 'renders/thumbnail.jpg'), flag = (k, d) => ([...flags].find((f) => f.startsWith(`--${k}=`)) || `--${k}=${d}`).slice(k.length + 3);
+      const shift = flag('shift', 170), zoom = flag('zoom', 1), dx = flag('dx', 0);
       await P.ev('OP.noCaptions = true'); fs.mkdirSync(path.join(ROOT, 'thumb'), { recursive: true });
       fs.writeFileSync(path.join(ROOT, 'thumb/frame.jpg'), jpg(await P.ev(FRAME(t, 0.95))));
       const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8'));
       const CH = { ta: { name: "What's In", tag: 'தமிழ்', logo: 'assets/logo.png' }, en: { name: 'How is this', tag: '', logo: 'assets/logo-en.png' } };   // = CHANNELS in lib.js
       const b = { ...(CH[sc.lang] || CH.en), ...(sc.brand || {}) };
-      const qs = new URLSearchParams({ img: 'frame.jpg', l1: rest[1] || '', l2: rest[2] || sc.title || '', tag: rest[3] || '', shift, brand: b.name, btag: b.tag || '', logo: '../' + b.logo });
+      const qs = new URLSearchParams({ img: 'frame.jpg', l1: rest[1] || '', l2: rest[2] || sc.title || '', tag: rest[3] || '', shift, zoom, dx, brand: b.name, btag: b.tag || '', logo: '../' + b.logo });
       const png = path.join(os.tmpdir(), `cover-${process.pid}.png`), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-cover-'));
       await new Promise((res) => spawn(CHROME, ['--headless=new', `--user-data-dir=${prof}`, '--hide-scrollbars', '--window-size=1080,1920', '--virtual-time-budget=5000', `--screenshot=${png}`,
         `http://127.0.0.1:${port}/thumb/cover.html?${qs}`], { stdio: 'ignore' }).on('close', res));
       fs.mkdirSync(path.dirname(out), { recursive: true });
       const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-q:v', '2', out]); fs.rmSync(png, { force: true }); fs.rmSync(prof, { recursive: true, force: true });
-      if (r.status) throw new Error('ffmpeg: ' + r.stderr); console.log(`${out} (1080x1920 cover, frame ${t.toFixed(2)} s)`);
+      if (r.status) throw new Error('ffmpeg: ' + r.stderr);
+      // how it looks in the Shorts feed / search grid on a phone (~270 px wide): judge the tap-appeal on THIS, not the full size
+      const small = out.replace(/\.jpe?g$/i, '') + '-phone.jpg'; spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', out, '-vf', 'scale=270:-2', '-q:v', '3', small]);
+      console.log(`${out} (1080x1920 cover, frame ${t.toFixed(2)} s, zoom ${zoom}) + ${path.basename(small)} (phone-feed size)`);
     } else console.log('modes: check · cues · sheet · frames · video · thumb · gpu · preview');
   } finally { P.close(); srv.close(); }
 }

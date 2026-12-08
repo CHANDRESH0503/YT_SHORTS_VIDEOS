@@ -50,7 +50,7 @@ function draw(t) {
   try {
     await Promise.all([document.fonts.load('900 100px Inter'), document.fonts.load('900 100px NotoTamil', 'தமிழ்')]);
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
-    // channel brand (wall banner, name tag): Tamil -> What's In + தமிழ், English -> How is this; script.json "brand" overrides
+    // channel brand (cover badge only; never drawn in the video): Tamil -> What's In + தமிழ், English -> How is this; script.json "brand" overrides
     const ch = { ...(CHANNELS[script.lang] || CHANNELS.en), ...(script.brand || {}) }; BRAND.name = ch.name; BRAND.tag = ch.tag || '';
     try { const img = new Image(); img.src = ch.logo; await img.decode(); BRAND.logo = img; } catch { BRAND.logo = null; }
     await loadTiming();

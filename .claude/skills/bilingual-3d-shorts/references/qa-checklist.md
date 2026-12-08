@@ -47,5 +47,5 @@ Listening spot-check (extract 5 words per language via timestamps in `audio/<lan
 Content:
 - [ ] Explanation check (script-playbook §2b): after one listen, you could answer `explainer.question` in one sentence; every mechanism beat says *why*, every technical term is defined when it is first said, and the analogy lands on the matching shot
 - [ ] Every fact traceable to `research.md` sources; nothing contested stated as certain
-- [ ] metadata_{en,ta}.md has title options, description (with sources), hashtags, **ElevenLabs attribution**
+- [ ] metadata_{en,ta}.md has title options, description (with sources), hashtags, and the **ElevenLabs attribution** only if ElevenLabs voiced that language (Sarvam and edge need none)
 - [ ] No real people's likeness, logos, brand names, or another channel's name/branding

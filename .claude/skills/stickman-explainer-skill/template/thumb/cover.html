@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>cover</title><style>
-/* The Shorts cover (1080x1920). tools/capture.mjs thumb fills it from the URL: ?img=frame.jpg&l1=..&l2=..&tag=..&brand=..&btag=..&logo=..&shift=170
+/* The Shorts cover (1080x1920). tools/capture.mjs thumb fills it from the URL: ?img=frame.jpg&l1=..&l2=..&tag=..&brand=..&btag=..&logo=..&shift=170&zoom=1&dx=0
    Layout: a dark fade at the top for the title (l1 white, l2 big yellow), a red tilted hook tag, the frame shifted down so the
    action sits mid-screen, the channel badge at the bottom. Titles auto-shrink to fit. */
 @font-face{font-family:T;src:url(../fonts/NotoSansTamil-Black.ttf)}@font-face{font-family:I;src:url(../fonts/Inter-Black.otf)}
@@ -17,7 +17,8 @@
 <div class="brand"><img id="bl" src="../assets/logo.png"><span class="n" id="bn"></span><span class="p" id="bt"></span></div>
 <script>
 const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
-$('bg').style.backgroundImage = `url(${q.get('img') || 'frame.jpg'})`; $('bg').style.backgroundPosition = `0 ${q.get('shift') ?? 170}px`;
+$('bg').style.backgroundImage = `url(${q.get('img') || 'frame.jpg'})`; const z = Math.max(1, +(q.get('zoom') || 1)), m = (1080 * z - 1080) / 2, dx = Math.max(-m, Math.min(m, +(q.get('dx') || 0)));   // zoom > 1 enlarges; dx slides (+ = right), clamped so no empty strip shows
+$('bg').style.backgroundSize = `${1080 * z}px auto`; $('bg').style.backgroundPosition = `${-(1080 * z - 1080) / 2 + dx}px ${q.get('shift') ?? 170}px`;
 $('l1').textContent = q.get('l1') || ''; $('l2').textContent = q.get('l2') || '';
 if (q.get('tag')) $('tag').textContent = q.get('tag'); else $('tag').remove();
 if (q.get('logo')) $('bl').src = q.get('logo');

@@ -1,16 +1,15 @@
 # Tamil videos (natural Tanglish)
 
 ## Voice
-**The channel's Tamil voice is Sarvam AI "Aparna"**, the clear teacher persona:
+**The voice is Sarvam AI "Aparna", the educational (edtech) persona**, in Tamil and English alike (the user set it):
 `"lang": "ta"`, `"tts": "sarvam"`, `"voice": "aparna_en_edtech"`, `"sarvam_model": "bulbul:v4-flash"`.
 - Sarvam has no Tamil-only Aparna; the `aparna_en_*` personas read Tamil script well with `ta-IN` (tested). Other
-  personas: `aparna_en_companion` (warmer), `aparna_hi_customer`, `aparna_hi_kyc`. For other voices see
-  `voice.py --list` and Sarvam's voice docs, and test one line before switching.
+  personas exist (`aparna_en_companion`, `aparna_hi_customer`, `aparna_hi_kyc`) but are not used unless the user asks.
 - It is **paid from the user's own key** (`SARVAM_API_KEY` in a `.env` in the project folder or a folder above it). Never
   print, log, commit or send the key anywhere else.
 - Cost: `voice.py <proj> --cost` prints it without calling the API (list price bulbul:v4-flash ₹20 per 10,000 characters;
-  a 32-line, 155 s script ≈ 1,800 characters ≈ ₹3.6). Tell the user the figure and get a yes before the first paid run of
-  a new script. Lines are cached in `data/tts/` (by text + voice + speed + model), so re-runs and timing changes are free;
+  a 32-line, 155 s script ≈ 1,800 characters ≈ ₹3.6). Voicing needs no separate yes: report the figure with the audio and
+  transcript at the approval gate (SKILL.md section 2). Lines are cached in `data/tts/` (by text + voice + speed + model), so re-runs and timing changes are free;
   editing a line pays only for that line.
 - Sarvam returns no word times: line times are exact, words inside a line are placed by letters and snapped to the
   pauses (~0.15 s). Key big moments to beats and line edges.
@@ -18,8 +17,8 @@
 - If a word sounds artificial, the user may fix it themselves (re-record or splice that word) and hand back the whole
   file: `scripts/use_voice.py <proj> <file>` re-times everything to it (only the changed spots move); or just one line:
   `use_voice.py <proj> <clip> --line N`.
-- Free fallback: Microsoft Edge `ta-IN-ValluvarNeural` (male) / `ta-IN-PallaviNeural` (female) through `edge-tts`
-  (`"tts"` omitted). Exact word times; unofficial free service, mention that once.
+- Microsoft Edge `ta-IN-ValluvarNeural` / `ta-IN-PallaviNeural` (`edge-tts`, free, unofficial) only for a preview the
+  user asks for, never for the final video.
 - No voice possible: `estimate.py` (estimated timing, beats included); say so.
 
 ## Writing the script: natural Tanglish
@@ -34,7 +33,8 @@ English words wherever people really say them in English, never stiff literary T
 - **Punctuation is how the voice breathes**: commas at every pause, full stops between ideas, `?` and `!`. Every line
   ends in `,` `.` `?` or `!`. **Never `-` `–` `—` or `...`** (voice.py refuses them).
 - Numbers as words (நாலு ஸ்டெப், பல தடவை, ஒரு செகண்டுக்கு).
-- Pace: Aparna reads about 1.6-1.9 Tanglish words a second. Hook ~5-6 words (under 3 s).
+- Pace: Aparna reads about 1.6-1.9 Tanglish words a second. Hook ~5-6 words (under 3 s). The 2-3 minute rule means
+  roughly 190-280 spoken words in all (beats and outro take the rest); check with `estimate.py --dry`.
 
 ## The narration pattern (from the reference channel)
 - **Second 0 is the base idea**, no greeting: "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!" then a silent beat for the BOOM.
@@ -60,9 +60,8 @@ English words wherever people really say them in English, never stiff literary T
   `"cta": { "subscribe": <index of சப்ஸ்கிரைப்> }` (count words from 0, splitting on spaces).
 - Key moments with `Wn(index, line)`, never `Wd` (Tamil words take suffixes).
 
-## Showing the script for approval
-A table: #, the Tanglish line exactly as it will be spoken, its pill, and the picture (what appears, the camera, what the
-host does, the beats). Add an English gloss only if the user asks.
+## Approval: audio and transcript (SKILL.md section 2)
+The transcript shows each Tanglish line exactly as it was sent to the voice. Add an English gloss only if the user asks.
 
 ## Cover, title, description, tags (Tamil)
 Cover title in Tamil script, but everyday English words the user writes in English letters stay English ("Bike எப்படி

@@ -48,8 +48,14 @@ def main():
 
     # voice providers (references/voice-and-captions.md §Providers): only the ones in use can FAIL
     vcfg = load_config()["voice"]
-    used = {vcfg[l].get("provider") or vcfg.get("provider", "elevenlabs") for l in LANGS}
+    used = {vcfg[l].get("provider") or vcfg.get("provider", "sarvam") for l in LANGS}
     check("voice provider", True, ", ".join(f"{l}={vcfg[l].get('provider') or vcfg.get('provider', 'elevenlabs')}" for l in LANGS))
+    skey = os.environ.get("SARVAM_API_KEY")
+    if "sarvam" in used:
+        all_ok &= check("SARVAM_API_KEY", bool(skey), "present (hidden)" if skey else "",
+                        fix="add SARVAM_API_KEY=<key> to YT_VIDEOS/.env (dashboard.sarvam.ai), or set voice.provider to edge")
+    else:
+        check("Sarvam (optional)", True, "key present (hidden)" if skey else "no key - only needed for provider sarvam")
     try:
         import edge_tts  # noqa: F401, PLC0415
         has_edge = True

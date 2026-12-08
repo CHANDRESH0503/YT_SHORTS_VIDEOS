@@ -12,12 +12,12 @@ and sets; real image-to-video motion on the key shots; one narrator take; and th
 
 **No new spend, no billing account.** Stills are made by the user in **Adobe Firefly with Nano Banana Pro** (unlimited on
 their Adobe plan) from the prompt sheet; clips are made by the user in Firefly's image-to-video (if their plan covers it)
-or free image-to-video tools (`config.json → tools`); Claude writes, voices (edge-tts, or the ElevenLabs free tier), animates,
+or free image-to-video tools (`config.json → tools`); Claude writes, voices (Sarvam TTS by default; edge-tts free fallback; ElevenLabs free tier), animates,
 mixes and renders locally. Never call an image or video API from code.
 
 Paths: `SK=YT_VIDEOS/.claude/skills/animated-story-docs`; run scripts as `python3 <script>.py` with cwd `$SK/scripts`.
 Projects live in `YT_VIDEOS/projects/<slug>/` (every `<slug>` argument also takes an absolute path, so test on a
-scratchpad copy). The SFX and music kit, and the ElevenLabs key, are shared with `bilingual-3d-shorts`.
+scratchpad copy). The SFX and music kit, the Sarvam voice code (`tts_providers.py`) and the ElevenLabs key are shared with `bilingual-3d-shorts`.
 References (read each at the stage that names it): `reference-teardown.md`, `style-presets.md`, `script-playbook.md`,
 `script-format.md`, `visuals-guide.md`, `audio-and-qa.md`, `learnings.md`.
 
@@ -51,8 +51,8 @@ References (read each at the stage that names it): `reference-teardown.md`, `sty
 
 ### GATE 1: script approval (stop and wait)
 Show the user: the title and 2 alternates, the cold open (first ~45 s of narration), the chapter list with times, the
-full narration (or a link to a file with it), the style and why, the voice (edge sample path, or the ElevenLabs
-characters vs the free month), the counts (shots, unique stills to make, clips wanted), the cast and sets list, and 3
+full narration (or a link to a file with it), the style and why, the voice (Sarvam sample path and the rough ₹ cost at ~₹2 per
+1,000 chars; or the ElevenLabs characters vs the free month), the counts (shots, unique stills to make, clips wanted), the cast and sets list, and 3
 key sources. Ask for approval or edits. After approval: `touch projects/<slug>/APPROVED`.
 
 ## Stage 3: Look development (the user makes images; Claude reviews)
@@ -74,7 +74,9 @@ text, extra fingers, a style break) with a fixed prompt for each (`prompts.py <s
 render as labelled placeholders, so drafts are always possible (`--allow-missing`).
 
 ## Stage 5: Voice
-`python3 voice.py render <slug>` (edge by default, one take; `--provider elevenlabs` spends credits, so say so first).
+`python3 voice.py render <slug>` (Sarvam `girish_en_documentary` by default, pace per style; spends prepaid Sarvam credits,
+which the user approved for all videos on 2026-12-03. `--provider edge` is the free fallback; `--provider elevenlabs` spends
+ElevenLabs credits, so say so first).
 Check the printed wpm against the style and the pauses list. If the length misses the target by > 20 %, adjust
 `voice.rate` or trim the script (re-validate), then `--force`.
 
@@ -122,6 +124,6 @@ for the user, not silent edits. Free disk: delete `build/chunks*`, `build/range.
   photoreal likeness. No real logos or trademarks drawn (make generic look-alikes). Never another creator's name,
   branding or exact title.
 - Every claim traces to `research.md`. Mark legend as legend. No medical, legal or financial advice.
-- Edge output: commercial terms unclear. ElevenLabs free tier: non-commercial with attribution. Tell the user if they
+- Sarvam output needs no credit line. Edge output: commercial terms unclear. ElevenLabs free tier: non-commercial with attribution. Tell the user if they
   mention monetising.
 - Never print `.env` contents. Never publish or upload.

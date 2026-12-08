@@ -11,13 +11,27 @@
 For example, read “A year later, a memorial opened at Lethpora” plainly. Then leave a beat before “It carries forty names.” The pause gives the viewer time to look at the wall.
 
 ## Providers (config.json → voice.provider; voice.<lang>.provider for one language; `voice.py … --provider` for one run)
-Both write the same `audio/<lang>/vo.mp3` + `words.json` (one entry per script word, mapped to beats), so the timeline,
+All three write the same `audio/<lang>/vo.mp3` + `words.json` (one entry per script word, mapped to beats), so the timeline,
 captions and QA don't care which one made the voice. words.json records `provider` and `timing`.
 
 | provider | cost | Tamil | word timing | limits / catches |
 |---|---|---|---|---|
+| `sarvam` (**default**) | prepaid credits: ~₹2 per 1,000 chars (bulbul:v4-flash) + ~₹0.5/min STT; ₹100 free on signup | `vijay_ta_narration` (m) | `stt`: Sarvam speech-to-text (saaras:v4, word granularity) on the finished take, aligned to the script | ≤ 2,500 chars per TTS request (voice.py sends ≤ 2,400 split at sentence ends, so a Short is one take); STT sync calls ≤ 30 s, so the take is cut at pauses into ≤ 28 s windows; numerals are transcribed as digits ("5000"), `align_to_script` spreads those between matched neighbours |
 | `elevenlabs` | free tier ~10k chars/month | yes | engine (per character) | ≤ 10,000 chars per request (one take ≈ 11 min); free tier non-commercial + attribution |
 | `edge` | free, no account | ta-IN-ValluvarNeural (m), ta-IN-PallaviNeural (f) | engine (WordBoundary) | unofficial route to Microsoft's Edge "Read Aloud" voices: can change or stop without notice, commercial terms unclear; 24 kHz 48 kbps mono mp3; the *Multilingual* voices return no audio |
+
+Sarvam voices chosen 2026-12-03 (config `voice.sarvam.<lang>`; male narrators like the earlier George / Prabhat / Valluvar):
+- **en `girish_en_documentary`, pace 1.1** (bulbul:v4-flash): the deepest documentary-style English voice tested (median
+  f0 ≈ 98 Hz). The tea Short's English script (1,137 chars) rendered as one 77.2 s take at 14.5 chars/s, 204/204 words timed.
+  Runners-up: `sarang_en_narration` (as deep, slower), `shubh_en_narration` (lighter, ~120 Hz).
+- **ta `vijay_ta_narration`, pace 1.05** (bulbul:v4-flash): one of only two Tamil narration personas, and the better-transcribed
+  one (0.92 vs 0.86 for `gokul_ta_narration`). The tea Tamil script (1,228 chars) took 82.5 s at 14.6 chars/s, 153/153 words timed,
+  and the hook landed at 2.4 s.
+- No pause above `flow.max_gap_sec` in either take. A 2,799-char English text (2 requests, 8 STT windows, 3:40) timed all
+  546 words. Voices were picked from STT accuracy, pitch and pace; nobody has listened to them yet. If the user dislikes one,
+  audition another speaker with `voice.py sample "<line>" --lang ta --voice gokul_ta_narration --out /tmp/x.mp3`
+  (`voice.py voices` lists the chosen ones and alternatives; the full persona list is on docs.sarvam.ai).
+- Speakers are model-specific: a `bulbul:v3` name (e.g. `shubh`) on v4-flash returns 400 listing the valid ones.
 
 Tested 2026-11-28 (scratch fixtures, no project):
 - **edge**: a 10,260-character English take came back in one request (10:22 of audio, 2,185 of 2,185 words timed, ~4 min to render);
@@ -26,7 +40,8 @@ Tested 2026-11-28 (scratch fixtures, no project):
 - Before the first real render with a new provider, audition both languages: `python3 voice.py sample "<one line>" --lang ta
   --provider edge --out /tmp/x.mp3` (`voice.py voices --provider edge` lists names). chars_per_sec calibration is shared:
   the first render after a switch may land a little off the estimate, then it re-calibrates.
-- Recommended: **edge** for long-form and when ElevenLabs credits run out; **elevenlabs** stays the default for Shorts.
+- Recommended (2026-12-03): **sarvam** for every new Short and long-form video, in both languages. **edge** is the free fallback
+  when Sarvam credits run out (`--provider edge`). **elevenlabs** is kept for old projects only.
 - Not used: Google Cloud TTS (Chirp 3 HD) needs a billing account even for its free tier, which the user can't have (2026-11-28).
 
 ## ElevenLabs (free tier, provider `elevenlabs`)

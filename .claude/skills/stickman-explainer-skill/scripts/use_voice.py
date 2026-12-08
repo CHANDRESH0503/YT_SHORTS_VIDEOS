@@ -74,4 +74,6 @@ L['duration'], L['voice'] = dur, f'user audio: {Path(a.audio).name}'
 (D / 'lines.json').write_text(json.dumps(L, indent=1, ensure_ascii=False), encoding='utf-8')
 (D / 'words.json').write_text(json.dumps(W, indent=1, ensure_ascii=False), encoding='utf-8')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(a.audio), '-t', str(dur), '-ac', '1', '-ar', '48000', str(D / 'narration.wav')], check=True)
-print(f'data/narration.wav = {Path(a.audio).name} ({dur:.2f} s), lines + words re-timed. Next: capture.mjs check, cues, mix.py')
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import transcript; transcript.write(P)
+print(f'data/narration.wav = {Path(a.audio).name} ({dur:.2f} s), lines + words + transcript.md re-timed. '
+      'Next: before the build, show the user the audio and transcript for approval; after it, capture.mjs check, cues, mix.py')

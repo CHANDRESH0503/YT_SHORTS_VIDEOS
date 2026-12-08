@@ -57,6 +57,10 @@ Measured craft rules:
   cards, right *after* a cliffhanger line, never after a resolved point ([YouTube Help: mid-roll](https://support.google.com/youtube/answer/6175006); Pixflow).
 - **ElevenLabs** `eleven_multilingual_v2`: **10,000 characters per request** ([models](https://elevenlabs.io/docs/models)). At ~15 chars/s a
   single take tops out near **11 min**, and a 9-min EN + TA video needs ~16k characters, more than a free month (~10k).
+- **Sarvam (default since 2026-12-03)** bulbul:v4-flash: ≤ 2,500 chars per request, so voice.py splits a long narration at
+  sentence ends into ≤ 2,400-char requests and joins them (the voice stays the same; tested on a 2,799-char, 3:40 English take
+  with all 546 words timed by Sarvam speech-to-text). Cost ≈ ₹2 per 1,000 chars + ₹0.5 per minute of STT: a 9-min EN + TA
+  video (~16k chars) ≈ ₹40 of credits.
 - **Free voice alternatives** (tested 2026-11-28, voice-and-captions.md §Providers): the Microsoft Edge voices (edge-tts) rendered
   a 10,260-character English take (10:22) in one request with all 2,185 word timings, and Tamil (ta-IN-Valluvar/Pallavi) with exact
   word timings over 13.9 KB of text.
@@ -101,8 +105,9 @@ Measured craft rules:
 ## 5. Production budget (the plan prints this)
 - **Voice characters:** ≈ seconds × `voice.<lang>.chars_per_sec` per language. The plan warns per provider: ElevenLabs over
   `long_form.voice_free_chars_month` (10k) or over 10,000 characters in one language (one request).
-  For long-form the **edge** voice is the default recommendation (free, no limit, one continuous take, exact word timings);
-  set `voice.provider` (or `voice.<lang>.provider`) before Gate L. Never spend credits without approval.
+  **Sarvam** is the default (prepaid credits, the plan prints the rough ₹ cost); the **edge** voice is the free fallback (no limit,
+  one continuous take, exact word timings). Set `voice.provider` (or `voice.<lang>.provider`) before Gate L. Never spend
+  credits without approval.
 - **Shots and sets:** shots ≈ seconds / `avg_shot_sec`; the plan counts distinct sets and warns above `max_sets`.
 
 ## 6. Packaging (Stage 8 for long-form)

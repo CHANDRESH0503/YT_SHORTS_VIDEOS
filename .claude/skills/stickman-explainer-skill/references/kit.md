@@ -6,14 +6,14 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 ## Files in a project
 | file | what | you edit? |
 |---|---|---|
-| `script.json` | lang, voice (+ tts, sarvam_model), captions, lines (+ part, pill, pillAt, beat, gap), cta, labels, sources | yes, every video |
+| `script.json` | lang, voice (+ tts, sarvam_model), captions, lines (+ part, pill, pillAt, picture, beat, gap), cta, labels, sources | yes, every video |
 | `src/shots.js` | the world (background, floor), the topic's props, key moments, camera path, host acting, callouts, cues | yes, every video |
 | `src/core/fx.js` | finishing: vignette, grain, keyLight, addGlow, shadow, metal, hatch, blurred | add reusable pieces only |
 | `src/core/ui.js` | step pills, callouts, chips (screen-sized text in the world) | rarely |
 | `src/core/host.js` | the host character (`HOST` = his look) | never per video |
 | `src/core/kit.js` | icons, gags, FX, extras, buttons (+ the older cut-mode scenes) | add reusable pieces only |
 | `src/core/{lib,timing,captions}.js`, `src/main.js`, `tools/*` | engine | no |
-| `assets/logo.png` / `logo-en.png` | channel logos: What's In - Tamil / How is this (wall banner, name tag, cover badge) | no |
+| `assets/logo.png` / `logo-en.png` | channel logos: What's In - Tamil (= `YT_VIDEOS/brand/icon_whatsin.jpeg`) / How is this (cover badge only; never drawn in the video) | no |
 
 ## script.json
 ```json
@@ -76,8 +76,8 @@ The template paints the whole back wall once (`F.blurred(w, h, paint, 4)`, depth
 **The world fits the topic.** `buildDecor()` is the one place to change: paint the setting where the topic really lives
 (workshop / garage for engines, kitchen, bathroom, lab bench, street, sky or space, field, living room), 6-10 props
 that belong there, a light source (window, lamp) for the warm key light, kept dimmer and softer than the subject.
-`buildPoster()` (the channel banner) and the floor stay; move the banner to wherever the wall is calm (never under the
-top-centre pill). Check it on a contact sheet: the subject must still be the brightest, sharpest thing.
+The floor stays. **No channel banner or logo in the world** (the user removed it; there is no `buildPoster()`); keep
+the top centre of the wall calm for the pills. Check it on a contact sheet: the subject must still be the brightest, sharpest thing.
 
 **Shake** `K.shake(t, at, dur, amp)` at the top of `draw` (world space) for blasts and slams.
 
@@ -168,7 +168,10 @@ A shot without `camAt` is a classic cut: `{ id, at, cam: [x, y], zoom, draw }` w
 `K.introScene`, `K.likeBreak`, `K.topicReveal`, `K.outroScene` exist for that layout, but this channel's style no
 longer uses a greeting, a like break or the long outro.
 
-## Covers (`node tools/capture.mjs thumb <t> "<line 1>" "<line 2>" "<hook tag>" [out.jpg] [--shift=170]`)
+## Covers (`node tools/capture.mjs thumb <t> "<line 1>" "<line 2>" "<hook tag>" [out.jpg] [--shift=170] [--zoom=1.3] [--dx=0]`)
+How to choose and judge a cover that gets tapped: `references/thumbnail.md` (always read it before making one).
+`--zoom` enlarges the frame around its centre (the subject bigger), `--dx` slides it sideways; every cover also gets a
+`<out>-phone.jpg` copy at Shorts-feed size (270 px wide).
 Grabs the frame at t with `OP.noCaptions = true` (no subtitles), writes `thumb/frame.jpg`, and screenshots
 `thumb/cover.html` (1080x1920): dark fade at the top, line 1 white, line 2 big yellow (both shrink to fit), a red tilted
 hook tag, the frame shifted down `--shift` px, the channel badge (name + tag pill from `brand` / `lang`) at the bottom.
@@ -184,4 +187,5 @@ Edit `thumb/cover.html` for a different layout; keep the badge.
 - A big moment keyed to a word in the middle of a Sarvam line (estimated time): key it to a beat or a line edge.
 - A cloud drawn as a ring of dots (use `sqrt(rnd)` radii plus a soft radial fill).
 - A part visible before its word; contents drawn outside their chamber (clip them).
-- Pills overlapping a busy background poster: keep the top centre of the background calm.
+- Pills overlapping a busy background prop: keep the top centre of the background calm.
+- Any channel banner, logo or name drawn in the video: remove it (the brand lives on the cover only).

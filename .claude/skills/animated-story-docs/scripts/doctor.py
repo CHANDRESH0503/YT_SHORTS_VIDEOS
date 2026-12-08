@@ -37,7 +37,11 @@ def main():
     print(f"INFO music moods available: {moods or 'none'} (add your own: bilingual-3d-shorts/assets/DOWNLOADS.md)")
     env = ROOT / ".env"
     has_el = env.exists() and "ELEVENLABS_API_KEY" in env.read_text()
-    print(f"INFO voice provider default: {cfg['voice']['provider']} · ElevenLabs key {'present' if has_el else 'absent'}")
+    has_sv = env.exists() and "SARVAM_API_KEY" in env.read_text()
+    if cfg["voice"]["provider"] == "sarvam":
+        line(has_sv, "SARVAM_API_KEY in .env (default voice provider)", "add SARVAM_API_KEY=<key> to YT_VIDEOS/.env, or set voice.provider to edge")
+    print(f"INFO voice provider default: {cfg['voice']['provider']} · Sarvam key {'present' if has_sv else 'absent'}"
+          f" · ElevenLabs key {'present' if has_el else 'absent'}")
     free = disk_free_gb()
     line(free >= 3, f"disk free {free:.1f} GB (a 20-min 1080p render needs ≈1.5 GB of chunks + ≈1 GB final)",
          "free space: delete old projects' build/ folders and final previews")

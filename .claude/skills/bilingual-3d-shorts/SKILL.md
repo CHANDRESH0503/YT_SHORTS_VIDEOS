@@ -29,7 +29,7 @@ projects in `YT_VIDEOS/projects/<slug>/`. Read these when you reach the step tha
 - `/bilingual-3d-shorts doctor` runs `python3 doctor.py --tamil`, then view `$SK/qa_tamil_test.png` and check the Tamil shaping.
 
 ## Stage 0: Preflight (each new project)
-Run `python3 doctor.py`. If disk, Remotion, the voice provider in use (the ElevenLabs key or edge-tts) or the SFX kit FAILs, stop and tell the user the exact fix.
+Run `python3 doctor.py`. If disk, Remotion, the voice provider in use (the Sarvam key by default; edge-tts or the ElevenLabs key if switched) or the SFX kit FAILs, stop and tell the user the exact fix.
 Never print or echo the contents of `.env`.
 **Audio assets** (`assets/DOWNLOADS.md` says what the user downloads and where):
 - If `assets/sfx/incoming/` has files named like the kit (`whoosh`, `whoosh2`, `pop`, `riser`, `impact`, `ding`), convert each one:
@@ -106,8 +106,8 @@ Show the user:
 - the **explanation spine** (question, one-sentence answer, chain, analogy, defined terms; it heads `script_en.txt`)
 - the 5-line "but / so" story line (§2e.1), then both scripts beat by beat (from `script_en.txt` and `script_ta.txt`), after passing the §2d read-aloud test and the §2e listener test
 - the estimated seconds per language (≤ 90) and where the re-hooks land
-- the voice provider per language and how many characters the voices will use: against the ElevenLabs credits left
-  (`python3 voice.py credits`); the edge voice has no limit
+- the voice provider per language and how many characters the voices will use (Sarvam, the default, spends prepaid credits:
+  ~₹2 per 1,000 chars + speech-to-text; the edge voice is free with no limit; ElevenLabs: against `python3 voice.py credits`)
 - 2-3 key sources
 - the `music_mood`, and which track it will use (or that the folder is empty)
 - the **visual plan**: mode, which shots are code-built 3D, which are code animation (anim), and which you make in Nano Banana (with counts), and the one-line reason
@@ -173,8 +173,10 @@ Clips can be added later and only Stages 6-7 need re-running.
 Use [natural bilingual narration](references/voice-and-captions.md#natural-bilingual-narration) to audition, direct, lock, and review both takes.
 For a recorded or manually assembled take, provide the same audio and timing files before running the timeline stage.
 
-`python3 voice.py render <slug>` renders both languages with the configured provider (`--provider edge|elevenlabs`
-for one run), checking ElevenLabs credits first. If ElevenLabs runs out, offer the free edge voice
+`python3 voice.py render <slug>` renders both languages with the configured provider: **Sarvam** by default
+(en `girish_en_documentary`, ta `vijay_ta_narration`, config `voice.sarvam`), or `--provider edge|elevenlabs` for one run.
+Sarvam gives no timings itself: voice.py times each word with Sarvam speech-to-text and records `"timing": "stt"`.
+If Sarvam fails for credits (HTTP 402/403), tell the user and offer the free edge voice
 (audition first: `voice.py sample "<line>" --lang ta --provider edge --out /tmp/x.mp3`).
 - If a language comes back `in_range: false` and is too long even after the automatic atempo: shorten that language's narration in
   beats.json, re-validate, and re-render only that language with `--lang ta --force`. Tell the user that this spends credits.
@@ -270,9 +272,10 @@ mid-roll break points (8:00+), the production budget (words, shots, sets, voice 
 
 ### GATE L: outline approval (stop and wait)
 Show `plan.md`: the working title and promise, the cold open, the chapter map with each turn and cliffhanger, the midpoint twist,
-the ending callback, the re-hook gaps, the visual plan and the **budget**. The budget names the voice provider per language. With ElevenLabs it
-must show the characters against the free month and the 10,000-per-request cap; if over, offer the edge voice (free, no
-length limit, one take of 10+ min tested) or a shorter cut.
+the ending callback, the re-hook gaps, the visual plan and the **budget**. The budget names the voice provider per language. With Sarvam (default) it
+shows the characters and the rough credit cost (~₹2 per 1,000 chars + ~₹0.5 per minute of speech-to-text); long scripts are
+split into ≤ 2,400-char requests at sentence ends automatically. With ElevenLabs it must show the characters against the
+free month and the 10,000-per-request cap. The edge voice stays the free fallback (no length limit, one take of 10+ min tested).
 Ask for approval or edits. Write no `beats.json` and spend no credits before approval.
 
 **L3. Script → `beats.json`** (playbook §8) with `"format": "long"`. Every beat has `"chapter"`, and the first beat of each chapter
@@ -295,10 +298,11 @@ Stage 9 also records long-form lessons in learnings.md under their own heading.
 ## Hard rules
 - Requests for a Short in this workspace go through this pipeline (EN + TA). Code-drawn animation is always the `anim` source
   (code-animation-direction); the faceless-shorts styles were removed and are not used.
-- $0: never call paid APIs or add paid services. If a free source fails, report it and offer the manual drop-in path.
+- $0: never call paid APIs or add paid services. The one exception is Sarvam TTS + speech-to-text for narration, which the user
+  set up and chose on 2026-12-03 (prepaid credits, key in `.env`). If a free source fails, report it and offer the manual drop-in path.
 - No real people's likenesses, celebrities, logos, brand names, or another creator's name or branding, in prompts, titles or metadata.
 - Facts must trace to research.md sources. Medical and safety topics are explanatory only.
-- Free-tier ElevenLabs output is non-commercial and needs attribution. Remind the user at Gate 4 if they mention monetizing.
+- Sarvam narration needs no credit line. Free-tier ElevenLabs output is non-commercial and needs attribution. Remind the user at Gate 4 if they mention monetizing.
   The edge voice is an unofficial route with unclear commercial terms. No provider that needs a billing account (the user
   can't have one; Google Cloud TTS was dropped for that).
 - Keep `.env` secret. Never paste keys into chat, logs or URLs.

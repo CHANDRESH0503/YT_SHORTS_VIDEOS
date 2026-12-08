@@ -5,7 +5,7 @@
 // world units) and ui() (screen-space extras); main.js adds the pills (script.json "pill"), vignette and grain.
 // Timing: L(i) / Le(i) line start / end · Wn(n, i) the n-th word of line i · Bt(i) the silent beat after line i ({ s, e }).
 // Sound: cue(t, type, { gain, dur }).
-import { ctx, setCtx, W, H, C, TAU, clamp, lerp, seg, eo, eio, eob, pop, ease, rnd, rr, circle, ell, line, fo, text, CAM, camPath, layer, BRAND } from './core/lib.js';
+import { ctx, setCtx, W, H, C, TAU, clamp, lerp, seg, eo, eio, eob, pop, ease, rnd, rr, circle, ell, line, fo, text, CAM, camPath, layer } from './core/lib.js';
 import { L, Le, Wn, Bt, T } from './core/timing.js';
 import * as K from './core/kit.js';
 import * as F from './core/fx.js';
@@ -14,31 +14,8 @@ import { callout, chip } from './core/ui.js';
 const G = K.GROUND, PI = Math.PI;
 
 // ───────────── the workshop (painted once, out of focus) ─────────────
-let DECOR = null, POSTER = null;
-// the channel banner on the back wall: logo + BRAND.name (last word glowing cyan) + the orange BRAND.tag pill when the channel has one
-function buildPoster() {
-  POSTER = F.blurred(700, 400, (g) => {
-    const keep = ctx; setCtx(g);
-    rr(20, 20, 660, 360, 22); { const bg = g.createLinearGradient(0, 20, 0, 380); bg.addColorStop(0, '#0C2A30'); bg.addColorStop(1, '#061619'); fo(bg, 8, '#11171A'); }
-    g.save(); rr(20, 20, 660, 360, 22); g.clip(); g.strokeStyle = 'rgba(95,230,245,0.07)'; g.lineWidth = 2; g.beginPath();
-    for (let x = 20; x < 680; x += 36) { g.moveTo(x, 20); g.lineTo(x, 380); } for (let y = 20; y < 380; y += 36) { g.moveTo(20, y); g.lineTo(680, y); } g.stroke();
-    const gl = g.createRadialGradient(400, 190, 10, 400, 190, 330); gl.addColorStop(0, 'rgba(95,230,245,0.18)'); gl.addColorStop(1, 'rgba(95,230,245,0)'); g.fillStyle = gl; g.fillRect(20, 20, 660, 360);
-    g.strokeStyle = 'rgba(95,230,245,0.25)'; g.lineWidth = 3; g.beginPath(); 
-    g.restore();
-    if (BRAND.logo) { g.save(); g.beginPath(); g.arc(110, 200, 66, 0, TAU); g.clip(); g.drawImage(BRAND.logo, 44, 134, 132, 132); g.restore(); circle(110, 200, 66, null, '#5FE6F5', 5); }
-    g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '900 74px Inter, NotoTamil';
-    const ty = BRAND.tag ? 150 : 200; if (!BRAND.tag) g.font = '900 86px Inter, NotoTamil';
-    const nw = BRAND.name.split(' '), last = nw.pop(), head = nw.length ? nw.join(' ') + ' ' : '';
-    { const fs = BRAND.tag ? 74 : 86, fit = 455 / g.measureText(head + last).width; if (fit < 1) g.font = `900 ${Math.floor(fs * fit)}px Inter, NotoTamil`; }
-    g.fillStyle = '#F4F7F8'; g.fillText(head, 205, ty); const w1 = g.measureText(head).width;
-    g.save(); g.shadowColor = 'rgba(95,230,245,0.85)'; g.shadowBlur = 24; g.fillStyle = '#5FE6F5'; g.fillText(last, 205 + w1, ty); g.restore();
-    if (BRAND.tag) { rr(205, 212, 190, 76, 38); { const tg = g.createLinearGradient(0, 212, 0, 288); tg.addColorStop(0, '#FFC85C'); tg.addColorStop(1, '#F59E1B'); fo(tg, 0); }
-      g.font = '900 46px Inter, NotoTamil'; g.textAlign = 'center'; g.fillStyle = '#2A1500'; g.fillText(BRAND.tag, 300, 254); }
-    setCtx(keep);
-  }, 1.2);
-}
+let DECOR = null;   // no channel banner or logo anywhere in the world (the user's rule)
 function buildDecor() {
-  buildPoster();
   DECOR = F.blurred(3800, 1900, (g) => {
     const keep = ctx; setCtx(g); g.translate(1300, 450);
     // window with warm daylight (left)
@@ -71,7 +48,6 @@ function background(t) {
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#202A35'); g.addColorStop(0.6, '#33424E'); g.addColorStop(1, '#3B4A55'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   layer(0.45, () => {
     ctx.drawImage(DECOR, -1300, -450);
-    ctx.drawImage(POSTER, 40, 360, 480, 274);
     // the hanging lamp (key light)
     line([[600, -900], [600, -40]], '#111', 8); ctx.beginPath(); ctx.moveTo(520, 40); ctx.lineTo(680, 40); ctx.lineTo(640, -40); ctx.lineTo(560, -40); ctx.closePath(); fo('#2E3A44', 6, '#111');
     F.addGlow(600, 50, 260, '255,214,150', 0.8);

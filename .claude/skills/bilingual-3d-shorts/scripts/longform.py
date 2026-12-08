@@ -27,7 +27,7 @@ def mmss(sec: float) -> str:
 def voice_limits(cfg: dict, chars: dict) -> list[str]:
     """Budget warnings for the voice provider each language uses (references/voice-and-captions.md §Providers)."""
     v, out = cfg["voice"], []
-    prov = {l: v[l].get("provider") or v.get("provider", "elevenlabs") for l in LANGS}
+    prov = {l: v[l].get("provider") or v.get("provider", "sarvam") for l in LANGS}
     el = [l for l in LANGS if prov[l] == "elevenlabs"]
     for l in el:
         if chars[l] > 10000:
@@ -221,7 +221,7 @@ def check_outline(o: dict, cfg: dict) -> tuple[list[str], list[str], dict]:
               "sets": len(set_ids), "chapters": len(ch), "rehooks": len(marks), "midroll_eligible": total >= lf["midroll_min_sec"]}
     for lang in LANGS:
         budget[f"chars_{lang}"] = round(speech * cfg["voice"][lang]["chars_per_sec"])
-        budget[f"voice_{lang}"] = cfg["voice"][lang].get("provider") or cfg["voice"].get("provider", "elevenlabs")
+        budget[f"voice_{lang}"] = cfg["voice"][lang].get("provider") or cfg["voice"].get("provider", "sarvam")
     budget["chars_total"] = budget["chars_en"] + budget["chars_ta"]
     warns += voice_limits(cfg, {l: budget[f"chars_{l}"] for l in LANGS})
     return errs, warns, {"parts": parts, "marks": marks, "budget": budget}
@@ -273,7 +273,8 @@ def cmd_plan(a):
         brk = [mmss(p["start"]) for p in r["parts"][2:-1] if p["start"] >= 120]
         lines += ["## Mid-roll ad breaks (8:00+)", "At chapter cards, right after a cliffhanger: " + ", ".join(brk), ""]
     lines += ["## Production budget", f"- Voice: ~{b['chars_en']} characters EN ({b['voice_en']}) + ~{b['chars_ta']} TA ({b['voice_ta']}) "
-              f"= ~{b['chars_total']} (ElevenLabs: ~{lf['voice_free_chars_month']} free a month, ≤ 10,000 per take; edge: no limit)",
+              f"= ~{b['chars_total']} (Sarvam: ~₹{b['chars_total'] * 2 / 1000:.0f} TTS + speech-to-text from prepaid credits, split into "
+              f"≤ 2,400-char requests; ElevenLabs: ~{lf['voice_free_chars_month']} free a month, ≤ 10,000 per take; edge: free, no limit)",
               f"- Shots: ~{b['shots']} at ~{lf['avg_shot_sec']} s; sets: {b['sets']}; cast: {len((o.get('recurring') or {}).get('cast') or [])}",
               f"- Visual plan: {(o.get('visual_plan') or {}).get('mode')} "
               f"- {(o.get('visual_plan') or {}).get('reason', '')}", ""]

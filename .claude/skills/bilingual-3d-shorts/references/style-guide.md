@@ -11,7 +11,7 @@ Measured from the two reference Shorts (ffprobe + frame sampling every 3s):
 | Cuts | Hidden by whip-pans / zoom-blurs / motion; hard cut + flash on the twist | whip_left/right inside a beat, zoom at beat change, flash on twist & payoff |
 | Overlays | Floating glowing 3D numbers ("3", "6"), ✗/✓, ⚡, 🚫 on key words | `overlay` per shot: number / icon / label, popped on the trigger word |
 | Captions | 2-3 words, white bold sans, soft shadow, no box, ~75-80% down | EN 1-3 words Inter Black; TA 1-2 words Noto Sans Tamil ExtraBold; y=70% (clear of Shorts UI); **the spoken word turns yellow `#FFD43B`** |
-| Audio | Fast, energetic narrator (~3 words/s), loud master, music bed, close-up sounds | ElevenLabs, speed ~1.05-1.08, −14 LUFS; music from `assets/music/<music_mood>/` well under the voice; real (library) whoosh/pop/riser/impact SFX (`assets/DOWNLOADS.md`) |
+| Audio | Fast, energetic narrator (~3 words/s), loud master, music bed, close-up sounds | Sarvam (en `girish_en_documentary` pace 1.1, ta `vijay_ta_narration` pace 1.05), −14 LUFS; music from `assets/music/<music_mood>/` well under the voice; real (library) whoosh/pop/riser/impact SFX (`assets/DOWNLOADS.md`) |
 
 ## Shot grammar
 - **Every beat opens on a new idea visually.** Beat change = new location/scale (wide → macro or vice versa).

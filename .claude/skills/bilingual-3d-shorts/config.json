@@ -21,8 +21,8 @@
     }
   },
   "voice": {
-    "provider": "elevenlabs",
-    "provider_note": "elevenlabs | edge (references/voice-and-captions.md §Providers); voice.<lang>.provider overrides one language, voice.py --provider overrides one run",
+    "provider": "sarvam",
+    "provider_note": "sarvam (default since 2026-12-03) | elevenlabs | edge (references/voice-and-captions.md §Providers); voice.<lang>.provider overrides one language, voice.py --provider overrides one run. chars_per_sec under en/ta calibrates whichever provider rendered last",
     "model_id": "eleven_multilingual_v2",
     "output_format": "mp3_44100_128",
     "max_atempo": 1.06,
@@ -36,7 +36,7 @@
         "use_speaker_boost": true,
         "speed": 1.04
       },
-      "chars_per_sec": 14.52
+      "chars_per_sec": 15.48
     },
     "ta": {
       "voice_id": "JBFqnCBsd6RMkjVDRZzb",
@@ -48,7 +48,7 @@
         "use_speaker_boost": true,
         "speed": 1.02
       },
-      "chars_per_sec": 14.44
+      "chars_per_sec": 14.84
     },
     "edge": {
       "note": "Microsoft Edge online voices (edge-tts). The *Multilingual* voices return no audio (2026-11-28); audition with voice.py sample --provider edge",
@@ -61,6 +61,27 @@
         "voice": "ta-IN-ValluvarNeural",
         "rate": "+16%",
         "pitch": "+0Hz"
+      }
+    },
+    "sarvam": {
+      "note": "Sarvam AI Bulbul via SARVAM_API_KEY in YT_VIDEOS/.env. bulbul:v4-flash personas chosen 2026-12-03 (male narrators, like the earlier George/Prabhat/Valluvar voices). Pace 0.5-2.0. Word timings come from Sarvam STT saaras:v4 in <=28 s windows. Cost ~Rs 2 per 1,000 chars TTS + ~Rs 0.5/min STT from prepaid credits.",
+      "en": {
+        "model": "bulbul:v4-flash",
+        "speaker": "girish_en_documentary",
+        "pace": 1.1,
+        "temperature": 0.6,
+        "sample_rate": 44100,
+        "max_chars": 2400,
+        "stt_window_sec": 28
+      },
+      "ta": {
+        "model": "bulbul:v4-flash",
+        "speaker": "vijay_ta_narration",
+        "pace": 1.05,
+        "temperature": 0.6,
+        "sample_rate": 44100,
+        "max_chars": 2400,
+        "stt_window_sec": 28
       }
     }
   },

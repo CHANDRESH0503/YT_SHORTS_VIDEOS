@@ -1,4 +1,6 @@
-// node render.mjs  ->  logo.png (800x800) and banner.png (2560x1440) next to this file
+// node render.mjs  ->  banner.png (2560x1440) next to this file.
+// logo.png is NOT drawn here any more: it is the user's channel logo, YT_VIDEOS/brand/icon_whatsin.jpeg (800x800), copied in.
+// Add 'logo' to the list below only if the user asks to go back to the code-drawn logo.
 
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +14,7 @@ const srv = http.createServer((q, r) => {
 });
 await new Promise((res) => srv.listen(0, '127.0.0.1', res));
 const port = srv.address().port;
-for (const [mode, w, h] of [['logo', 800, 800], ['banner', 2560, 1440]]) {
+for (const [mode, w, h] of [['banner', 2560, 1440]]) {
   const out = path.join(ROOT, `${mode}.png`), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-'));
   await new Promise((res) => {
     import('node:child_process').then(({ spawn }) => {

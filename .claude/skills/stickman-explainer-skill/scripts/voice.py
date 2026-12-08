@@ -1,11 +1,12 @@
 """Narration. English: Kokoro-82M (Apache-2.0, fully local, $0). Tamil: Microsoft Edge neural voices via edge-tts
 (free, needs internet, no account; ta-IN-ValluvarNeural male / ta-IN-PallaviNeural female), or Sarvam AI (paid,
-the user's own API key). The channel's Sarvam voices: Tamil "aparna_en_edtech", English "ratan_hi_documentary" (male;
+the user's own API key). The channel's voice: Sarvam "aparna_en_edtech" (Aparna, educational) for Tamil AND English (the user set it;
 the language code comes from "lang", so a persona reads either language). English with Sarvam: then run words.py (exact
 word times from Whisper, which the subtitles need) and check_voice.py (what Whisper heard per line: a slurred word shows).
 
   scripts/py scripts/voice.py <project>        script.json -> data/narration.wav + data/lines.json (+ data/words.json for Tamil)
                                                + data/mouth.json (the host's lip-sync)
+                                               + data/transcript.md (what the user approves, with the audio)
   scripts/py scripts/voice.py <project> --cost only print what Sarvam would charge for this script (no call, no credit)
   scripts/py scripts/voice.py --list           voices that narrate well (both languages)
   scripts/py scripts/voice.py --download       only fetch the Kokoro model (~340 MB, once)
@@ -221,10 +222,8 @@ def main():
     if a.list:
         for k, v in GOOD.items(): print(f'{k:22s} {v}')
         print('Sarvam (paid, "tts": "sarvam", bulbul:v4-flash personas; the language comes from "lang"):\n'
-              '  Tamil   aparna_en_edtech (female, clear teacher: the Tamil channel voice), aparna_en_companion (warmer),\n'
-              '          vijay_ta_narration, gokul_ta_narration (male Tamil narrators)\n'
-              '  English ratan_hi_documentary (male, documentary: the English channel voice), other Ratan styles:\n'
-              '          ratan_hi_social, ratan_hi_latenight_warm, ratan_hi_sports ("ratan" alone only on bulbul:v3)\n'
+              '  CHANNEL VOICE, Tamil and English: aparna_en_edtech (Aparna, educational, female, clear teacher)\n'
+              '  only if the user asks: aparna_en_companion, ratan_hi_documentary, vijay_ta_narration, gokul_ta_narration\n'
               '  Full list: docs.sarvam.ai (Text to speech > Voices).')
         return
     if a.download: ensure_models(); return
@@ -295,7 +294,16 @@ def main():
         (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words), encoding='utf-8')
     (P / 'data/lines.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     write_mouth(P, y)
-    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + lines.json + mouth.json' + ((' + words.json (placed by letters and pauses, ~0.15 s). Next: ' + ('words.py, check_voice.py, ' if S.get('lang', 'en') == 'en' else '') + 'capture.mjs check' if sarvam else ' + words.json (exact, from the voice). Next: capture.mjs check') if words else '. Next: words.py'))
+    for n in ('narration.wav', 'lines.json', 'words.json'):     # use_voice.py's saved originals belong to the old take
+        (P / 'data/user' / n).unlink(missing_ok=True)
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import transcript; transcript.write(P)
+    if not 120 <= dur <= 180:
+        print(f'LENGTH WARNING: the narration runs {dur:.1f} s; every video must be 120-180 s (2-3 minutes). Fix the script '
+              '(add or merge a step; never pad with beats), re-run voice.py (only changed lines are paid again).', flush=True)
+    got = '' if not words else ' + words.json (placed by letters and pauses, ~0.15 s)' if sarvam else ' + words.json (exact, from the voice)'
+    todo = 'words.py, check_voice.py, then ' if lang == 'en' else ''
+    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + lines.json + mouth.json + transcript.md{got}. '
+          f'Next: {todo}show the user the audio and data/transcript.md, and build nothing until they approve.')
 
 
 if __name__ == '__main__':

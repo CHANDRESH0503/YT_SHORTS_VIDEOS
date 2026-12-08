@@ -1,10 +1,14 @@
 """Narration: one continuous take with per-word timings.
 
-  python3 voice.py render <slug> [--provider edge|elevenlabs] [--force]
+  python3 voice.py render <slug> [--provider sarvam|edge|elevenlabs] [--force]
         → audio/narration.wav (48 kHz mono), audio/words.json (one entry per whitespace token of the narration)
-  python3 voice.py sample "<line>" --style epic-myth [--voice en-GB-RyanNeural --rate +5%] --out /path/x.mp3
+  python3 voice.py sample "<line>" --style epic-myth [--provider sarvam|edge] [--voice <speaker|edge voice> --rate +5%|1.1] --out /path/x.mp3
   python3 voice.py voices            list the English edge voices
 
+sarvam (default): Sarvam AI Bulbul, SARVAM_API_KEY in YT_VIDEOS/.env, prepaid credits. Speaker + pace per style in
+      config styles.<style>.voice.sarvam (script.json voice.speaker / voice.pace override). Code shared with the Shorts
+      skill (../bilingual-3d-shorts/scripts/tts_providers.py): ≤2,400-char requests split at sentence ends, word timings
+      from Sarvam speech-to-text in ≤28 s windows.
 edge: Microsoft Edge online voices via edge-tts. Free, no account, no length limit, real WordBoundary timings;
       unofficial route, commercial terms unclear. The *Multilingual* voices return no audio.
 elevenlabs: the key in YT_VIDEOS/.env (ELEVENLABS_API_KEY). Free tier ~10k chars/month, non-commercial, needs attribution.
@@ -21,6 +25,7 @@ import re
 import tempfile
 import urllib.error
 import urllib.request
+import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -168,6 +173,22 @@ def edge_cfg(script: dict, st: dict, over: dict) -> dict:
     return vc
 
 
+def sarvam_cfg(script: dict, st: dict, over: dict) -> dict:
+    vc = dict(st["voice"]["sarvam"])
+    vc.update({k: v for k, v in (script.get("voice") or {}).items() if k in ("speaker", "pace", "model")})
+    if over.get("voice"):
+        vc["speaker"] = over["voice"]
+    if over.get("rate"):
+        vc["pace"] = float(over["rate"])
+    return vc
+
+
+def sarvam_synth(text: str, vc: dict) -> tuple[bytes, list[dict]]:
+    sys.path.insert(0, str(SIBLING / "scripts"))
+    import tts_providers  # noqa: PLC0415  (shared with the Shorts skill)
+    return tts_providers.sarvam_tts_words(text, "en", vc)
+
+
 def cmd_render(a):
     cfg = load_cfg()
     pd = project_dir(a.slug)
@@ -175,12 +196,17 @@ def cmd_render(a):
     st = style_cfg(cfg, s)
     out_wav, out_words = pd / "audio" / "narration.wav", pd / "audio" / "words.json"
     if out_words.exists() and not a.force:
-        die(f"{out_words} exists - add --force to re-render (ElevenLabs spends credits)")
+        die(f"{out_words} exists - add --force to re-render (Sarvam and ElevenLabs spend credits)")
     text = narration(s)
     prov = a.provider or (s.get("voice") or {}).get("provider") or cfg["voice"]["provider"]
     sr = cfg["audio"]["sample_rate"]
     (pd / "audio").mkdir(exist_ok=True)
-    if prov == "edge":
+    if prov == "sarvam":
+        vc = sarvam_cfg(s, st, {"voice": a.voice, "rate": a.rate})
+        print(f"sarvam {vc['speaker']} pace {vc.get('pace')} · {len(text)} chars")
+        mp3, words = sarvam_synth(text, vc)
+        to_wav(mp3, out_wav, sr)
+    elif prov == "edge":
         vc = edge_cfg(s, st, {"voice": a.voice, "rate": a.rate})
         print(f"edge voice {vc['voice']} rate {vc.get('rate')} · {len(text)} chars, one take")
         mp3, words = edge_synth(text, vc)
@@ -215,16 +241,22 @@ def cmd_render(a):
           + ", ".join(f"{g:.2f}s after '{w}'" for g, w in gaps))
     tgt = float(s.get("minutes_target") or 0)
     if tgt and not 0.8 * tgt <= dur / 60 <= 1.2 * tgt:
-        print(f"WARN: {dur/60:.1f} min vs target {tgt} min: adjust `rate` (script.json voice.rate) or the script")
+        print(f"WARN: {dur/60:.1f} min vs target {tgt} min: adjust the pace (script.json voice.pace for sarvam, voice.rate for edge) or the script")
 
 
 def cmd_sample(a):
     cfg = load_cfg()
     st = cfg["styles"][a.style]
-    vc = edge_cfg({}, st, {"voice": a.voice, "rate": a.rate})
-    mp3, words = edge_synth(a.line, vc)
+    if (a.provider or cfg["voice"]["provider"]) == "sarvam":
+        vc = sarvam_cfg({}, st, {"voice": a.voice, "rate": a.rate})
+        mp3, words = sarvam_synth(a.line, vc)
+        who = f"{vc['speaker']} pace {vc.get('pace')}"
+    else:
+        vc = edge_cfg({}, st, {"voice": a.voice, "rate": a.rate})
+        mp3, words = edge_synth(a.line, vc)
+        who = f"{vc['voice']} {vc.get('rate')}"
     Path(a.out).write_bytes(mp3)
-    print(f"{a.out}: {vc['voice']} {vc.get('rate')} · {len(words)} words")
+    print(f"{a.out}: {who} · {len(words)} words")
 
 
 def cmd_voices(_a):
@@ -241,7 +273,8 @@ def main():
     p.add_argument("--voice"); p.add_argument("--rate"); p.add_argument("--force", action="store_true")
     p.set_defaults(f=cmd_render)
     p = sp.add_parser("sample"); p.add_argument("line"); p.add_argument("--style", default="epic-myth")
-    p.add_argument("--voice"); p.add_argument("--rate"); p.add_argument("--out", required=True); p.set_defaults(f=cmd_sample)
+    p.add_argument("--voice"); p.add_argument("--rate"); p.add_argument("--provider"); p.add_argument("--out", required=True)
+    p.set_defaults(f=cmd_sample)
     p = sp.add_parser("voices"); p.set_defaults(f=cmd_voices)
     a = ap.parse_args()
     a.f(a)

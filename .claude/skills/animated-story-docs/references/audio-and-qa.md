@@ -1,14 +1,21 @@
 # Audio and QA
 
 ## Voice
-- **edge** (default): free, no account, no length limit, real per-word timings, one take for the whole film.
+- **sarvam** (default since 2026-12-03): Sarvam AI Bulbul `bulbul:v4-flash`, speaker `girish_en_documentary` (deep male
+  documentary voice) for every style, paced per style in `config.json → styles.<style>.voice.sarvam` (script.json
+  `voice.speaker` / `voice.pace` override). Calibrated 2026-12-03 on a story paragraph: pace 0.9 ≈ 151 wpm, 1.0 ≈ 163,
+  1.1 ≈ 181, 1.2 ≈ 194, 1.3 ≈ 228. The style paces are epic-myth 0.82 (~140), doodle-biz 1.13 (~185) and ink-chronicle
+  1.24 (~200). Requests are ≤ 2,400 characters, split at sentence ends. Word timings come from Sarvam speech-to-text in
+  ≤ 28 s windows (code shared with bilingual-3d-shorts `tts_providers.py`). Costs prepaid credits (~₹2 per 1,000 chars +
+  ~₹0.5 per minute of STT; a 15-min script ≈ ₹30). Audition: `voice.py sample "<a real paragraph>" --style <style> --out /path.mp3`.
+- **edge** (free fallback): free, no account, no length limit, real per-word timings, one take for the whole film.
   Unofficial service: it can change without notice, and its commercial terms are unclear. Tell the user before they
   monetise. Calibrated rates (2026-11-28, measured on reference paragraphs): AndrewNeural -20 % ≈ 153 wpm,
-  ChristopherNeural +26 % ≈ 185 wpm, BrianNeural +4 % ≈ 191 wpm. Audition first: `voice.py sample "<a real paragraph>"
-  --style <style> --out /path.mp3`, `voice.py voices` for others. The *Multilingual* voices return no audio.
+  ChristopherNeural +26 % ≈ 185 wpm, BrianNeural +4 % ≈ 191 wpm. Audition: `voice.py sample "<a real paragraph>"
+  --style <style> --provider edge --out /path.mp3`, `voice.py voices` for others. The *Multilingual* voices return no audio.
 - **elevenlabs** (optional): better acting, but the free tier is ~10k characters/month (a 9-min script ≈ 7.5k, a 20-min
   one ≈ 22k) and non-commercial with attribution. Sent in ≤ 9,500-character pieces. Check the characters at Gate 1.
-- No provider that needs a billing account, even inside a free tier (the user can't have one).
+- No other paid provider, and none that needs a billing account, even inside a free tier (the user can't have one).
 - After rendering, check the printed wpm against the style and the longest pauses. Fix stalls by editing `say` text
   (join fragments), never by rendering sentence by sentence.
 
