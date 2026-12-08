@@ -12,8 +12,8 @@ ffmpeg, numpy sound. No AI images or video. `SKILL` = this folder. **Every proje
 folder outside the repo). Older projects in `~/stickman-explainer/` stay where they are; never start a new one there. The template (`SKILL/template/`) is a complete worked example of everything
 below: **"பைக் எப்படி ஓடுது?" (How does a motorbike work?)** in Tamil, 32 lines, ~155 s. The same video was also made
 in English ("How does a bike run?", see `references/english.md`). The template was made before the working run-through
-became a rule: keep its build, but every new video adds the run-through after the last fix (section "The two fixed
-rules").
+and the channel-data opening became rules: keep its build, but every new video opens on the finished product (not the
+cracker), adds the run-through after the last fix and drops the subscribe line (section "The two fixed rules").
 
 **Two channels, one look.** Tamil videos are for **What's In - Tamil** ("What's" white + "In" glowing cyan + the orange
 தமிழ் pill; its logo is the user's channel icon `YT_VIDEOS/brand/icon_whatsin.jpeg`, the host popping out of a box
@@ -26,15 +26,17 @@ the profile logo (`logo.png`, the user's icon, never redrawn) and the banner (25
 
 ## The two fixed rules of every video (the user set them)
 1. **Build the product from scratch, then explain how it works.** Whatever the product (a motorbike, a fridge, a mixie,
-   a ceiling fan, a pressure cooker, a phone camera, a lock), the video starts from **nothing but the one physical idea it
-   runs on** (a blast, a magnet, a spring, cold from evaporating liquid) and builds the real product on screen, one
-   essential part at a time, until it is complete. No part appears unexplained: every part arrives as the fix for a
+   a ceiling fan, a pressure cooker, a phone camera, a lock), the video **opens (0-3 s) on the finished product doing
+   the surprising thing the title asks about**, as a brief preview, then by 0:10 the camera is in close on **the one
+   physical idea it runs on** (a blast, a magnet, a spring, cold from evaporating liquid) as a real cause → effect, and
+   from that idea it builds the real product on screen, one essential part at a time, until it is complete. No part appears unexplained: every part arrives as the fix for a
    problem the viewer just saw. Once it is built, the **working run-through**: the finished product runs, and the
    narrator follows one full cycle through every part in order ("Now watch it all work together." "Petrol and air come
    in." ...), the camera gliding from part to part as each one is named, so the viewer leaves knowing how the whole thing
-   works, not just a list of parts. Then the ending.
-2. **Length: at least 2 minutes, at most 3 minutes** (120-180 s, the final MP4, beats and outro included). Plan for
-   it while writing: `estimate.py --dry` on the draft must pass before voicing (section 2).
+   works, not just a list of parts. The run-through fills the final 15-25 s and the video ends on the working result.
+2. **Length: at least 2 minutes, at most 3 minutes** (120-180 s, the final MP4, beats and outro included), and
+   **aim for 2:00-2:15** (the channel's best-viewed Shorts were the short ones; `references/retention.md` section 0).
+   Plan for it while writing: `estimate.py --dry` on the draft must pass before voicing (section 2).
    Too short: add a real missing step or a clearer comparison, never padding. Too long: merge or drop the most
    technical step. After the voice, `capture.mjs check` fails outside 120-180 s; fix the script, don't stretch beats.
 
@@ -44,16 +46,17 @@ appears**, until the real machine exists. Slow and clear; every viewer should fo
 
 | part | what happens |
 |---|---|
-| **Hook (0-3 s)** | The base idea doing something dramatic from the very first frame (a cracker going BOOM). One short line, then a **silent beat** so the moment plays on its own. No greeting, no channel intro. |
-| **Base idea** | What the everyday thing does that matters ("the hot gas pushes hard in every direction"). |
+| **Hook (0-3 s)** | **The title's object already doing something surprising** from the very first frame (the motor stops and the water column holds; the wheel spins). Line 0 **asks the title's exact question**, then a short **silent beat** so the moment plays on its own. No greeting, no channel intro. |
+| **Base idea (by 0:10)** | The camera pushes into **one real cause → effect in close-up**: the physical idea the product runs on (the check valve flap slams shut against the back-flow; the spark shoves the piston that turns the wheel). For a chain product, connect the first cause to what frame 0 showed. |
+| **First fix (by 0:30)** | The first ✗ problem, the ✓ part that fixes it and the visible change it makes, all before 0:30. |
 | **Problem → fix chain** | The body of the video. Pattern per step: **"ஆனா / But" + the visible problem** (red ✗ pill) → **"சோ / So" + one new part** (green ✓ pill) → **"இது [name] / This is the [name]"** (callout on the part). Show the problem happening on screen before the fix arrives. |
 | **Big moments** | Every bang, launch or reveal gets a `beat`: the narrator stops for 1-1.6 s and the viewer just watches. |
-| **Working run-through** | The built product runs; one narrated cycle through all its parts in order, the camera visiting each, callouts flashing as they are named (pill ● "How it works"). 4-7 lines, about 15-30 s. |
-| **Ending** | "We started with a tiny cracker. Now the bike is ready!" (the finished thing works, the host rides it) + one subscribe line with the button tapped, under ~14 s in all. The last second echoes frame 0 (same framing, the product doing the hook's action) so a replay loops cleanly. No like break in the middle, no like / share / comment list. |
+| **Working run-through** | The final 15-25 s: the built product runs one complete cycle through all its parts in order, the camera visiting each, callouts flashing as they are named (pill ● "How it works"). 3-6 lines. |
+| **Ending** | One short line on the working result ("Now the bike is ready!", the host rides it), under ~8 s. **No subscribe line, no subscribe button or end card** (the channel's retention report). The last second echoes frame 0 (same framing, the product doing the hook's action) so a replay loops cleanly. No like break, no like / share / comment list. |
 
 Pick the problems a 12-year-old would ask about, and **skip the deeply technical ones** (the motorbike skips timing
 belts, carburettor detail, gears and the clutch), but keep every part the product cannot work without. Usually 8-12
-problem → fix steps plus the run-through; the video must land at **120-180 s**. Clarity beats length, but never pad.
+problem → fix steps plus the run-through (at 2:00-2:15, usually 6-9); the video must land at **120-180 s**. Clarity beats length, but never pad.
 
 ### Keep them watching (no reason to swipe in the middle)
 Viewers leave at two places: the first 3 s and **the middle, right after a question is answered and before the next one
@@ -61,14 +64,17 @@ is open**. Read `references/retention.md` before writing a script; its core:
 - **The swipe test, on every line:** "if I swiped now, what would I miss?" Something must always be unsolved on screen.
 - **Close one, open the next in the same breath:** right after "This is the [part].", the next trouble is already
   happening ("But…"). Never more than ~20 s without a new ✗ problem, a question or a big moment.
-- **Hook = the big question**, open from second 1 and closed only at the end; line 1-2 says the journey once, in the
-  topic's words. The cover's promise is the first frame.
+- **The opening checkpoints (the channel's own data, retention.md section 0a):** 0-3 s the title's object doing
+  something surprising + line 0 = the title's question; by 0:10 one real cause → effect in close-up; by 0:30 the first
+  problem, its fix and the visible change. The cover's promise is the first frame (~96 % of views come from the feed).
 - **A payoff in the middle (35-65 %)**: the first time the half-built thing really works, with a beat, a hard sound
   and a host reaction. Gags go on the slow spots (the middle third, just before the run-through).
 - **The picture changes every 2-3 s** (part drops in, camera moves, pill flips, host acts); no line over ~8 s of talk.
-- **Short tail:** run-through under 30 s at full energy, ending under ~14 s, a loop-friendly last frame.
-- `estimate.py --dry` prints a **retention map** (hook over 3 s, long lines, dead air, gaps without a new problem, no
-  mid payoff, long run-through / ending): fix every warning in the script before voicing.
+- **Short tail:** run-through in the final 15-25 s at full energy, end on the working result (no subscribe), a
+  loop-friendly last frame.
+- `estimate.py --dry` prints a **retention map** (hook over 3 s, line 0 not a question, first fix after 0:30, long
+  lines, dead air, gaps without a new problem, no mid payoff, run-through outside 15-25 s, long ending, a subscribe
+  line, length outside 2:00-2:15): fix every warning in the script before voicing.
 
 ### The look
 - **One world, one camera, no cuts.** The whole video is one place and one camera path: push in on a part, glide to
@@ -139,7 +145,7 @@ for each line: the spoken text, the pill (✗ / ✓ / ●), and the one-line pic
 what the camera does, **what the host does**) and where a silent beat goes. The working draft looks like this:
 
 ```
-TITLE: பைக் எப்படி ஓடுது?   ·   Tamil · ~155 s (estimate.py --dry) · voice Sarvam aparna_en_edtech · WORLD: a warm garage workshop
+TITLE: பைக் எப்படி ஓடுது?   ·   Tamil · ~130 s (estimate.py --dry) · voice Sarvam aparna_en_edtech · WORLD: a warm garage workshop
 BASE IDEA: a cracker blast · CHAIN: power wasted → cylinder → no way out → piston → only up/down → crank → one push only
 → petrol + air spray → intake valve → who lights it? → spark plug → weak bang → squeeze first → smoke stuck → exhaust valve
 → 4 steps → too hot → cooling fins → wheel is far → chain → bike ready
@@ -151,16 +157,24 @@ BASE IDEA: a cracker blast · CHAIN: power wasted → cylinder → no way out �
 30 ✓ பைக் ரெடி!   ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!   [he rides; camera follows]
 31 இது மாதிரி இன்னும் நிறைய பாக்க, சப்ஸ்கிரைப் பண்ணுங்க!   [subscribe button tapped on சப்ஸ்கிரைப்]
 SOURCES: Britannica, Gasoline engine …; Britannica, Crankshaft …; HowStuffWorks, How Motorcycles Work …
+OPENING STORYBOARD (read it as if muted at phone size; each must be YES):
+ 0:00-0:03  [the title's object, big, already doing the surprising thing] · line 0 = the title question?
+ by 0:10    [the one cause → effect, in close-up]                          · clear with the sound off?
+ by 0:30    [first ✗ problem → ✓ part → the visible change]                · pills tell it alone?
 ```
+(The worked example above still shows the old cracker opening and subscribe line; a new script opens on the product
+doing the title's surprising thing and ends on the working result.)
 **Then voice it** (no separate text approval first):
 1. `bash SKILL/scripts/new_video.sh <short-name>` → copies `SKILL/template/` (the motorbike, complete and working) to
    `YT_VIDEOS/projects/<short-name>/`.
 2. Write its `script.json`: `lang`, `tts` / `voice` / `sarvam_model`, `captions: "off"` (Tamil; English gets subtitles),
    `lines` (each with `part` `hook | build | end`, `text`, `pill: ["x" | "ok" | "dot", "text"]`, `picture` (the one-line
-   picture, shown in the transcript), `beat` where needed), the last line's `cta.subscribe` word index,
-   `subscribeLabel` / `subscribedLabel`, `sources`.
-3. `SKILL/scripts/py SKILL/scripts/estimate.py <proj> --dry` must say 120-180 s (aim for 135-165 s: the real voice can
-   drift ~10 %) and its **retention map** should list no swipe risks; rewrite until it does, before any paid call. Fix
+   picture, shown in the transcript), `beat` where needed), `sources`. No `cta` and no subscribe line (the template's
+   last line, its `cta` and the subscribe button in `shots.js` `ui()` are removed in new videos).
+3. `SKILL/scripts/py SKILL/scripts/estimate.py <proj> --dry` must say 120-180 s (aim for 2:00-2:15, ~125-132 s on the
+   estimate: the real voice can drift ~10 %, and under 120 s fails) and its **retention map** should list no swipe
+   risks. Then check the **opening storyboard** against the three checkpoints (muted, phone size, in your head: is the
+   title's object visible at once, the first cause → effect clear by 0:10, the first problem visibly fixed by 0:30?); rewrite until it does, before any paid call. Fix
    a warning by rewriting the story (bring the next problem forward, split a step, move a payoff), never by adding a
    stock connector or a padding line. After the voice, run it again: it then maps the real timing.
 4. **Sarvam (paid):** `SKILL/scripts/py SKILL/scripts/voice.py <proj> --cost` (note the price: list price, e.g. ~₹3.6 for
@@ -181,6 +195,7 @@ SOURCES: Britannica, Gasoline engine …; Britannica, Crankshaft …; HowStuffWo
 - title, language, WORLD, BASE IDEA, CHAIN and SOURCES;
 - what the voice cost, and for English any line `check_voice.py` still flags;
 - the retention map on the real voice (`estimate.py <proj> --dry`), and why any warning left is fine;
+- the opening storyboard (0:00 / 0:10 / 0:30) with the real times of those lines;
 - end with **"Listen and read: approve, or tell me what to change (by line number)?"**
 
 **Changes:** edit `script.json`, run `voice.py` again (plus `words.py` and `check_voice.py` for English), then send the
@@ -192,12 +207,14 @@ clip they send and, after any re-voice, apply each one again with `use_voice.py 
 **Writing rules.**
 - Slow and clear: short sentences, one idea each, connectors that carry the chain ("ஆனா", "சோ", "இப்போ" / "but", "so",
   "now"). Name each part with "இது [name]." / "This is the [name]." right after it appears.
-- **No greeting, no "welcome back", no like break, no like / share / comment outro.** One subscribe line at the end.
+- **No greeting, no "welcome back", no like break, no like / share / comment outro, no subscribe line.** The last
+  line is the working result.
 - **From scratch, then the run-through**: the first build line names the bare idea, every later part arrives as a fix,
   and after the last fix comes the run-through (pill `["dot", "How it works"]` / `["dot", "எப்படி வேலை செய்யுது"]`):
   "Now watch it all work together." then one line per stage of the cycle, each naming the part that does it, in order.
   It recaps the working, so no new parts appear in it.
-- The hook is line 0, spoken from 0 s, ~5-6 Tamil words (under 3 s), followed by `"beat"`.
+- The hook is line 0, spoken from 0 s: **the title's question** about the object on screen, ~5-7 Tamil words (under
+  3 s), followed by a short `"beat"`. Line 1 (or 2) brings the one cause → effect, finished by 0:10.
 - Put `"beat": 1.0-1.6` on the line right before each big moment (the blast, the piston slam, the engine starting, the
   ride). Beats are for big moments only, never to reach 2 minutes. The narrator goes silent; the picture carries it.
 - **Punctuation drives the voice**: every line ends in `,` `.` `?` or `!`; commas where a speaker breathes. Never `-` `–`
@@ -234,7 +251,11 @@ Render one frame per second (`node tools/capture.mjs frames review/f "0.5,1.5,�
 - **Length:** 120-180 s (`capture.mjs check`; `ffprobe` the final MP4 too).
 - **From scratch:** the video starts from the bare idea; every part of the finished product was built on screen with
   its problem shown; the run-through shows the whole product working, each part highlighted as it is named.
-- **Hook:** the first frame is already interesting; the bang lands before 3 s and plays during the silent beat.
+- **Opening, muted at phone size** (before the full render): `node tools/capture.mjs frames review/open
+  "0.3,1.5,3,6,10,15,20,25,30"`, then tile them small (`ffmpeg -pattern_type glob -i 'review/open/*.jpg' -vf
+  scale=360:-2,tile=9x1 review/open-phone.jpg`) and look without sound: the title's object is big and doing its
+  surprising thing in frame 0.3; the cause → effect reads by 10 s; the first problem has its visible fix by 30 s. A
+  NO here is fixed before anything else (a narration change goes back through the approval gate).
 - **Problem before fix:** each ✗ is visible on screen (gas escaping, piston stuck, smoke trapped, red-hot engine) before
   the ✓ part arrives; each part appears on its word; the pill matches the narration.
 - **Camera:** the subject fills the frame (no huge empty floor or wall), moves are smooth, nothing important under the
@@ -270,7 +291,8 @@ the final message.
    (`node tools/capture.mjs thumb <t> "<line 1>" "<line 2>" "<hook tag>" renders/thumb-a.jpg [--zoom=1.3] [--dx=N]
    [--shift=N]`), judge them on the `-phone.jpg` copies (feed size) against its checklist, keep the best as
    `renders/thumbnail.jpg` (1080x1920, < 2 MB), and look at it full size before sending. Say in one line why it wins.
-3. **Title** (< 70 characters): the question + 1-2 emoji + the hook ("How Does a Bike Actually Run? 🏍️💥 It Starts With
+   The cover shows the same object as frame 0 (the feed shows the frame, search shows the cover).
+3. **Title** (< 70 characters): **the same specific question line 0 asks** + 1-2 emoji + the hook ("How Does a Bike Actually Run? 🏍️💥 It Starts With
    a Firecracker!"). It matches the thumbnail's promise but does not repeat its words.
 4. **Description**: one hook sentence, the build in one paragraph (each part and what it fixes), the punchline of the
    run-through, a subscribe line naming the channel, then `#shorts` + 4 hashtags.
@@ -282,9 +304,11 @@ the final message.
 The user's picks so far: Tamil cover "Bike எப்படி ஓடுது?" (everyday English words like Bike stay in English letters on
 Tamil covers); English "HOW DOES A / BIKE RUN?" + "It starts with a firecracker!".
 Offer one round of precise changes; re-render only what changed (cached voice lines cost nothing). Upload nothing.
-In the final message, remind the user to read the Short's **Viewed vs. swiped away** and retention graph in YouTube
-Studio after ~48 h; when they share them, note the drop seconds against `data/transcript.md` in `data/notes.md` and
-bring repeated patterns into `references/retention.md` (section 9).
+In the final message, remind the user to compare the Short in **Studio → Insights → Advanced mode at 24 hours and
+at 7 days** (views, engaged views, stayed to watch, average view, average viewed, net subs, Shorts-feed share, the
+curve at 0:10 and 0:30). When they share them, fill the table in `data/notes.md` (`references/retention.md` section 9),
+match the biggest early drop to its line in `data/transcript.md`, say which 7-day decision applies, and after a full
+batch bring what worked across several uploads into `references/retention.md` sections 0 / 0a.
 
 **The user edits the voice**:
 - the whole file (re-recorded or spliced words): `SKILL/scripts/py SKILL/scripts/use_voice.py <proj> <their file>`;
@@ -303,7 +327,8 @@ brand. `capture.mjs check` + a contact sheet, then the full QA.
 
 ## Never
 Make a video under 2 minutes or over 3 minutes; skip the from-scratch build or the working run-through; use any voice
-but Sarvam Aparna educational (`aparna_en_edtech`) unless the user asks; build anything before the user has approved the audio and its transcript; open with a greeting; add a like break; leave a stretch of over ~20 s with no new problem, question or big moment; put dashes or "..." in
+but Sarvam Aparna educational (`aparna_en_edtech`) unless the user asks; build anything before the user has approved the audio and its transcript; open with a greeting; add a like break; leave a stretch of over ~20 s with no new problem, question or big moment; open on anything but the title's object
+doing something surprising; end with a subscribe line or a subscribe end card; put dashes or "..." in
 the narration; show the key or the user's email anywhere; restyle the host or reuse his outfit on others; generate images
 or video with AI; reuse the motorbike workshop for an unrelated topic; draw head effects behind the host or let his
 body hide what he is doing; put subtitles on a Tamil video; create a project outside the YT_VIDEOS repo; put the channel banner, logo or name in the video; end without the thumbnail, title, description and tags; send a

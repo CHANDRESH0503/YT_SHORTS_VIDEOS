@@ -40,7 +40,9 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 - `brand`: picked by `lang` from `CHANNELS` (lib.js): Tamil `{ "name": "What's In", "tag": "தமிழ்", "logo": "assets/logo.png" }`,
   English `{ "name": "How is this", "tag": "", "logo": "assets/logo-en.png" }`. A `brand` object in script.json overrides
   any field. The last word of the name glows cyan. The host has no chest badge.
-- `cta.subscribe`: word index of சப்ஸ்கிரைப் / "subscribe" in the last line (the button is tapped there).
+- `cta.subscribe`: word index of சப்ஸ்கிரைப் / "subscribe" in the last line (the button is tapped there). **Not used in
+  new videos**: they end on the working result with no subscribe line or button, so drop the template's last line, its
+  `cta`, the labels and the `subscribeBtn` call in `shots.js` `ui()` (which reads line 31 by number).
 - `music`: `bed` (light, default) · `tension` · `none` · `audio/file.mp3` (user's royalty-free track).
 - `text`: no dashes / hyphens and no "..."; commas and full stops where the speaker should pause.
 

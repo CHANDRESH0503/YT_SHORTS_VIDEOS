@@ -20,14 +20,16 @@ Plain spoken English a 12-year-old follows, short sentences, the same pattern as
 - A short set-up line before each big moment + `beat` ("Now when the cracker blasts," · "When it sparks," · "Squeeze it,
   then blast,").
 - Lists the voice must say clearly get full stops ("Suck in. Squeeze. Bang. Blow out.").
-- Ending: "We started with a tiny cracker. And now, the bike is ready!" + "For more videos like this, subscribe to How is
-  this!" (`cta.subscribe` = the index of "subscribe", here 5).
+- Line 0 is the title's question about the object already doing its surprising thing on screen; by 0:10 the one
+  cause → effect in close-up (references/retention.md section 0a).
+- Ending: "We started with a tiny cracker. And now, the bike is ready!" and the video ends on the working bike. **No
+  subscribe line and no subscribe button** (the bike video's line 31 below is the older ending).
 
 ## On screen
 - **Subtitles on** (English only): automatic from the words, see kit.md (script.json, Subtitles).
 - Step pills in English sentence case ("Power wasted", "Who lights it?"), callouts in capitals (PISTON, SPARK PLUG).
 - Every word drawn in the world in English: BOOM! / BOOM!! / PUFF! / pop... / AH! / POWER x10 / PETROL / AIR /
-  1 SUCK · 2 SQUEEZE · 3 BANG · 4 BLOW; `"subscribeLabel": "SUBSCRIBE"`, `"subscribedLabel": "SUBSCRIBED"`.
+  1 SUCK · 2 SQUEEZE · 3 BANG · 4 BLOW.
 - Brand: "How is this" without the தமிழ் pill (automatic for `lang: "en"`).
 
 ## The model: the bike video in English

@@ -33,19 +33,23 @@ English words wherever people really say them in English, never stiff literary T
 - **Punctuation is how the voice breathes**: commas at every pause, full stops between ideas, `?` and `!`. Every line
   ends in `,` `.` `?` or `!`. **Never `-` `–` `—` or `...`** (voice.py refuses them).
 - Numbers as words (நாலு ஸ்டெப், பல தடவை, ஒரு செகண்டுக்கு).
-- Pace: Aparna reads about 1.6-1.9 Tanglish words a second. Hook ~5-6 words (under 3 s). The 2-3 minute rule means
+- Pace: Aparna reads about 1.6-1.9 Tanglish words a second. Hook ~5-7 words (under 3 s). The 2-3 minute rule means
   roughly 190-280 spoken words in all (beats and outro take the rest); check with `estimate.py --dry`.
 
 ## The narration pattern (from the reference channel)
-- **Second 0 is the base idea**, no greeting: "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!" then a silent beat for the BOOM.
+- **Second 0 is the title's question** about the object already doing its surprising thing on screen, no greeting:
+  "Motor OFF ஆனதும் தண்ணி ஏன் கீழே விழல?" then a short silent beat. By 0:10 the next line shows the one cause → effect
+  in close-up (the base idea), and the build starts from it. (The template's "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!" is
+  the older base-idea-first opening.)
 - **Each step**: "ஆனா [the problem you can see]." → "சோ, [one new part and what it does]." → "இது [name]."
   e.g. "ஆனா இப்போ வெடிச்சா, கேஸ் வெளிய போக வழியே இல்ல." → "சோ, கீழ ஒரு மூடி வைப்போம். அது மேலயும் கீழயும் நகரும். இது
   பிஸ்டன்."
 - Use an everyday comparison when a step is abstract ("சைக்கிள் ஓட்டும்போது, கால் கீழ அமுக்குது, ஆனா பெடல் ரவுண்டா
   சுத்துது, இல்லையா?") then "அதே ட்ரிக் தான்."
 - A short line before each big moment + `beat` ("இப்போ பட்டாசு வெடிச்சா," · "ஸ்பார்க் அடிச்சதும்," · "அமுக்கி வெடிச்சா,").
-- Ending: "ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!" + one subscribe line ("இது மாதிரி இன்னும் நிறைய பாக்க,
-  சப்ஸ்கிரைப் பண்ணுங்க!"). No like break, no like / share / comment list. Vary the wording a little each video.
+- Ending: one short line on the working result ("ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!") and the video
+  ends there: **no subscribe line, no subscribe button** (the template's last line is dropped). No like break, no like /
+  share / comment list. Vary the wording a little each video.
 - The template's `script.json` is the full 32-line motorbike script: read it as the model.
 
 ## On-screen text for Tamil
@@ -56,8 +60,7 @@ English words wherever people really say them in English, never stiff literary T
   - **callouts** on the parts: the part's name; English letters (PISTON, SPARK PLUG) read cleanly and match the narration
     words, or Tamil script (பிஸ்டன்) if the user prefers.
   - **chips** for numbered steps and sound words (1 இழு · 2 அமுக்கு · 3 வெடி · 4 தள்ளு · பொட்... · ஆ!).
-- `"subscribeLabel": "சப்ஸ்கிரைப்"`, `"subscribedLabel": "சப்ஸ்கிரைப்டு"`, and on the last line
-  `"cta": { "subscribe": <index of சப்ஸ்கிரைப்> }` (count words from 0, splitting on spaces).
+- No `cta` and no subscribe labels: new videos have no subscribe line or button.
 - Key moments with `Wn(index, line)`, never `Wd` (Tamil words take suffixes).
 
 ## Approval: audio and transcript (SKILL.md section 2)
