@@ -1,6 +1,6 @@
 ---
 name: stickman-loop-shorts
-description: Make ~55-60 s LOOPING Tamil (or English) stickman explainer Shorts in the fast "hook → stakes → 3 steps → surprise → loop line" structure, hosted by the channel's fixed stickman, for the What's In - Tamil channel. One side-view strip world with whip glides, transitions with character (an iris that opens out of a story object, a tilt to a top-down map for the step overview), no step pills, no subtitles in Tamil, English words drawn in English letters, the last frame = the first frame. Voice is Sarvam Aparna at 1.2x, or the user's own final voice file. Ends with an upload pack and a bright custom cover (subject → arrows → results on a sunburst). Use whenever the user asks for a short "in the new structure", a loop short, a 1-minute short "like the milk packet video", or gives a how-is-X-made / how-does-X-reach-us topic for the channel and expects this format. For the older long "build it one problem at a time" explainer (100-170 s with step pills), use stickman-explainer instead.
+description: Make ~55-60 s LOOPING Tamil (or English) stickman explainer Shorts in the fast "hook → stakes → 3 steps → surprise → loop line" structure, hosted by the channel's fixed stickman, for the What's In - Tamil channel. One side-view strip world with whip glides, transitions with character (an iris that opens out of a story object, a tilt to a top-down map for the step overview), a hook that must pass the user's hook checklist (action with stakes in frame 1, payoff by 1.5 s, a shocked host, a big first-line caption), no step pills, no other subtitles in Tamil, English words drawn in English letters, the last frame = the first frame. Voice is Sarvam Aparna at 1.2x, or the user's own final voice file. Ends with an upload pack and a bright custom cover (subject → arrows → results on a sunburst). Use whenever the user asks for a short "in the new structure", a loop short, a 1-minute short "like the milk packet video", or gives a how-is-X-made / how-does-X-reach-us topic for the channel and expects this format. For the older long "build it one problem at a time" explainer (100-170 s with step pills), use stickman-explainer instead.
 ---
 
 # Stickman Loop Shorts
@@ -11,7 +11,7 @@ drawing, headless Chrome, ffmpeg (NVENC on the RTX card), numpy sound. No AI ima
 
 `SKILL` = this folder. The engine, host, kit, voice scripts and sound tools are the same as `stickman-explainer`
 (copied here, sharing its Python env `~/.stickman-explainer/venv`; run `SKILL/scripts/setup.sh` only if that env is
-missing). **The template is the finished milk short** ("Packet பால்குள்ள என்ன இருக்கு?", milk-ta, 58.5 s): read its
+missing). **The template is the finished milk short** (its hook predates the hook checklist and fails it: see the note at the end of `references/hook-checklist.md`) ("Packet பால்குள்ள என்ன இருக்கு?", milk-ta, 58.5 s): read its
 `src/shots.js` before writing a new one, every technique below is in it.
 
 Projects live in `D:\Edit Videos\projects\<short-name>` (`bash SKILL/scripts/new_video.sh <name> --dir "D:/Edit Videos/projects"`).
@@ -20,7 +20,7 @@ On Windows run scripts through `SKILL/scripts/py` with `PYTHONIOENCODING=utf-8`.
 ## The structure (the user's, fixed)
 | time | part | rules |
 |---|---|---|
-| 0-2 s | **Hook** | The stickman is already in action in frame 0 (juggling, working the machine). A bold claim or shocking number **on screen and in the voice** (e.g. a counter running up to 60,00,000 + "PACKETS / தினமும்"). No greeting, no logo, no "இன்னைக்கு நாம பார்க்க போறது". |
+| 0-2 s | **Hook** | **Must pass every item of `references/hook-checklist.md`.** Action with stakes already moving in frame 1, payoff by 1.5 s, tight camera that moves or cuts, the host IN the action with a strong scared / shocked / disgusted reaction, a first line of ≤ ~12 words said within 2 s that describes what's on screen, one sharp sound effect, the first line burned in as a big caption with the key word highlighted. A shocking number can ride on it. No greeting, no logo, no warm-up lead-in. |
 | 2-6 s | **Stakes** | Why it matters to you (danger, money, mystery), then the one-line answer up front ("so there are just 3 processes in between"). The overview of the steps is a **top-down map** (see Transitions). |
 | 6-45 s | **Max 3 steps** | One strong visual per step, the host acting in each. Cut, zoom or pop new text every 2-3 s. No pause over 0.5 s (no long beats). |
 | 45-55 s | **One surprising fact** | Saved for last (the packet colours = fat %, and the price). |
@@ -32,6 +32,9 @@ Needed: topic and language (default Tamil). Don't ask anything else. The voice i
 The key is `SARVAM_API_KEY` in `D:\Edit Videos\.env`: never print, log or commit it.
 
 ## 2. Script: write it, show it, let the user rewrite it
+- **Read `references/hook-checklist.md` first** and design the hook scene before the rest: line 0 and its picture must
+  pass every item. Under the script table, show the checklist with PASS / FAIL per item. The user's rewrite gets
+  the same check again: if their line 0 breaks an item, say which one and suggest a fix. Don't silently change their words.
 - ~19 short lines, ~800 characters, natural Tanglish in Tamil script (`references/tamil.md`). Every line ends in `, . ? !`;
   no dashes or `...`. Facts checked against official sources (FSSAI, NDDB, government / university), listed in `sources`.
 - Show it as a table: line, text, the picture (what we see, what pops on which word, camera, what the host does) and
@@ -39,7 +42,8 @@ The key is `SARVAM_API_KEY` in `D:\Edit Videos\.env`: never print, log or commit
 - **The user usually sends back their own version in romanized Tanglish.** Convert it faithfully to Tamil script (keep
   their words and order, only fix spelling), show it again, wait for "approve". Build nothing and spend no voice credit
   before approval.
-- No `pill` on any line (the user removed the top highlighted pills). `captions: "off"` for Tamil.
+- No `pill` on any line (the user removed the top highlighted pills). `captions: "off"` for Tamil. The one exception
+  is the hook caption (line 0 burned in big, key word highlighted, drawn in `ui()`; `"hookKey"` on line 0).
 
 ## 3. Voice
 1. `SKILL/scripts/py SKILL/scripts/voice.py <proj> --cost`, tell the price (~₹1.6 for 800 characters), then voice it
@@ -97,6 +101,9 @@ metalslide, clank, thump, pop, ding, sparkle, whoosh, poof, boing, screech, hear
 section (`ffmpeg -ss A -to B -i data/mix.wav -af ebur128 -f null -` vs the same on `data/narration.wav`).
 
 ## 6. QA: never show a frame you haven't looked at
+**Hook gate first:** render `0,0.5,1,1.5,2,3` and frame 0 full size, run every item of `references/hook-checklist.md`
+(scene, camera, stickman, first line timing from `capture.mjs check`, the sound cue on the action, the caption from
+frame 0, frame 0 as a still) and write PASS / FAIL per item in your report. Fix every FAIL before the full QA.
 `node tools/capture.mjs check` (CHECK OK; a hook-ends-after-3 s warning is fine when the action shows from frame 0).
 Render frames around every transition and gag (`capture.mjs frames review/k "0.5,3.3,3.45,…"`), tile them
 (`capture.mjs sheet review/all.jpg 1 8`, or PIL with the system `python`: the skill venv has no PIL, and ffmpeg
@@ -123,7 +130,7 @@ with SendUserFile. Name revisions `-v2`, keep the earlier render. Upload nothing
   thick dark outline, a solid 3D drop shadow, an orange glow. Only a light shade at top and bottom (no dark band).
   No hook tag unless it has its own space.
 - The channel badge (What's In தமிழ்) at the bottom. Everyday English words stay English ("Packet").
-**Title**: a curiosity question in Tanglish, e.g. the user's pick "Packet பால்குள்ள என்ன இருக்கு?" (+ optional emoji);
+**Title**: it must promise what the first scene shows (hook checklist). A curiosity question in Tanglish, e.g. the user's pick "Packet பால்குள்ள என்ன இருக்கு?" (+ optional emoji);
 offer 2-3 alternatives built on the surprise fact, the danger, or the number, and use the user's wording when they
 give one. **Description**: hook sentence, the 3 steps in one paragraph (each machine and what it does), the surprise,
 a subscribe line naming What's In - Tamil, `#shorts` + 4 hashtags. **Tags**: ~20, comma separated. Write it all to
@@ -131,7 +138,8 @@ a subscribe line naming What's In - Tamil, `#shorts` + 4 hashtags. **Tags**: ~20
 
 ## Never
 Build or spend voice credit before approval; re-run voice.py after the user supplies their own voice; add step pills,
-subtitles (Tamil), a greeting, a subscribe line or a fade; write English words in Tamil letters on screen; hard-code a
+Tamil subtitles beyond the hook caption, a warm-up lead-in, a calm or happy hook, a hook that fails any item of the
+hook checklist, a greeting, a subscribe line or a fade; write English words in Tamil letters on screen; hard-code a
 sign width; let a prop move impossibly; draw a cow or person in a different style from the host; dress side characters
 like the host or un-Tamil; let the hook machine noise compete with the voice; show the key or the user's email; upload
 anything; overwrite a user's project without asking; ship a frame you haven't looked at.
