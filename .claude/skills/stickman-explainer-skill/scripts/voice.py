@@ -12,7 +12,7 @@ word times from Whisper, which the subtitles need) and check_voice.py (what Whis
   scripts/py scripts/voice.py --download       only fetch the Kokoro model (~340 MB, once)
 
 script.json: { "lang": "en" | "ta", "voice": "am_puck" | "ta-IN-ValluvarNeural" | "aparna_en_edtech", "tts": "sarvam" (optional),
-               "speed": 1.0, "lead": 0.35, "outro": 1.2, "gap": 0.28,
+               "speed": 1.2, "lead": 0.35, "outro": 1.2, "gap": 0.28,
                "lines": [ { "text": "...", "caps": "...", "gap": 0.3, "beat": 1.2 }, ... ] }
 One line = one CUT, not one sentence. Lines are grouped into whole sentences (a line ending in . ? ! or the Tamil full stop
 closes one) and each sentence is spoken in ONE pass, so the intonation flows; then every cut inside it is located.

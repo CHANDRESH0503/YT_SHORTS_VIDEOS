@@ -128,7 +128,7 @@ with the defaults stated so "just go" works. If the topic is not a product (a pu
 that shows it best and say so in the script header.
 
 **The voice is always Sarvam AI "Aparna", the educational persona** (`"tts": "sarvam"`, `"voice": "aparna_en_edtech"`,
-`"sarvam_model": "bulbul:v4-flash"`, `"speed": 1.0`), **in both Tamil and English** (the user set it; the language comes
+`"sarvam_model": "bulbul:v4-flash"`, `"speed": 1.2`, the standard pace since 2026-12-10), **in both Tamil and English** (the user set it; the language comes
 from `"lang"`: ta-IN / en-IN). Paid from the user's own Sarvam key (`SARVAM_API_KEY` in a `.env` in the project folder or
 a folder above it; never print, log or commit the key). Do not switch to another persona (Ratan, Aparna companion) or
 a free voice unless the user asks; if Sarvam fails (no key, no credit), stop and tell them instead of swapping voices.

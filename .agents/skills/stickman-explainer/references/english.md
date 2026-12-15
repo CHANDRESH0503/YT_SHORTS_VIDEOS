@@ -3,10 +3,10 @@
 ## Voice
 **The English voice is Sarvam AI "Aparna", the educational persona** (the same voice as the Tamil videos; the user set
 it): `"lang": "en"`, `"tts": "sarvam"`, `"voice": "aparna_en_edtech"`, `"sarvam_model": "bulbul:v4-flash"`,
-`"speed": 1.0`. The language code comes from `lang` (en-IN): a clear, friendly teacher reading plain English.
+`"speed": 1.2` (the standard). The language code comes from `lang` (en-IN): a clear, friendly teacher reading plain English.
 The earlier English voice, Ratan (`ratan_hi_documentary`), is used only if the user asks for it.
-- Paid from the user's Sarvam key; same price as Tamil (~₹3.7 for the 32-line, ~156 s bike script). `voice.py --cost` first,
-  tell the user the figure, wait for a yes (unless they approved spending on this script).
+- Paid from the user's Sarvam key; same price as Tamil (~₹3.7 for the 32-line, ~156 s bike script). `voice.py --cost` first; no separate
+  yes needed: report the figure with the audio and transcript at the approval gate (SKILL.md section 2).
 - After `voice.py`: **`words.py <proj>`** (Whisper small.en on the CPU: exact word times; the subtitles need them), then
   **`check_voice.py <proj>`** (Whisper transcribes each line and flags any that doesn't match the script). In the bike
   video line 24 "Suck in, squeeze, bang, blow out." came out rushed ("Suck in, School, Ang"); rewritten as "Suck in.
@@ -20,7 +20,10 @@ Plain spoken English a 12-year-old follows, short sentences, the same pattern as
 - A short set-up line before each big moment + `beat` ("Now when the cracker blasts," · "When it sparks," · "Squeeze it,
   then blast,").
 - Lists the voice must say clearly get full stops ("Suck in. Squeeze. Bang. Blow out.").
-- Ending: "We started with a tiny cracker. And now, the bike is ready!" End on the bike ride.
+- Line 0 is the title's question about the object already doing its surprising thing on screen; by 0:10 the one
+  cause → effect in close-up (references/retention.md section 0a).
+- Ending: "We started with a tiny cracker. And now, the bike is ready!" and the video ends on the working bike. **No
+  subscribe line and no subscribe button** (the bike video's line 31 below is the older ending).
 
 ## On screen
 - **Subtitles on** (English only): automatic from the words, see kit.md (script.json, Subtitles).
@@ -67,6 +70,7 @@ clip (`use_voice.py --line 16`).
 | 28 | Last problem. The engine is here, but the wheel is way back there. | ✗ Wheel too far |  |
 | 29 | So, just like a cycle, we add a chain. | ✓ Chain | 1.6 |
 | 30 | We started with a tiny cracker. And now, the bike is ready! | ✓ Bike ready! |  |
+| 31 | For more videos like this, subscribe to How is this! |  |  |
 
 Upload pack the user took: cover "HOW DOES A / BIKE RUN?" + "It starts with a firecracker!" on the big BOOM frame; title
 "How Does a Bike Actually Run? 🏍️💥 It Starts With a Firecracker!"; a description (hook, the chain, "Suck in. Squeeze.

@@ -27,7 +27,7 @@ S = json.loads((P / 'script.json').read_text(encoding='utf-8'))
 bad = [f'line {i}: {ln["text"]}' for i, ln in enumerate(S['lines']) if re.search(r'[\-‐-―−]', ln['text'])]
 if bad: raise SystemExit('No dashes or hyphens in the narration (the voice reads them badly). Use a comma or a full stop:\n  ' + '\n  '.join(bad))
 wps = a.wps or (2.8 if S.get('lang', 'en') == 'en' else 1.9)
-speed = S.get('speed', 1.0)
+speed = S.get('speed', 1.2)
 t = float(S.get('lead', 0.4))
 lines, words = [], []
 for i, ln in enumerate(S['lines']):

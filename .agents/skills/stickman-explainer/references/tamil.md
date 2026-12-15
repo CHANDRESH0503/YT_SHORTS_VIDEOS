@@ -8,12 +8,12 @@
 - It is **paid from the user's own key** (`SARVAM_API_KEY` in a `.env` in the project folder or a folder above it). Never
   print, log, commit or send the key anywhere else.
 - Cost: `voice.py <proj> --cost` prints it without calling the API (list price bulbul:v4-flash ₹20 per 10,000 characters;
-  a 32-line, 155 s script ≈ 1,800 characters ≈ ₹3.6). Tell the user the figure and get a yes before the first paid run of
-  a new script. Lines are cached in `data/tts/` (by text + voice + speed + model), so re-runs and timing changes are free;
+  a 32-line, 155 s script ≈ 1,800 characters ≈ ₹3.6). Voicing needs no separate yes: report the figure with the audio and
+  transcript at the approval gate (SKILL.md section 2). Lines are cached in `data/tts/` (by text + voice + speed + model), so re-runs and timing changes are free;
   editing a line pays only for that line.
 - Sarvam returns no word times: line times are exact, words inside a line are placed by letters and snapped to the
   pauses (~0.15 s). Key big moments to beats and line edges.
-- `"speed": 1.0` is right for this slow, clear style.
+- `"speed": 1.2` is the standard (the user set it 2026-12-10). Re-check `estimate.py --dry` (aim ~125-132 s) and add a real step if the voiced length is under 120 s.
 - If a word sounds artificial, the user may fix it themselves (re-record or splice that word) and hand back the whole
   file: `scripts/use_voice.py <proj> <file>` re-times everything to it (only the changed spots move); or just one line:
   `use_voice.py <proj> <clip> --line N`.
@@ -33,19 +33,24 @@ English words wherever people really say them in English, never stiff literary T
 - **Punctuation is how the voice breathes**: commas at every pause, full stops between ideas, `?` and `!`. Every line
   ends in `,` `.` `?` or `!`. **Never `-` `–` `—` or `...`** (voice.py refuses them).
 - Numbers as words (நாலு ஸ்டெப், பல தடவை, ஒரு செகண்டுக்கு).
-- Pace: Aparna reads about 1.6-1.9 Tanglish words a second. Hook ~5-6 words (under 3 s). The 2-3 minute rule means
-  roughly 190-280 spoken words in all (silent beats and the final hold take the rest); check with `estimate.py --dry`.
+- Pace: Aparna reads about 1.6-1.9 Tanglish words a second at 1.0x, ~1.9-2.2 at the standard 1.2x. Hook ~5-7 words (under 3 s). The 2-3 minute rule means
+  roughly 225-330 spoken words in all at 1.2x (beats and outro take the rest); check with `estimate.py --dry`.
 
 ## The narration pattern (from the reference channel)
-- **Second 0 is the base idea**, no greeting: "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!" then a silent beat for the BOOM.
+- **Second 0 is the title's question** about the object already doing its surprising thing on screen, no greeting:
+  "Motor OFF ஆனதும் தண்ணி ஏன் கீழே விழல?" then a short silent beat. By 0:10 the next line shows the one cause → effect
+  in close-up (the base idea), and the build starts from it. (The template's "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!" is
+  the older base-idea-first opening.)
 - **Each step**: "ஆனா [the problem you can see]." → "சோ, [one new part and what it does]." → "இது [name]."
   e.g. "ஆனா இப்போ வெடிச்சா, கேஸ் வெளிய போக வழியே இல்ல." → "சோ, கீழ ஒரு மூடி வைப்போம். அது மேலயும் கீழயும் நகரும். இது
   பிஸ்டன்."
 - Use an everyday comparison when a step is abstract ("சைக்கிள் ஓட்டும்போது, கால் கீழ அமுக்குது, ஆனா பெடல் ரவுண்டா
   சுத்துது, இல்லையா?") then "அதே ட்ரிக் தான்."
 - A short line before each big moment + `beat` ("இப்போ பட்டாசு வெடிச்சா," · "ஸ்பார்க் அடிச்சதும்," · "அமுக்கி வெடிச்சா,").
-- Ending: "ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!" Finish on the bike ride. Vary the wording a little each video.
-- The template's `script.json` is the full 31-line motorbike script: read it as the model.
+- Ending: one short line on the working result ("ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!") and the video
+  ends there: **no subscribe line, no subscribe button** (the template's last line is dropped). No like break, no like /
+  share / comment list. Vary the wording a little each video.
+- The template's `script.json` is the full 32-line motorbike script: read it as the model.
 
 ## On-screen text for Tamil
 - **No subtitles in Tamil videos** (the engine leaves them off for `lang: "ta"`; keep `"captions": "off"` anyway). Only the
@@ -55,11 +60,11 @@ English words wherever people really say them in English, never stiff literary T
   - **callouts** on the parts: the part's name; English letters (PISTON, SPARK PLUG) read cleanly and match the narration
     words, or Tamil script (பிஸ்டன்) if the user prefers.
   - **chips** for numbered steps and sound words (1 இழு · 2 அமுக்கு · 3 வெடி · 4 தள்ளு · பொட்... · ஆ!).
+- No `cta` and no subscribe labels: new videos have no subscribe line or button.
 - Key moments with `Wn(index, line)`, never `Wd` (Tamil words take suffixes).
 
-## Showing the script for approval
-A table: #, the Tanglish line exactly as it will be spoken, its pill, and the picture (what appears, the camera, what the
-host does, the beats). Add an English gloss only if the user asks.
+## Approval: audio and transcript (SKILL.md section 2)
+The transcript shows each Tanglish line exactly as it was sent to the voice. Add an English gloss only if the user asks.
 
 ## Cover, title, description, tags (Tamil)
 Cover title in Tamil script, but everyday English words the user writes in English letters stay English ("Bike எப்படி

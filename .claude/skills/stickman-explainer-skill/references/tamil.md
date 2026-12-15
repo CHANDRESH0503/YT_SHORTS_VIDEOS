@@ -13,7 +13,7 @@
   editing a line pays only for that line.
 - Sarvam returns no word times: line times are exact, words inside a line are placed by letters and snapped to the
   pauses (~0.15 s). Key big moments to beats and line edges.
-- `"speed": 1.0` is right for this slow, clear style.
+- `"speed": 1.2` is the standard (the user set it 2026-12-10). Re-check `estimate.py --dry` (aim ~125-132 s) and add a real step if the voiced length is under 120 s.
 - If a word sounds artificial, the user may fix it themselves (re-record or splice that word) and hand back the whole
   file: `scripts/use_voice.py <proj> <file>` re-times everything to it (only the changed spots move); or just one line:
   `use_voice.py <proj> <clip> --line N`.
@@ -33,8 +33,8 @@ English words wherever people really say them in English, never stiff literary T
 - **Punctuation is how the voice breathes**: commas at every pause, full stops between ideas, `?` and `!`. Every line
   ends in `,` `.` `?` or `!`. **Never `-` `–` `—` or `...`** (voice.py refuses them).
 - Numbers as words (நாலு ஸ்டெப், பல தடவை, ஒரு செகண்டுக்கு).
-- Pace: Aparna reads about 1.6-1.9 Tanglish words a second. Hook ~5-7 words (under 3 s). The 2-3 minute rule means
-  roughly 190-280 spoken words in all (beats and outro take the rest); check with `estimate.py --dry`.
+- Pace: Aparna reads about 1.6-1.9 Tanglish words a second at 1.0x, ~1.9-2.2 at the standard 1.2x. Hook ~5-7 words (under 3 s). The 2-3 minute rule means
+  roughly 225-330 spoken words in all at 1.2x (beats and outro take the rest); check with `estimate.py --dry`.
 
 ## The narration pattern (from the reference channel)
 - **Second 0 is the title's question** about the object already doing its surprising thing on screen, no greeting:

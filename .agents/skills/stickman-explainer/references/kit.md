@@ -6,7 +6,7 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 ## Files in a project
 | file | what | you edit? |
 |---|---|---|
-| `script.json` | lang, voice (+ tts, sarvam_model), captions, lines (+ part, pill, pillAt, beat, gap), sources | yes, every video |
+| `script.json` | lang, voice (+ tts, sarvam_model), captions, lines (+ part, pill, pillAt, picture, beat, gap), cta, labels, sources | yes, every video |
 | `src/shots.js` | the world (background, floor), the topic's props, key moments, camera path, host acting, callouts, cues | yes, every video |
 | `src/core/fx.js` | finishing: vignette, grain, keyLight, addGlow, shadow, metal, hatch, blurred | add reusable pieces only |
 | `src/core/ui.js` | step pills, callouts, chips (screen-sized text in the world) | rarely |
@@ -19,13 +19,13 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 ```json
 { "title": "பைக் எப்படி ஓடுது?", "lang": "ta", "topic": "...", "icon": "gear",
   "tts": "sarvam", "voice": "aparna_en_edtech", "sarvam_model": "bulbul:v4-flash",
-  "speed": 1.0, "lead": 0.45, "outro": 1.6, "gap": 0.3, "music": "bed", "captions": "off",
-  "sources": ["..."],
+  "speed": 1.2, "lead": 0.45, "outro": 1.6, "gap": 0.3, "music": "bed", "captions": "off",
+  "subscribeLabel": "சப்ஸ்கிரைப்", "subscribedLabel": "சப்ஸ்கிரைப்டு", "sources": ["..."],
   "lines": [
     { "part": "hook",  "text": "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!", "beat": 1.6 },
     { "part": "build", "text": "ஆனா அந்த பவர் எல்லாம், சுத்தி வேஸ்ட்டா போகுது.", "pill": ["x", "பவர் வேஸ்ட்"] },
     { "part": "build", "text": "சோ, ... இது சிலிண்டர்.", "pill": ["ok", "சிலிண்டர்"] },
-    { "part": "end",   "text": "ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!" } ] }
+    { "part": "end",   "text": "இது மாதிரி இன்னும் நிறைய பாக்க, சப்ஸ்கிரைப் பண்ணுங்க!", "cta": { "subscribe": 5 } } ] }
 ```
 - `part`: `hook` (line 0) → `build` lines → `end` lines. (Older `intro` / `explain` / `like` / `outro` parts still work in
   cut mode but are not used in this style.)
@@ -34,11 +34,15 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 - `beat`: seconds of silence after the line (the voice stops; a big moment plays). `Bt(i)` gives `{ s, e }`.
 - Subtitles: **on for English, off for Tamil** (by `lang`). `captions: "off"` turns them off in English too. Lines are
   chunked automatically (2-3 words, never across `, . ? !`, a lone "So," joins the next words, commas / full stops
-  dropped, the yellow word = the longest that is not a small word); `"caps": "THE *BIKE | IS *READY"` on a line
-  sets them by hand (`|` = next caption, `*` = the yellow word). `capture.mjs check` lists every caption with its time: read the list.
+  dropped, the yellow word = the longest that is not a small word); `"caps": "FOR *MORE | *VIDEOS LIKE THIS"` on a line
+  sets them by hand (`|` = next caption, `*` = the yellow word). On the cta line they sit at `CAP.yCta` (1330) above the
+  subscribe button. `capture.mjs check` lists every caption with its time: read the list.
 - `brand`: picked by `lang` from `CHANNELS` (lib.js): Tamil `{ "name": "What's In", "tag": "தமிழ்", "logo": "assets/logo.png" }`,
   English `{ "name": "How is this", "tag": "", "logo": "assets/logo-en.png" }`. A `brand` object in script.json overrides
   any field. The last word of the name glows cyan. The host has no chest badge.
+- `cta.subscribe`: word index of சப்ஸ்கிரைப் / "subscribe" in the last line (the button is tapped there). **Not used in
+  new videos**: they end on the working result with no subscribe line or button, so drop the template's last line, its
+  `cta`, the labels and the `subscribeBtn` call in `shots.js` `ui()` (which reads line 31 by number).
 - `music`: `bed` (light, default) · `tension` · `none` · `audio/file.mp3` (user's royalty-free track).
 - `text`: no dashes / hyphens and no "..."; commas and full stops where the speaker should pause.
 
@@ -54,7 +58,7 @@ Tamil takes suffixes, so use `Wn`) · `T.dur` total length.
 ```js
 const shot = { id: 'WORLD', at: 0, note: '...', camAt, bg: background,
   draw(lt, d, t) { /* the world, in world units */ },
-  ui(lt, d, t)   { /* optional screen-space graphics */ } };
+  ui(lt, d, t)   { /* screen space: the subscribe button */ } };
 ```
 main.js each frame: `CAM = camAt(t)` → `bg(t)` (screen-space backdrop with parallax layers) → world transform → `draw`
 → `post(t)` (default: `vignette(); grain(t)`) → `ui` → the step pills → fades. `steps` (one per line) is what
@@ -128,7 +132,8 @@ up or slowing down never jumps.
 ## Kit (`import * as K from './core/kit.js'`)
 **FX**: `boom(x, y, p, { r, word, size })` comic explosion (p over ~0.7 s) · `smoke(x, y, p, { n, r, spread, rise })` ·
 `spark(x1, y1, x2, y2, t, { r })` · `speedLines(x, y, dir, p, { n, len, gap, color })` · `arrow(x1, y1, x2, y2, p, { color,
-w, bend })` draws itself · `wave(...)` · `particles(...)` · `glow(...)` · `burst(...)` · `tap(x, y, p)` finger tap ring.
+w, bend })` draws itself · `wave(...)` · `particles(...)` · `glow(...)` · `burst(...)` · `tap(x, y, p)` finger tap ring ·
+`subscribeBtn(x, y, sc, press, done, { label, done })`.
 **Icons** `K.icon(name, x, y, s, { t, p, level, on, label, rot })` ~200 px at s = 1: sun moon earth cloud rain drop fire
 bulb heart brain clock coin money phone book rocket tree atom gear star house car battery bolt apple eye thermometer
 virus molecule plane wifi lock question exclaim check cross (no `hand`; draw a finger as a white circle).
@@ -162,7 +167,8 @@ louder than the speech, the idle ~8 dB under it).
 
 ## Old cut mode (still supported)
 A shot without `camAt` is a classic cut: `{ id, at, cam: [x, y], zoom, draw }` with a punch-in on the cut and a slow push.
-`K.introScene`, `K.likeBreak` and `K.topicReveal` support older cut-mode layouts.
+`K.introScene`, `K.likeBreak`, `K.topicReveal`, `K.outroScene` exist for that layout, but this channel's style no
+longer uses a greeting, a like break or the long outro.
 
 ## Covers (`node tools/capture.mjs thumb <t> "<line 1>" "<line 2>" "<hook tag>" [out.jpg] [--shift=170] [--zoom=1.3] [--dx=0]`)
 How to choose and judge a cover that gets tapped: `references/thumbnail.md` (always read it before making one).
@@ -177,7 +183,7 @@ Edit `thumb/cover.html` for a different layout; keep the badge.
 - The host cropped at the frame edge after a push-in (move his walk target or the camera key).
 - Dizzy stars or sweat hidden behind his head (use the host flags), or his body covering what he is doing (the match
   at the intake): put him beside the action.
-- Subtitles in a Tamil video, or an English caption covering a pill or callout.
+- Subtitles in a Tamil video, or an English caption covering a pill, callout or the subscribe button.
 - A background that doesn't fit the topic (the motorbike workshop reused for a kitchen topic).
 - A callout label covering the part it names, or two callouts at once on a busy frame.
 - A big moment keyed to a word in the middle of a Sarvam line (estimated time): key it to a beat or a line edge.

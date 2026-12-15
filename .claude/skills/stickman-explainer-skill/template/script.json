@@ -7,7 +7,7 @@
   "tts": "sarvam",
   "voice": "aparna_en_edtech",
   "sarvam_model": "bulbul:v4-flash",
-  "speed": 1.0,
+  "speed": 1.2,
   "lead": 0.45,
   "outro": 1.6,
   "gap": 0.3,

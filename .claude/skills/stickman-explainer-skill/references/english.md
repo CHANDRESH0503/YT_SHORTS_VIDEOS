@@ -3,7 +3,7 @@
 ## Voice
 **The English voice is Sarvam AI "Aparna", the educational persona** (the same voice as the Tamil videos; the user set
 it): `"lang": "en"`, `"tts": "sarvam"`, `"voice": "aparna_en_edtech"`, `"sarvam_model": "bulbul:v4-flash"`,
-`"speed": 1.0`. The language code comes from `lang` (en-IN): a clear, friendly teacher reading plain English.
+`"speed": 1.2` (the standard). The language code comes from `lang` (en-IN): a clear, friendly teacher reading plain English.
 The earlier English voice, Ratan (`ratan_hi_documentary`), is used only if the user asks for it.
 - Paid from the user's Sarvam key; same price as Tamil (~₹3.7 for the 32-line, ~156 s bike script). `voice.py --cost` first; no separate
   yes needed: report the figure with the audio and transcript at the approval gate (SKILL.md section 2).

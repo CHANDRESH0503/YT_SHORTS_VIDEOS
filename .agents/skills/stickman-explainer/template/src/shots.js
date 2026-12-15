@@ -462,6 +462,13 @@ export function buildShots(script) {
       // ── callouts (world anchored) ──
       for (const [txt, a, fx, fy, dx, dy, until] of CALL) { if (t < a || t > until + 0.4) continue; callout(txt, fx(t), fy(t), seg(t, a, a + 0.7), { dx, dy, a: 1 - seg(t, until, until + 0.4) }); }
     },
+    ui(lt, d, t) {
+      // the subscribe button at the very end
+      const a = L(31), tap = Wn(5, 31);
+      const sc = pop(t, a + 0.1, 0.4) * 1.25;
+      if (sc > 0.001) { K.subscribeBtn(540, 1540, sc, t > tap ? seg(t, tap, tap + 0.6) : 0, t > tap + 0.4 ? seg(t, tap + 0.4, tap + 1.2) : 0, { label: script.subscribeLabel, done: script.subscribedLabel });
+        if (t > tap - 0.35 && t < tap + 0.5) { const p = seg(t, tap - 0.35, tap), fx = lerp(760, 600, eo(p)), fy = lerp(1720, 1585, eo(p)); circle(fx, fy, 34, 'rgba(255,255,255,0.9)', C.ink, 5); } K.tap(560, 1550, seg(t, tap, tap + 0.5)); }
+    },
   };
 
   // the host's contact shadow: under his feet on the floor, smaller and lighter while he is in the air
@@ -536,7 +543,7 @@ export function buildShots(script) {
       const j = seg(t, RIDE, RIDE + 0.5), sx = s.BX + BIKE.hip[0], sy = s.BY + BIKE.hip[1];
       if (j < 1) { const px = lerp(-30, sx, eio(j)), py = lerp(G, sy + 331, eio(j)) - Math.sin(PI * j) * 130; hostShadow({ x: px, y: py }); K.host({ ...o, x: px, y: py, pose: 'cheer', mood: 'laugh', dir: 1, walk: undefined, rot: 0 }); return; }
       ctx.save(); ctx.translate(s.BX, s.BY); ctx.rotate(s.tilt); ctx.translate(-s.BX, -s.BY);
-      const wave = t > w(5, 30);
+      const wave = t > w(5, 30) && t < Le(31);
       K.host({ x: sx, y: sy, h: HH, t, sit: true, dir: 1, feet: [[s.BX + BIKE.peg[0], s.BY + BIKE.peg[1]], [s.BX + BIKE.peg[0] + 10, s.BY + BIKE.peg[1]]],
         hands: [[s.BX + BIKE.grip[0] - 6, s.BY + BIKE.grip[1]], wave ? null : [s.BX + BIKE.grip[0] + 4, s.BY + BIKE.grip[1] - 4]], pose: wave ? 'wave' : 'idle', lean: 0.42, mood: 'laugh', soot: 0 });
       ctx.restore(); return;
@@ -600,6 +607,7 @@ export function buildShots(script) {
   cue(RIDE, 'thump', { gain: 0.6 }); cue(RIDE + 0.05, 'engine', { dur: T.dur - RIDE - 0.1, gain: 0.85, r0: 0.09, r1: 0.05 }); cue(RIDE + 0.7, 'whoosh', { dur: 0.8, gain: 0.8 });
   cue(RIDE + 0.1, 'chain', { dur: 1.6, gain: 0.5 });
   cue(w(5, 30), 'sparkle', { dur: 1.0, gain: 0.7 }); cue(w(5, 30) + 0.1, 'ding', { gain: 0.6 });
+  cue(L(31) + 0.1, 'pop', { gain: 0.8 }); cue(Wn(5, 31), 'click', { gain: 0.9 }); cue(Wn(5, 31) + 0.45, 'ding', { gain: 0.7 });
 
   // the step list (capture.mjs check prints it)
   const steps = script.lines.map((ln, i) => ({ id: `L${String(i).padStart(2, '0')}`, at: L(i), note: (ln.pill ? `[${ln.pill[0]}] ${ln.pill[1]} · ` : '') + (ln.beat ? `beat ${ln.beat}s · ` : '') + ln.text.slice(0, 40) }));

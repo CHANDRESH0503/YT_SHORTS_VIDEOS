@@ -19,7 +19,7 @@ shot (frames must render the same every time): use `rnd(i)` and `t`.
 ```json
 { "title": "பைக் எப்படி ஓடுது?", "lang": "ta", "topic": "...", "icon": "gear",
   "tts": "sarvam", "voice": "aparna_en_edtech", "sarvam_model": "bulbul:v4-flash",
-  "speed": 1.0, "lead": 0.45, "outro": 1.6, "gap": 0.3, "music": "bed", "captions": "off",
+  "speed": 1.2, "lead": 0.45, "outro": 1.6, "gap": 0.3, "music": "bed", "captions": "off",
   "subscribeLabel": "சப்ஸ்கிரைப்", "subscribedLabel": "சப்ஸ்கிரைப்டு", "sources": ["..."],
   "lines": [
     { "part": "hook",  "text": "இந்த வெடி, எல்லா பைக்லயும் இருக்கு!", "beat": 1.6 },

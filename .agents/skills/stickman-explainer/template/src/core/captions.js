@@ -3,12 +3,13 @@
 // Each script line has "caps": "WHY IS THE | SKY *BLUE?"  ("|" = next caption, "*" = the yellow word).
 // Without "caps" the line is chunked automatically: 2-3 words, never across a , . ? ! (a lone "So," joins the next words),
 // commas and full stops dropped from the text, the yellow word = the longest that is not a small word (the, to, is...).
+// On the subscribe (cta) line the caption sits higher (CAP.yCta) so it never covers the subscribe button.
 // A chunk appears 0.05 s before its first word and stays until the next chunk (or shortly after the line ends).
 import { ctx, C, seg, lerp, eob, font, rr } from './lib.js';
 import { T, lineWords, norm } from './timing.js';
 
-export const CAP = { y: 1560, size: 104, sizeTa: 84, maxW: 960 };
-let caps = [], lang = 'en';
+export const CAP = { y: 1560, yCta: 1330, size: 104, sizeTa: 84, maxW: 960 };
+let caps = [], lang = 'en', ctaLine = -1;
 
 const STOP = new Set('the a an to of in on and but so is it its this that we you your our with for at by as be are was can has how do now when who just'.split(' '));
 function autoChunks(text) {
@@ -24,7 +25,7 @@ function autoChunks(text) {
 }
 
 export function buildCaptions(script) {
-  caps = []; lang = script.lang || 'en';
+  caps = []; lang = script.lang || 'en'; ctaLine = script.lines.findIndex((l) => l.cta);
   // subtitles are for ENGLISH videos only; Tamil shows the key terms only (pills + callouts). "captions": "off" turns them off in English too
   if (script.captions === 'off' || (lang !== 'en' && script.captions !== 'on')) return caps;
   script.lines.forEach((ln, i) => {
@@ -60,5 +61,5 @@ export function captionText(words, x, y, sc = 1, size = lang === 'ta' ? CAP.size
 export function drawCaption(t) {
   const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return;
   const lt = t - c.s, sc = lt < 0.16 ? lerp(0.72, 1, eob(seg(lt, 0, 0.16))) : 1;
-  captionText(c.words, 540, CAP.y, sc);
+  captionText(c.words, 540, c.line === ctaLine ? CAP.yCta : CAP.y, sc);           // the subscribe button sits at CAP.y on the cta line
 }

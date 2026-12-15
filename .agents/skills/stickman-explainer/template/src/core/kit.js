@@ -228,9 +228,20 @@ export function spark(x1, y1, x2, y2, t, o = {}) {
 /** screen shake: call FIRST in a shot's draw (it moves everything after it). Decays over dur from `at`. */
 export function shake(lt, at, dur = 0.4, amp = 22) { if (lt < at || lt > at + dur) return; const k = 1 - (lt - at) / dur; ctx.translate(Math.sin(lt * 90) * amp * k, Math.cos(lt * 77) * amp * k * 0.7); }
 
-// ═════════════════════════ LIKE BREAK GRAPHICS ═════════════════════════
+// ═════════════════════════ CALL-TO-ACTION BUTTONS (outro) ═════════════════════════
 export function likeBtn(x, y, sc = 1, on = false) { if (sc <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); circle(0, 0, 95, on ? C.blue : C.white, C.ink, OUT);
   ctx.beginPath(); ctx.moveTo(-40, -5); ctx.lineTo(-10, -5); ctx.lineTo(0, -55); ctx.quadraticCurveTo(25, -55, 20, -20); ctx.lineTo(48, -20); ctx.quadraticCurveTo(62, -15, 55, 5); ctx.lineTo(40, 45); ctx.lineTo(-10, 45); ctx.lineTo(-10, -5); fo(on ? C.white : C.ink, 0); rr(-45, -8, 26, 56, 6); fo(on ? C.white : C.ink, 0); ctx.restore(); }
+export function shareBtn(x, y, sc = 1, on = false) { if (sc <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); circle(0, 0, 95, on ? C.green : C.white, C.ink, OUT);
+  const col = on ? C.white : C.ink; ctx.beginPath(); ctx.moveTo(-45, 40); ctx.quadraticCurveTo(-40, -15, 15, -15); ctx.lineTo(15, -45); ctx.lineTo(55, 0); ctx.lineTo(15, 45); ctx.lineTo(15, 15); ctx.quadraticCurveTo(-20, 12, -45, 40); fo(col, 0); ctx.restore(); }
+export function commentBtn(x, y, sc = 1, on = false, t = 0) { if (sc <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); circle(0, 0, 95, on ? C.yellow : C.white, C.ink, OUT);
+  rr(-52, -40, 104, 70, 20); fo(C.white, 6); ctx.beginPath(); ctx.moveTo(-25, 28); ctx.lineTo(-35, 52); ctx.lineTo(0, 28); fo(C.white, 6); ctx.fillStyle = C.white; ctx.fillRect(-28, 22, 26, 10);
+  for (let i = 0; i < 3; i++) circle(-24 + i * 24, -5 - (on ? Math.max(0, Math.sin(t * 8 - i)) * 8 : 0), 7, C.ink); ctx.restore(); }
+/** red SUBSCRIBE pill (turns grey "SUBSCRIBED" when pressed), bell rings when bell 0..1 */
+export function subscribeBtn(x, y, sc = 1, pressed = 0, bell = 0, o = {}) { if (sc <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc * (1 - 0.08 * Math.sin(Math.PI * clamp(pressed * 4))), sc * (1 - 0.08 * Math.sin(Math.PI * clamp(pressed * 4))));
+  const on = pressed > 0.25, w = 560, h = 140; rr(-w / 2 + 8, -h / 2 + 12, w, h, 70); fo('rgba(0,0,0,0.2)', 0); rr(-w / 2, -h / 2, w, h, 70); fo(on ? '#5E6270' : C.red, OUT);
+  ctx.save(); ctx.translate(-w / 2 + 85, 0); ctx.rotate(Math.sin(bell * 30) * 0.4 * (1 - bell)); ctx.beginPath(); ctx.moveTo(-32, 22); ctx.quadraticCurveTo(-30, -40, 0, -40); ctx.quadraticCurveTo(30, -40, 32, 22); ctx.closePath(); fo(C.yellow, 5); circle(0, 32, 9, C.yellow, C.ink, 4); ctx.restore();
+  const lab = on ? (o.done || 'SUBSCRIBED') : (o.label || 'SUBSCRIBE'); ctx.font = font(58); const fit = Math.min(1, 380 / ctx.measureText(lab).width);
+  ctx.save(); ctx.translate(40, 4); ctx.scale(fit, fit); text(lab, 0, 0, 58, C.white); ctx.restore(); ctx.restore(); }
 /** a tap: a hand-cursor ring that presses at p 0..1 */
 export function tap(x, y, p) { if (p <= 0 || p >= 1) return; circle(x, y, 30 + 70 * eo(p), null, `rgba(255,255,255,${1 - p})`, 10); }
 
@@ -317,4 +328,23 @@ export function likeBreak(lt, d, o = {}) {
   if (on) for (let i = 0; i < 6; i++) { const p = ((lt - la - 0.45) * 0.8 + rnd(i)) % 1; ctx.save(); ctx.globalAlpha = 1 - p; ctx.translate(640 + rnd(i + 2) * 220, 560 - p * 380); ctx.scale(0.28, 0.28); icon('heart', 0, 0, 1, { t }); ctx.restore(); }
   if (o.text) label(o.text, 740, 1080, { sc: bk, size: 54, bg: C.blue, fg: C.white });
   brandTag(540, 175, eob(seg(lt, 0.1, 0.45)) * (1 - out), { size: 46 });
+}
+
+/**
+ * OUTRO: the host comes back and asks for like / share / subscribe / comment; each button pops (and lights up) on its word.
+ * o = { t, talk, likeAt, shareAt, subAt, commentAt (shot-local s; usually Wd(...) - shot start), handle ('@yourchannel') }
+ */
+export function outroScene(lt, d, o = {}) {
+  const t = o.t ?? lt; bgStage(t);
+  const inK = eob(seg(lt, 0, 0.45)), at = (k) => o[k] ?? 1e9;
+  const pose = lt >= at('commentAt') ? (lt > at('commentAt') + 1.4 ? 'wave' : 'point') : lt >= at('subAt') ? 'pointUp' : lt >= at('shareAt') ? 'point' : lt >= at('likeAt') ? 'thumbs' : 'present';
+  ell(540, GROUND - 2, 140, 20, 'rgba(0,0,0,0.12)');
+  host({ x: 540, y: GROUND - 10 + (1 - inK) * 900, h: 820, t, pose, mood: lt >= at('subAt') ? 'happy' : 'smile', talk: o.talk || 0 });
+  const pp = (k) => (lt < at(k) ? 0 : eob(seg(lt, at(k), at(k) + 0.35)));
+  likeBtn(190, 600, pp('likeAt'), lt > at('likeAt') + 0.3); tap(190, 600, seg(lt, at('likeAt') + 0.2, at('likeAt') + 0.7));
+  shareBtn(890, 600, pp('shareAt'), lt > at('shareAt') + 0.3); tap(890, 600, seg(lt, at('shareAt') + 0.2, at('shareAt') + 0.7));
+  brandTag(540, 175, eob(seg(lt, 0.15, 0.55)), { size: 52 });
+  subscribeBtn(540, o.handle ? 400 : 340, pp('subAt'), seg(lt, at('subAt') + 0.5, at('subAt') + 1.3), seg(lt, at('subAt') + 0.9, at('subAt') + 2), o);
+  commentBtn(890, 900, pp('commentAt'), lt > at('commentAt') + 0.3, t);
+  if (o.handle) label(o.handle, 540, 268, { sc: eob(seg(lt, 0.3, 0.7)), size: 36, bg: C.ink, fg: C.white, outline: false });
 }

@@ -6,12 +6,13 @@ word times from Whisper, which the subtitles need) and check_voice.py (what Whis
 
   scripts/py scripts/voice.py <project>        script.json -> data/narration.wav + data/lines.json (+ data/words.json for Tamil)
                                                + data/mouth.json (the host's lip-sync)
+                                               + data/transcript.md (what the user approves, with the audio)
   scripts/py scripts/voice.py <project> --cost only print what Sarvam would charge for this script (no call, no credit)
   scripts/py scripts/voice.py --list           voices that narrate well (both languages)
   scripts/py scripts/voice.py --download       only fetch the Kokoro model (~340 MB, once)
 
 script.json: { "lang": "en" | "ta", "voice": "am_puck" | "ta-IN-ValluvarNeural" | "aparna_en_edtech", "tts": "sarvam" (optional),
-               "speed": 1.0, "lead": 0.35, "outro": 1.2, "gap": 0.28,
+               "speed": 1.2, "lead": 0.35, "outro": 1.2, "gap": 0.28,
                "lines": [ { "text": "...", "caps": "...", "gap": 0.3, "beat": 1.2 }, ... ] }
 One line = one CUT, not one sentence. Lines are grouped into whole sentences (a line ending in . ? ! or the Tamil full stop
 closes one) and each sentence is spoken in ONE pass, so the intonation flows; then every cut inside it is located.
@@ -293,10 +294,16 @@ def main():
         (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words), encoding='utf-8')
     (P / 'data/lines.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     write_mouth(P, y)
+    for n in ('narration.wav', 'lines.json', 'words.json'):     # use_voice.py's saved originals belong to the old take
+        (P / 'data/user' / n).unlink(missing_ok=True)
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import transcript; transcript.write(P)
     if not 120 <= dur <= 180:
         print(f'LENGTH WARNING: the narration runs {dur:.1f} s; every video must be 120-180 s (2-3 minutes). Fix the script '
               '(add or merge a step; never pad with beats), re-run voice.py (only changed lines are paid again).', flush=True)
-    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + lines.json + mouth.json' + ((' + words.json (placed by letters and pauses, ~0.15 s). Next: ' + ('words.py, check_voice.py, ' if S.get('lang', 'en') == 'en' else '') + 'capture.mjs check' if sarvam else ' + words.json (exact, from the voice). Next: capture.mjs check') if words else '. Next: words.py'))
+    got = '' if not words else ' + words.json (placed by letters and pauses, ~0.15 s)' if sarvam else ' + words.json (exact, from the voice)'
+    todo = 'words.py, check_voice.py, then ' if lang == 'en' else ''
+    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + lines.json + mouth.json + transcript.md{got}. '
+          f'Next: {todo}show the user the audio and data/transcript.md, and build nothing until they approve.')
 
 
 if __name__ == '__main__':

@@ -7,12 +7,14 @@
   "tts": "sarvam",
   "voice": "aparna_en_edtech",
   "sarvam_model": "bulbul:v4-flash",
-  "speed": 1.0,
+  "speed": 1.2,
   "lead": 0.45,
   "outro": 1.6,
   "gap": 0.3,
   "music": "bed",
   "captions": "off",
+  "subscribeLabel": "சப்ஸ்கிரைப்",
+  "subscribedLabel": "சப்ஸ்கிரைப்டு",
   "sources": [
     "Encyclopaedia Britannica, Gasoline engine / Four-stroke cycle (intake of fuel and air, compression by the piston, spark ignition, power stroke, exhaust)",
     "Encyclopaedia Britannica, Crankshaft (converts the piston's back-and-forth motion into rotation)",
@@ -49,6 +51,7 @@
     { "part": "build", "text": "சோ வெளிய, நிறைய மெல்லிய தகடுகள். காத்து பட்டு, சூடு குறையும். இது கூலிங் ஃபின்ஸ்.", "pill": ["ok", "கூலிங் ஃபின்ஸ்"] },
     { "part": "build", "text": "கடைசி ப்ராப்ளம். இன்ஜின் இங்க இருக்கு, சக்கரம் பின்னாடி இருக்கு.", "pill": ["x", "சக்கரம் தூரம்"] },
     { "part": "build", "text": "சோ, சைக்கிள் மாதிரியே, ஒரு செயின் போடுவோம்.", "pill": ["ok", "செயின்"], "beat": 1.6 },
-    { "part": "end", "text": "ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!", "pill": ["ok", "பைக் ரெடி!"] }
+    { "part": "end", "text": "ஒரு சின்ன பட்டாசுல ஆரம்பிச்சோம். இப்போ, பைக் ரெடி!", "pill": ["ok", "பைக் ரெடி!"] },
+    { "part": "end", "text": "இது மாதிரி இன்னும் நிறைய பாக்க, சப்ஸ்கிரைப் பண்ணுங்க!", "cta": { "subscribe": 5 } }
   ]
 }
